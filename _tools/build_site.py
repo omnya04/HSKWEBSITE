@@ -21,8 +21,8 @@ def shell(page, title):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161B48'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FBF3F6'%3E%E6%B1%89%3C/text%3E%3C/svg%3E">
+<title>{html.escape(title)} · Liuli 流利</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161B48'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FBF3F6'%3E%E6%B5%81%3C/text%3E%3C/svg%3E">
 <style>body{{margin:0;background:#FBF3F6}}#root:empty::before{{content:'';display:block;height:100vh}}</style>
 </head>
 <body>
@@ -46,8 +46,8 @@ def main():
         pages.append((name, m.group(1).strip() if m else name))
     for name, title in pages:
         open(OUT + '/' + name, 'w', encoding='utf-8').write(shell(name, title))
-    open(OUT + '/index.html', 'w', encoding='utf-8').write(shell('Home-lanterns.dc.html', 'تعلّم الصينية · HSK'))
-    open(OUT + '/404.html', 'w', encoding='utf-8').write(shell('Home-lanterns.dc.html', 'تعلّم الصينية · HSK'))
+    open(OUT + '/index.html', 'w', encoding='utf-8').write(shell('Home-lanterns.dc.html', 'طريقك إلى الطلاقة'))
+    open(OUT + '/404.html', 'w', encoding='utf-8').write(shell('Home-lanterns.dc.html', 'طريقك إلى الطلاقة'))
     shutil.copy(HERE + '/dc.js', OUT + '/dc.js')
     shutil.copytree(PROJECT + '/i18n', OUT + '/i18n')
     shutil.copytree(PROJECT + '/audio', OUT + '/audio')

@@ -76,7 +76,8 @@
   "gPrivacy": "Google Privacy Policy"
  },
  "common": {
-  "siteName": "[Site name]",
+  "siteName": "Liuli 流利",
+  "tagline": "Your journey to fluency",
   "login": "Log in",
   "otherLangShort": "عربي",
   "switchLangAria": "التبديل إلى العربية",
@@ -192,7 +193,7 @@
   "clipAgain": "Watch the clip again",
   "clipFrom": "From {c}",
   "clipsSample": "Sample clips for the design. Clips you save from lessons will show here instead.",
-  "pageTitle": "Flashcards",
+  "pageTitle": "Flashcards · Liuli 流利",
   "title": "Flashcards",
   "intro": "Review your words every day. Hard words come back quickly; easy ones space out.",
   "dueToday": "due today",
@@ -234,7 +235,7 @@
   "tagVideo": "From a video"
  },
  "home": {
-  "pageTitle": "Home",
+  "pageTitle": "Liuli 流利 · Your journey to fluency",
   "sceneAlt": "Lanterns swaying between ornate Chinese windows, glowing blossoms, an arched bridge reflected in the water, and Chinese rooftops",
   "heroTitle": "Learn Chinese",
   "heroTagline": "Your journey into Chinese starts here",
@@ -268,7 +269,7 @@
   "yue": "Cantonese"
  },
  "hub": {
-  "pageTitle": "Videos",
+  "pageTitle": "Videos · Liuli 流利",
   "title": "Learn from real videos",
   "intro": "Type a word and hear it in different clips.",
   "searchLabel": "Search for a word",
@@ -314,7 +315,7 @@
   "v8": "Slow Chinese news"
  },
  "kit": {
-  "pageTitle": "Learning components",
+  "pageTitle": "Learning components · Liuli 流利",
   "title": "Shared learning components",
   "intro": "The same pieces repeat across lessons, stories, flashcards and exercises. This sheet shows each piece and its states so it looks the same everywhere.",
   "tryIt": "Everything here works: try pressing things.",
@@ -386,7 +387,7 @@
   "label": "Site links"
  },
  "legal": {
-  "pageTitle": "Terms & privacy · Learn Chinese",
+  "pageTitle": "Terms & privacy · Liuli 流利",
   "title": "Terms & privacy",
   "intro": "How to use the site, what we store about you, and where the content and recordings come from.",
   "draft": "Draft",
@@ -438,7 +439,7 @@
   "contact": "For questions or corrections: email [to be added before launch]"
  },
  "lesson": {
-  "pageTitle": "Lesson {n} - {title}",
+  "pageTitle": "Lesson {n} - {title} · Liuli 流利",
   "lessonN": "Lesson {n}",
   "hskLesson": "HSK {lv} · Lesson {n}",
   "companion": "Companion to",
@@ -497,7 +498,7 @@
   "students": "Students"
  },
  "level": {
-  "pageTitle": "HSK {lv}",
+  "pageTitle": "HSK {lv} · Liuli 流利",
   "levelPick": "Choose a level",
   "stage2": "Stage 2 · Beginner",
   "intro2": "Talk about what happened, when and how; compare things, give directions and link longer sentences.",
@@ -547,7 +548,7 @@
   "s3": "I went to the shop"
  },
  "savedPage": {
-  "pageTitle": "My saved · Learn Chinese",
+  "pageTitle": "My saved · Liuli 流利",
   "title": "My saved",
   "intro": "Everything you saved from lessons, stories and clips, in one place. Review it as cards or jump back to where it came from.",
   "tabsLabel": "Kinds of saved items",
@@ -586,7 +587,7 @@
   "browserNote": "Saves live in this browser for now. Once accounts exist they’ll move to your account."
  },
  "stories": {
-  "pageTitle": "Stories",
+  "pageTitle": "Stories · Liuli 流利",
   "title": "Reading library",
   "intro": "Short stories and texts for your HSK 3.0 level. Pick one, start reading, and tap any word to see its meaning.",
   "listLabel": "Story list",
@@ -700,7 +701,7 @@
   "sampleTag": "Sample text"
  },
  "video": {
-  "pageTitle": "At the tea house",
+  "pageTitle": "At the tea house · Liuli 流利",
   "title": "At the tea house",
   "embedPlaceholder": "Embedded YouTube video",
   "wordDialog": "Word meaning",
