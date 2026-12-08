@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Flashcards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Noto+Sans+SC:wght@500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#FBF3F6}
+a{color:#161B48;text-decoration:none}a:hover{color:#3B3F86}
+button{font-family:inherit;color:#161B48}
+button:focus-visible,a:focus-visible{outline:3px solid #C79AB9;outline-offset:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.in1{animation:fadeUp .8s ease-out both}.in2{animation:fadeUp .8s .12s ease-out both}
+.scene{perspective:1400px}
+.card3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.card3d.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+@keyframes cardIn{from{opacity:0;transform:translateX(-30px) rotate(-2deg)}to{opacity:1;transform:none}}
+.cardIn{animation:cardIn .45s ease-out both}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.branch{transform-box:fill-box;transform-origin:100% 0%;animation:sway 7s ease-in-out infinite alternate}
+@keyframes bloom{from{transform:scale(0)}to{transform:scale(1)}}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom .6s cubic-bezier(.3,1.6,.5,1) both}
+.deck{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.deck:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,27,72,.1)}
+.rate{transition:transform .25s ease}
+.rate:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){.in1,.in2,.cardIn,.branch,.bloom{animation:none !important}.card3d,.deck,.rate{transition:none}}
+</style>
+</helmet>
+<div dir="{{ dir }}" lang="{{ lang }}" style="background: #FBF3F6; color: #161B48; font-family: 'Baloo Bhaijaan 2', sans-serif; min-height: 100vh">
+
+  <dc-import name="SiteHeader" active="flash" lang="{{ lang }}" on-toggle-lang="{{ toggleLang }}" hint-size="100%,88px"></dc-import>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 0 48px 80px">
+    <div class="in1" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 0 22px">
+      <div>
+        <h1 style="margin: 0 0 4px; font-size: clamp(32px, 4vw, 46px); line-height: 1.15; font-weight: 800">{{ s.flash.title }}</h1>
+        <p style="margin: 0; font-size: 17px; color: #2B2F6E">{{ s.flash.intro }}</p>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <span style="padding: 10px 16px; background: #FFFFFF; border-radius: 16px; font-size: 15px"><b style="font-size: 20px">{{ dueToday }}</b> {{ s.flash.dueToday }}</span>
+        <span style="padding: 10px 16px; background: #FFFFFF; border-radius: 16px; font-size: 15px"><b style="font-size: 20px">{{ total }}</b> {{ s.flash.totalWords }}</span>
+      </div>
+    </div>
+
+    <div class="in2" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+      <aside aria-label="{{ s.flash.decks }}" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0 0 2px; font-size: 19px; font-weight: 800">{{ s.flash.decks }}</h2>
+        <sc-for list="{{ decks }}" as="d" hint-placeholder-count="4">
+          <button type="button" class="deck" onClick="{{ d.pick }}" aria-pressed="{{ d.pressed }}" style="{{ d.style }}">
+            <span lang="zh" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; background: {{ d.color }}; border-radius: 12px; font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 900">{{ d.seal }}</span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: start">
+              <span style="font-size: 17px; font-weight: 800">{{ d.name }}</span>
+              <span style="font-size: 14px; color: #5B5F8E">{{ d.sub }}</span>
+            </span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ showClipSample }}" hint-placeholder-val="{{ false }}">
+          <p role="note" style="margin: 0; padding: 10px 12px; background: #FFF6D9; border: 1px dashed #E2C35C; border-radius: 14px; font-size: 13px; line-height: 1.7; color: #5E4A0B">{{ s.flash.clipsSample }}</p>
+        </sc-if>
+        <div style="margin-top: 6px; padding: 16px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 18px">
+          <p style="margin: 0 0 10px; font-size: 16px; font-weight: 800">{{ s.flash.reviewMode }}</p>
+          <div role="group" aria-label="{{ s.flash.directionLabel }}" style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+              <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.pressed }}" style="{{ m.style }}">{{ m.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </aside>
+
+      <section aria-label="{{ s.flash.session }}" style="flex: 999 1 560px; min-width: 0">
+        <sc-if value="{{ inSession }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px">
+            <span style="font-size: 15px; font-weight: 700; white-space: nowrap">{{ progressText }}</span>
+            <span style="flex: 1; display: block; height: 10px; background: #F1ECF7; border-radius: 999px; overflow: hidden"><span style="display: block; width: {{ progressPct }}; height: 10px; background: #7C86D8; border-radius: 999px; transition: width .4s ease"></span></span>
+          </div>
+
+          <div class="scene" style="height: 380px">
+            <div class="{{ cardClass }}">
+              <sc-if value="{{ isClip }}" hint-placeholder-val="{{ false }}">
+              <div class="face" role="group" aria-label="{{ frontAria }}" style="display: flex; flex-direction: column; gap: 12px; width: 100%; height: 100%; padding: 18px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 28px; box-shadow: 0 18px 40px rgba(22,27,72,.08); overflow: hidden; box-sizing: border-box">
+                <span style="align-self: flex-start; padding: 3px 12px; background: #FBE3EA; border-radius: 999px; font-size: 13px; font-weight: 700">{{ s.flash.clipTag }}</span>
+                <div style="position: relative; flex: 1; min-height: 0; overflow: hidden; background: {{ clip.bg }}; border-radius: 18px; color: #FBF3F6">
+                  <span lang="zh" aria-hidden="true" style="position: absolute; inset-inline-end: 5%; bottom: -12%; font-family: 'Noto Sans SC', sans-serif; font-size: 120px; font-weight: 900; color: rgba(255,255,255,.08); line-height: 1">影</span>
+                  <span style="position: absolute; top: 10px; inset-inline-start: 12px; padding: 2px 10px; background: rgba(0,0,0,.35); border-radius: 999px; font-size: 12px">{{ clip.from }}</span>
+                  <sc-if value="{{ clip.noVideo }}" hint-placeholder-val="{{ true }}">                  <button type="button" onClick="{{ playClip }}" aria-label="{{ s.flash.clipPlay }}" aria-pressed="{{ clipPlayingPressed }}" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255,255,255,.92); color: #161B48; border: 0; border-radius: 999px; cursor: pointer">
+                    <sc-if value="{{ clipIdle }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></sc-if>
+                    <sc-if value="{{ clipPlaying }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg></sc-if>
+                  </button></sc-if>
+                  <sc-if value="{{ clip.hasVideo }}" hint-placeholder-val="{{ false }}"><a href="{{ clip.watch }}" target="_blank" rel="noopener" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; background: rgba(255,255,255,.92); color: #161B48; border-radius: 999px; font-size: 15px; font-weight: 800; text-decoration: none; white-space: nowrap"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>{{ s.clips.watchYoutube }} ↗</a></sc-if>
+                  <div dir="ltr" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: linear-gradient(transparent, rgba(0,0,0,.55))">
+                    <span style="flex: 1; height: 4px; background: rgba(255,255,255,.3); border-radius: 999px; overflow: hidden"><span style="{{ clipFill }}"></span></span>
+                    <span style="font-size: 11px; font-weight: 800; opacity: .85">YouTube</span>
+                  </div>
+                </div>
+                <p lang="zh" dir="ltr" aria-label="{{ s.flash.clipHidden }}" style="margin: 0; text-align: center; font-family: 'Noto Sans SC', sans-serif; font-size: 24px; line-height: 1.6"><span>{{ clip.pre }}</span><span aria-hidden="true" style="display: inline-block; min-width: {{ clip.gapWidth }}; height: 1.1em; margin: 0 4px; vertical-align: middle; background: #E6E3FA; border: 1.5px dashed #7C86D8; border-radius: 8px"></span><span>{{ clip.post }}</span></p>
+                <p style="margin: 0; text-align: center; font-size: 15px; font-weight: 700; color: #5B5F8E">{{ s.flash.clipFront }}</p>
+              </div>
+              </sc-if>
+              <sc-if value="{{ notClip }}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="face" onClick="{{ flip }}" aria-label="{{ frontAria }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 28px; box-shadow: 0 18px 40px rgba(22,27,72,.08); cursor: pointer; overflow: hidden">
+                <svg aria-hidden="true" viewBox="0 0 200 90" style="{{ branchStyle }}"><g class="branch"><path d="M0 14 C 40 22, 80 36, 120 46 C 150 54, 170 56, 196 60" fill="none" stroke="#3A2F5E" stroke-width="4" stroke-linecap="round"/><g fill="#EE9DB8"><circle cx="30" cy="20" r="8"/><circle cx="90" cy="40" r="9"/><circle cx="150" cy="54" r="7"/></g></g></svg>
+                <span style="position: absolute; top: 18px; {{ startSide }}: 20px; padding: 3px 12px; background: #ECE9FB; border-radius: 999px; font-size: 13px; font-weight: 700">{{ card.tag }}</span>
+                <sc-if value="{{ zhFront }}" hint-placeholder-val="{{ true }}">
+                  <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: clamp(72px, 10vw, 112px); font-weight: 700; line-height: 1.1">{{ card.zh }}</span>
+                </sc-if>
+                <sc-if value="{{ arFront }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: clamp(36px, 5vw, 52px); font-weight: 800; text-align: center">{{ card.meaning }}</span>
+                </sc-if>
+                <span style="position: absolute; bottom: 20px; font-size: 15px; color: #7E82AE">{{ s.flash.tapToFlip }}</span>
+              </button>
+              </sc-if>
+              <div class="face back" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; background: #161B48; color: #FBF3F6; border-radius: 28px; box-shadow: 0 18px 40px rgba(22,27,72,.2); text-align: center">
+                <sc-if value="{{ isClip }}" hint-placeholder-val="{{ false }}">
+                <p lang="zh" dir="ltr" style="margin: 0; font-family: 'Noto Sans SC', sans-serif; font-size: 22px; line-height: 1.6; color: #D9D3F5"><span>{{ clip.pre }}</span><span style="padding: 0 4px; background: #F6C6D6; color: #161B48; border-radius: 6px; font-weight: 700">{{ clip.q }}</span><span>{{ clip.post }}</span></p>
+                <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: {{ clip.qSize }}; font-weight: 700; line-height: 1.2">{{ clip.q }}</span>
+                <sc-if value="{{ clip.hasPy }}" hint-placeholder-val="{{ true }}"><span lang="zh-Latn" style="font-size: 20px; color: #F6C6D6">{{ clip.py }}</span></sc-if>
+                <sc-if value="{{ clip.hasTr }}" hint-placeholder-val="{{ true }}"><span style="font-size: 22px; font-weight: 800">{{ clip.tr }}</span></sc-if>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px">
+                  <dc-import name="PronounceButton" kind="{{ clip.kind }}" zh="{{ clip.q }}" py="{{ clip.py }}" variant="pill" on-dark="{{ true }}" available="{{ clip.audio }}" lang="{{ lang }}" hint-size="260px,44px"></dc-import>
+                  <button type="button" onClick="{{ replayClip }}" style="min-height: 44px; padding: 0 16px; background: rgba(255,255,255,.12); color: #FBF3F6; border: 0; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer">↻ {{ s.flash.clipAgain }}</button>
+                </div>
+                </sc-if>
+                <sc-if value="{{ notClip }}" hint-placeholder-val="{{ true }}">
+                <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 60px; font-weight: 700; line-height: 1.1">{{ card.zh }}</span>
+                <span lang="zh-Latn" style="font-size: 22px; color: #F6C6D6">{{ card.py }}</span>
+                <span style="font-size: 26px; font-weight: 800">{{ card.meaning }}</span>
+                <sc-if value="{{ card.hasEx }}" hint-placeholder-val="{{ true }}"><span style="margin-top: 8px; padding: 10px 16px; background: rgba(255,255,255,.08); border-radius: 14px; font-size: 16px; line-height: 1.7">
+                  <span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; font-size: 19px; font-weight: 700; unicode-bidi: isolate">{{ card.ex }}</span><br><span style="color: #D9D3F5">{{ card.exTr }}</span>
+                </span></sc-if>
+                <dc-import name="PronounceButton" zh="{{ card.zh }}" py="{{ card.py }}" variant="pill" on-dark="{{ true }}" lang="{{ lang }}" hint-size="260px,44px"></dc-import>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{ flipped }}" hint-placeholder-val="{{ false }}">
+            <div role="group" aria-label="{{ s.flash.rateLabel }}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px">
+              <button type="button" class="rate" onClick="{{ rateAgain }}" style="min-height: 64px; padding: 8px; background: #FBE3EA; border: 1.5px solid #F6C6D6; border-radius: 18px; cursor: pointer"><span style="display: block; font-size: 17px; font-weight: 800">{{ s.flash.again }}</span><span style="font-size: 13px; color: #5B5F8E">{{ s.flash.againHint }}</span></button>
+              <button type="button" class="rate" onClick="{{ rateHard }}" style="min-height: 64px; padding: 8px; background: #ECE9FB; border: 1.5px solid #CFC8F0; border-radius: 18px; cursor: pointer"><span style="display: block; font-size: 17px; font-weight: 800">{{ s.flash.hard }}</span><span style="font-size: 13px; color: #5B5F8E">{{ s.flash.hardHint }}</span></button>
+              <button type="button" class="rate" onClick="{{ rateGood }}" style="min-height: 64px; padding: 8px; background: #E6E3FA; border: 1.5px solid #B9B6EE; border-radius: 18px; cursor: pointer"><span style="display: block; font-size: 17px; font-weight: 800">{{ s.flash.good }}</span><span style="font-size: 13px; color: #5B5F8E">{{ s.flash.goodHint }}</span></button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ notFlipped }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ flip }}" style="display: block; width: 100%; min-height: 64px; margin-top: 18px; background: #161B48; color: #FBF3F6; border: 0; border-radius: 18px; font-size: 18px; font-weight: 800; cursor: pointer">{{ s.flash.flip }}</button>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+          <div class="cardIn" style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 36px 28px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 28px; text-align: center">
+            <svg aria-hidden="true" viewBox="0 0 240 110" width="240" height="110">
+              <path d="M10 100 C 60 80, 110 76, 160 60 C 190 50, 210 36, 230 20" fill="none" stroke="#3A2F5E" stroke-width="5" stroke-linecap="round"/>
+              <sc-for list="{{ blossoms }}" as="b" hint-placeholder-count="3">
+                <g class="bloom" style="animation-delay: {{ b.delay }}"><circle cx="{{ b.x }}" cy="{{ b.y }}" r="13" fill="#EE9DB8"/><circle cx="{{ b.x }}" cy="{{ b.y }}" r="4" fill="#D9577A"/></g>
+              </sc-for>
+            </svg>
+            <h2 style="margin: 0; font-size: 28px; font-weight: 800">{{ s.flash.doneTitle }}</h2>
+            <p style="margin: 0; font-size: 17px; color: #2B2F6E">{{ s.flash.doneText }}</p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+              <span style="padding: 8px 16px; background: #E6E3FA; border-radius: 999px; font-size: 15px; font-weight: 700">{{ sumGood }}</span>
+              <span style="padding: 8px 16px; background: #ECE9FB; border-radius: 999px; font-size: 15px; font-weight: 700">{{ sumHard }}</span>
+              <span style="padding: 8px 16px; background: #FBE3EA; border-radius: 999px; font-size: 15px; font-weight: 700">{{ sumAgain }}</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px">
+              <sc-if value="{{ hasWeak }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ reviewWeak }}" style="min-height: 48px; padding: 0 22px; background: #161B48; color: #FBF3F6; border: 0; border-radius: 999px; font-size: 16px; font-weight: 700; cursor: pointer">{{ s.flash.reviewWeak }}</button>
+              </sc-if>
+              <button type="button" onClick="{{ restart }}" style="min-height: 48px; padding: 0 22px; background: #FFFFFF; border: 1.5px solid #161B48; border-radius: 999px; font-size: 16px; font-weight: 700; cursor: pointer">{{ s.flash.restart }}</button>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+  </main>
+  <dc-import name="SiteFooter" lang="{{ lang }}" hint-size="100%,110px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+/* i18n:start — generated from project/i18n/i18n-core.js; edit there, then run the build. */
+const HSK_I18N = (function () {
+  var LANG_KEY = 'hsk.lang';
+  var CACHE_KEY = 'hsk.i18n.v1.';
+  var DEFAULT_LANG = 'ar';
+  var LANGS = {
+    ar: { dir: 'rtl', files: ['./i18n/ar.json', '/_blob/cbcc7aa22a8c83bdc53823d201db9d5e'], start: 'right', end: 'left' },
+    en: { dir: 'ltr', files: ['./i18n/en.json', '/_blob/d67beaee43142837ae0afc96b465e9ba'], start: 'left', end: 'right' }
+  };
+  var SKELETON = {"audioKit":{"title":"","intro":"","variants":"","vIcon":"","vPill":"","vCard":"","kinds":"","kWord":"","kSentence":"","kSentenceIcon":"","kSentenceNote":"","sPaused":"","sentenceSample":"","states":"","sIdle":"","sLoading":"","sPlaying":"","sMissing":"","sMissingNote":"","speedNote":"","onDark":"","mapping":"","colWord":"","colPinyin":"","colFile":"","colFallback":"","colStatus":"","stWord":"","stSyll":"","stNone":"","mappingNote":"","tryIt":"","credits":""},"clips":{"open":"","openShort":"","openAria":"","title":"","subtitle":"","close":"","sample":"","sampleNote":"","player":"","playClip":"","counter":"","prev":"","next":"","replay":"","slow":"","caption":"","channel":"","loading":"","noneTitle":"","noneText":"","errorTitle":"","errorText":"","retry":"","searching":"","back":"","save":"","saved":"","saveAria":"","unsaveAria":"","blockedTitle":"","blockedText":"","openYouglish":"","tryParts":"","found":"","saveNeedsClip":"","watchYoutube":"","credit":"","ytTerms":"","gPrivacy":""},"common":{"siteName":"","login":"","otherLangShort":"","switchLangAria":"","breadcrumbLabel":"","levels":"","more":"","back":"","save":"","saved":"","saveAsCard":"","grammarWhy":"","minutes":"","hsk":""},"nav":{"label":"","home":"","levels":"","lessons":"","videos":"","stories":"","flash":"","saved":""},"audio":{"listen":"","playing":"","playingSlow":"","speed":"","normal":"","slow":"","listenAria":"","listenSlowAria":"","missingShort":"","missingAria":"","missingTip":"","listenSentence":"","paused":"","pauseAria":"","resumeAria":"","sentenceAria":"","sentenceSlowAria":"","missingSentenceTip":"","progress":"","sentenceCredit":"","credit":"","creditShort":""},"course":{"hsk1":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk2":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk3":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":"","l16":"","l17":"","l18":""}},"flash":{"deckClipCount":"","deckClips":"","deckClipsSub":"","clipTag":"","clipFront":"","clipPlay":"","clipHidden":"","clipAgain":"","clipFrom":"","clipsSample":"","pageTitle":"","title":"","intro":"","dueToday":"","totalWords":"","decks":"","reviewMode":"","directionLabel":"","modeZh":"","modeMeaning":"","session":"","progress":"","tapToFlip":"","frontAria":"","rateLabel":"","again":"","againHint":"","hard":"","hardHint":"","good":"","goodHint":"","flip":"","doneTitle":"","doneText":"","sumGood":"","sumHard":"","sumAgain":"","reviewWeak":"","restart":"","deckSaved":"","deckSavedSub":"","deckL1":"","deckL1Sub":"","deckVideo":"","deckVideoSub":"","deckAll":"","deckAllSub":"","deckCount":"","tagL1":"","tagVideo":""},"home":{"pageTitle":"","sceneAlt":"","heroTitle":"","heroTagline":"","heroText":"","ctaStart":"","ctaLevel":"","videosTitle":"","views":"","v1Title":"","v2Title":"","v3Title":"","levelsTitle":"","levelsText":"","beginner":"","intermediate":"","advanced":"","wordsCount":"","levelAria":"","f1Title":"","f1Text":"","f2Title":"","f2Text":"","f3Title":"","f3Text":"","f4Title":"","f4Text":""},"dialect":{"std":"","tw":"","yue":""},"hub":{"pageTitle":"","title":"","intro":"","searchLabel":"","placeholder":"","searchBtn":"","try":"","results":"","clipsCount":"","clipPos":"","prev":"","next":"","openFull":"","noResult":"","library":"","shown":"","fLevel":"","fDialect":"","fType":"","all":"","lvB":"","lvM":"","lvH":"","tVlog":"","tEdu":"","tCartoon":"","tInterview":"","tCooking":"","tNews":"","cover":"","noHsk":"","hskNA":"","channel":"","empty":"","sampleNote":"","twMandarin":"","v1":"","v2":"","v3":"","v4":"","v5":"","v6":"","v7":"","v8":""},"kit":{"pageTitle":"","title":"","intro":"","tryIt":"","vocabTitle":"","vocabNote":"","vocabMeaning1":"","vocabMeaning2":"","vocabMeaning3":"","typeNoun":"","typePhrase":"","noAudioNote":"","togglesTitle":"","togglesNote":"","pinyin":"","translation":"","on":"","off":"","popoverTitle":"","popoverNote":"","tapWord":"","saveTitle":"","saveNote":"","bookmark":"","favorite":"","saveWord":"","savedWord":"","progressTitle":"","progressNote":"","pBar":"","pRing":"","pSteps":"","pctRead":"","stepsOf":"","lessonsDone":"","feedbackTitle":"","feedbackNote":"","question":"","optA":"","optB":"","optC":"","right":"","wrong":"","hint":"","hintText":"","tryAgain":"","statesTitle":"","statesNote":"","stLoading":"","stEmpty":"","stError":"","stDone":"","emptyText":"","errorText":"","retry":"","doneText":"","next":"","a11yTitle":"","a11y1":"","a11y2":"","a11y3":"","a11y4":"","a11y5":""},"footer":{"about":"","terms":"","privacy":"","credits":"","label":""},"legal":{"pageTitle":"","title":"","intro":"","draft":"","draftNote":"","updated":"","tabsLabel":"","external":"","tH":"","t1H":"","t1":"","t2H":"","t2":"","t3H":"","t3":"","t3Link":"","t4H":"","t4":"","t5H":"","t5":"","pH":"","p1H":"","p1":"","p2H":"","p2":"","p3H":"","p3":"","p3Link":"","p3bH":"","p3b":"","p4H":"","p4":"","p5H":"","p5":"","cH":"","cIntro":"","colSource":"","colUse":"","colLicence":"","c1Use":"","c1Lic":"","c2Use":"","c2Lic":"","c3Use":"","c3Lic":"","c4Use":"","c4Lic":"","cNote":"","contactH":"","contact":""},"lesson":{"pageTitle":"","lessonN":"","hskLesson":"","companion":"","bookRef":"","sectionsLabel":"","secDialogue":"","secWords":"","secGrammar":"","secExamples":"","secPractice":"","hDialogue":"","hWords":"","hGrammar":"","hExamples":"","hPractice":"","pinyin":"","translation":"","dialogueNote":"","wordsCount":"","wordsNote":"","showAllWords":"","saveAria":"","unsaveAria":"","outOfSyllabus":"","grammarIntro":"","points1":"","points2":"","points3":"","points4":"","points5":"","wrong":"","right":"","note":"","score":"","scorePerfect":"","scoreRetry":"","tryAgain":"","closeWord":"","chooseAnswer":"","backToLevel":"","prev":"","next":"","finalTest":"","wordsCrumb":"","wordsTitle":"","backToLesson":"","reviewSaved":""},"speakers":{"wang":"","sara":"","ali":"","li":"","seller":"","waiter":"","students":""},"level":{"pageTitle":"","levelPick":"","stage2":"","intro2":"","newWords":"","soon":"","sampleNote2":"","stage3":"","intro3":"","sampleNote3":"","progressNone":"","startLesson":"","home":"","stage":"","intro":"","words":"","lessons":"","levelTest":"","progress":"","progressDone":"","continueLesson":"","sampleNote":"","tabsLabel":"","tabLessons":"","tabVideos":"","tabStories":"","tagDialogue":"","tagWords":"","tagGrammar":"","done":"","continue":"","start":"","showAll":"","showLess":"","testTitle":"","testText":"","testStart":"","levelWords":"","wordsOf":"","reviewFlash":"","streak":"","streakAria":"","v1":"","v2":"","v3":"","s1":"","s2":"","s3":""},"savedPage":{"pageTitle":"","title":"","intro":"","tabsLabel":"","tabWords":"","tabClips":"","tabStories":"","search":"","searchPh":"","from":"","fromAll":"","fromLesson":"","fromStory":"","fromVideo":"","count":"","reviewWords":"","reviewClips":"","remove":"","removeShort":"","undo":"","removed":"","goSource":"","goStory":"","bookmarked":"","favorite":"","sample":"","sampleNote":"","emptyWordsTitle":"","emptyWordsText":"","emptyClipsTitle":"","emptyClipsText":"","emptyStoriesTitle":"","emptyStoriesText":"","noMatch":"","openLibrary":"","openLesson":"","browserNote":""},"stories":{"pageTitle":"","title":"","intro":"","listLabel":"","levelLabel":"","all":"","soon":"","read":"","nextVersion":"","customTitle":"","customText":"","storyAria":"","back":"","storyMeta":"","chapterOf":"","settings":"","pinyin":"","pyAbove":"","pyHidden":"","translation":"","trUnder":"","trHidden":"","fontSize":"","smaller":"","bigger":"","smallerShort":"","biggerShort":"","listenChapter":"","playChapter":"","stopAudio":"","quizTitle":"","score":"","storyWords":"","savedN":"","chapters":"","s1":"","s2":"","s3":"","s4":"","s5":"","m1":"","m2":"","m3":"","m4":"","m5":""},"library":{"sampleBanner":"","tabsLabel":"","tabAll":"","tabProgress":"","tabBookmarks":"","tabFavorites":"","filters":"","fLevel":"","fCategory":"","fDifficulty":"","fTime":"","any":"","cDaily":"","cCulture":"","cTravel":"","cNature":"","cWork":"","cSociety":"","cScience":"","dEasy":"","dMedium":"","dHard":"","tShort":"","tMid":"","tLong":"","results":"","reset":"","min":"","minLong":"","progressN":"","notStarted":"","completed":"","start":"","continue":"","again":"","bookmark":"","unbookmark":"","favorite":"","unfavorite":"","bookmarkShort":"","favoriteShort":"","emptyTitle":"","emptyText":"","emptyTabTitle":"","emptyTabText":"","loading":"","errorTitle":"","errorText":"","retry":"","readProgress":"","sentence":"","trOff":"","trAr":"","trEn":"","closeWord":"","fbRight":"","fbWrong":"","doneTitle":"","doneText":"","nextStory":"","reviewWords":"","sourceTitle":"","sourceSample":"","sourceFuture":"","sampleTag":""},"video":{"pageTitle":"","title":"","embedPlaceholder":"","wordDialog":"","close":"","hearElsewhere":"","segmentsLabel":"","segment":"","prevLine":"","nextLine":"","play":"","pause":"","loop":"","speed":"","pinyin":"","translation":"","grammarPanel":"","backToVideo":"","fullLesson":"","source":"","openYoutube":"","levelFit":"","savedWords":"","dialectTitle":"","dialectText":"","transcript":"","sameLevel":"","r1":"","r2":"","r3":""}}; // every section/key with '' values, written by the build so a first render never breaks
+  var mem = {};
+  var merged = {};
+  function read(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function saved() { var l = read(LANG_KEY); return LANGS[l] ? l : DEFAULT_LANG; }
+  function other(l) { return l === 'ar' ? 'en' : 'ar'; }
+  function dict(l) {
+    if (!mem[l]) { var c = read(CACHE_KEY + l); if (c) { try { mem[l] = JSON.parse(c); } catch (e) {} } }
+    return mem[l] || {};
+  }
+  // project file first, then the uploaded copy of the same file
+  function load(l) {
+    var urls = LANGS[l].files.filter(function (u) { return u && u.indexOf('__') !== 0; });
+    var tryAt = function (k) {
+      return fetch(urls[k], { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { if (k + 1 < urls.length) return tryAt(k + 1); throw e; });
+    };
+    return tryAt(0).then(function (d) { mem[l] = d; merged = {}; write(CACHE_KEY + l, JSON.stringify(d)); return d; });
+  }
+  function deepMerge(a, b) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) out[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') ? deepMerge(a[k], b[k]) : b[k];
+    return out;
+  }
+  // The language's strings, with the other language filling any missing key.
+  function strings(l) { if (!merged[l]) merged[l] = deepMerge(deepMerge(SKELETON, dict(other(l))), dict(l)); return merged[l]; }
+  function lookup(l, key) {
+    var v = key.split('.').reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : undefined; }, strings(l));
+    return typeof v === 'string' ? v : '';
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function digits(l, n) { return l === 'ar' ? String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) : String(n); }
+  return {
+    // call in constructor: adds `lang` to state (from props.lang for child components, else the saved choice)
+    init: function (c, propLang) { c.state = Object.assign({ lang: LANGS[propLang] ? propLang : saved(), i18nRev: 0 }, c.state || {}); },
+    // call in componentDidMount: loads both dictionaries, follows language changes made in other pages/tabs
+    mount: function (c) {
+      var l = c.state.lang;
+      Promise.all([load(l), load(other(l))]).then(function () { c.setState({ i18nRev: c.state.i18nRev + 1 }); }).catch(function () {});
+      c.__i18nStorage = function (e) { if (e.key === LANG_KEY && LANGS[e.newValue] && e.newValue !== c.state.lang) c.setState({ lang: e.newValue }); };
+      try { window.addEventListener('storage', c.__i18nStorage); } catch (e) {}
+    },
+    unmount: function (c) { try { window.removeEventListener('storage', c.__i18nStorage); } catch (e) {} },
+    setLang: function (c, l) { if (!LANGS[l]) return; write(LANG_KEY, l); c.setState({ lang: l }); try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {} },
+    // everything a template needs: s (strings), dir, lang
+    ctx: function (c, langOverride) {
+      var l = langOverride && LANGS[langOverride] ? langOverride : c.state.lang;
+      var self = this;
+      try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {}
+      return {
+        lang: l, dir: LANGS[l].dir, isAr: l === 'ar', start: LANGS[l].start, end: LANGS[l].end,
+        s: strings(l),
+        t: function (key, vars) { return fmt(lookup(l, key), vars); },
+        num: function (n) { return digits(l, n); },
+        pick: function (pair) { return pair ? (pair[l] !== undefined ? pair[l] : pair[other(l)]) : ''; },
+        toggleLang: function () { self.setLang(c, other(l)); }
+      };
+    }
+  };
+})();
+// ── Shared saves: words, story marks, video clips. One place, every page; per-browser until accounts exist. ──
+var HSK_SAVED = (function () {
+  var KEYS = { words: 'hsk.words.saved', marks: 'hsk.stories.marks', clips: 'hsk.clips.saved' };
+  function get(k, d) { try { var v = JSON.parse(window.localStorage.getItem(KEYS[k]) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { window.localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} }
+  return {
+    // words: { 你好: { py, ar, en, from: 'l1' | 'story' | ..., at } }
+    words: function () { return get('words', {}); },
+    hasWord: function (zh) { return !!get('words', {})[zh]; },
+    toggleWord: function (zh, info) { var w = get('words', {}); if (w[zh]) delete w[zh]; else w[zh] = Object.assign({ at: Date.now() }, info || {}); put('words', w); return !!w[zh]; },
+    // story marks: { bm: { id: true }, fav: { id: true } }
+    marks: function (dflt) { return get('marks', dflt || { bm: {}, fav: {} }); },
+    toggleMark: function (kind, id, dflt) { var m = get('marks', dflt || { bm: {}, fav: {} }); m[kind] = m[kind] || {}; if (m[kind][id]) delete m[kind][id]; else m[kind][id] = true; put('marks', m); return m; },
+    // clips: [{ id, q, py, tr, audio, channel, t, pre, post, bg }]
+    clips: function () { return get('clips', []); },
+    setClips: function (list) { put('clips', list); },
+    // re-render a component when saves change in another page or tab
+    watch: function (c) { c.__savedWatch = function (e) { for (var k in KEYS) if (e.key === KEYS[k]) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); return; } }; try { window.addEventListener('storage', c.__savedWatch); } catch (e) {} },
+    unwatch: function (c) { try { window.removeEventListener('storage', c.__savedWatch); } catch (e) {} },
+    bump: function (c) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); }
+  };
+})();
+/* i18n:end */
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let deck0 = 'saved'; try { if (window.location.hash === '#clips') deck0 = 'clips'; } catch (e) {}
+    this.state = { deck: deck0, mode: 'zh', queue: null, pos: 0, flipped: false, sum: { good: 0, hard: 0, again: 0 }, weak: [] };
+    HSK_I18N.init(this);
+  }
+  componentDidMount() {
+    HSK_I18N.mount(this);
+    HSK_SAVED.watch(this);
+  }
+  componentWillUnmount() { HSK_I18N.unmount(this); HSK_SAVED.unwatch(this); clearInterval(this.__iv); }
+  // video cards: clips saved from the "real clips" panel (ClipSearch). Sample clips stand in until some are saved.
+  clipCards() {
+    const saved = HSK_SAVED.clips();
+    if (saved.length) return { list: saved, sample: false };
+    return { sample: true, list: [
+      { q: '多少钱', py: 'duōshao qián', audio: false, tr: { ar: 'بكم؟', en: 'how much?' }, channel: '日常中文', pre: '你说', post: '？我不知道。', bg: 'linear-gradient(135deg, #3442C4, #161B48)' },
+      { q: '谢谢', py: 'xièxie', audio: true, tr: { ar: 'شكرًا', en: 'thank you' }, channel: '北京街头', pre: '老师，', post: '！', bg: 'linear-gradient(135deg, #9C4A6E, #2B2F6E)' },
+      { q: '没关系', py: 'méi guānxi', audio: true, tr: { ar: 'ما عليه', en: 'it’s OK' }, channel: '中文播客', pre: '', post: '，下次吧。', bg: 'linear-gradient(135deg, #1E6B43, #161B48)' }
+    ] };
+  }
+  playClip() {
+    if (this.state.cplay) { clearInterval(this.__iv); this.setState({ cplay: false }); return; }
+    this.setState({ cplay: true, cpos: (this.state.cpos || 0) >= 100 ? 0 : (this.state.cpos || 0) });
+    clearInterval(this.__iv);
+    this.__iv = setInterval(() => { const p = (this.state.cpos || 0) + 5; if (p >= 100) { clearInterval(this.__iv); this.setState({ cpos: 100, cplay: false }); } else this.setState({ cpos: p }); }, 120);
+  }
+  cards() {
+    return {
+      '你好': ['nǐ hǎo', 'مرحبًا', '老师，你好！', 'مرحبًا يا أستاذ!', 'l1', 'hello', 'Hello, teacher!'],
+      '谢谢': ['xièxie', 'شكرًا', '谢谢你们！', 'شكرًا لكم!', 'l1', 'thank you', 'Thank you all!'],
+      '不客气': ['bú kèqi', 'العفو', '谢谢！不客气。', 'شكرًا! العفو.', 'l1', 'you’re welcome', 'Thanks! You’re welcome.'],
+      '再见': ['zàijiàn', 'مع السلامة', '同学们，再见！', 'مع السلامة يا زملاء!', 'l1', 'goodbye', 'Goodbye, classmates!'],
+      '您': ['nín', 'أنت (احترام)', '老师，您好！', 'مرحبًا يا أستاذ!', 'l1', 'you (polite)', 'Hello, teacher!'],
+      '老师': ['lǎoshī', 'معلم، أستاذ', '王老师好！', 'مرحبًا يا أستاذ وانغ!', 'l1', 'teacher', 'Hello, Teacher Wang!'],
+      '大家': ['dàjiā', 'الجميع', '大家好！', 'مرحبًا يا جماعة!', 'l1', 'everyone', 'Hello, everyone!'],
+      '同学': ['tóngxué', 'زميل دراسة', '同学们好！', 'مرحبًا يا زملاء!', 'l1', 'classmate', 'Hello, classmates!'],
+      '喝': ['hē', 'يشرب', '我喝茶。', 'أشرب شاي.', 'video', 'to drink', 'I drink tea.'],
+      '茶': ['chá', 'شاي', '请喝茶。', 'تفضّل الشاي.', 'video', 'tea', 'Please have some tea.'],
+      '什么': ['shénme', 'وش؟ ماذا؟', '您喝什么？', 'وش تشرب؟', 'video', 'what', 'What would you like to drink?'],
+      '请': ['qǐng', 'تفضّل، لو سمحت', '请进！', 'تفضّل ادخل!', 'video', 'please', 'Please come in!']
+    };
+  }
+  deckWords(id) {
+    const all = Object.keys(this.cards());
+    if (id === 'saved') { const mine = Object.keys(HSK_SAVED.words()); return mine.length ? mine : ['喝', '茶', '什么', '请', '您', '不客气']; }
+    if (id === 'clips') return this.clipCards().list.map((x, k) => 'clip:' + k);
+    if (id === 'l1') return all.filter((w) => this.cards()[w][4] === 'l1');
+    if (id === 'video') return all.filter((w) => this.cards()[w][4] === 'video');
+    return all;
+  }
+  startDeck(id, list) { this.setState({ deck: id, queue: list || this.deckWords(id), pos: 0, flipped: false, sum: { good: 0, hard: 0, again: 0 }, weak: [] }); }
+  rate(kind) {
+    const st = this.state; const q = (st.queue || this.deckWords(st.deck)).slice(); const w = q[st.pos];
+    const sum = Object.assign({}, st.sum, { [kind]: st.sum[kind] + 1 });
+    const weak = kind === 'good' ? st.weak : st.weak.concat([w]);
+    if (kind === 'again') q.push(w);
+    clearInterval(this.__iv);
+    this.setState({ queue: q, pos: st.pos + 1, flipped: false, sum, weak, cpos: 0, cplay: false });
+  }
+  renderVals() {
+    const st = this.state; const C = this.cards();
+    const I = HSK_I18N.ctx(this); const F = I.s.flash || {}; const isAr = I.isAr;
+    try { document.title = F.pageTitle || document.title; } catch (e) {}
+    const q = st.queue || this.deckWords(st.deck);
+    const done = st.pos >= q.length;
+    const w = q[Math.min(st.pos, q.length - 1)];
+    const isClip = String(w).indexOf('clip:') === 0;
+    const CC = this.clipCards();
+    const cl = isClip ? CC.list[Number(String(w).slice(5))] || CC.list[0] : null;
+    const mineW = HSK_SAVED.words();
+    // a word saved from a lesson or story that has no sample card: build one from what was saved
+    const c = isClip ? ['', '', '', '', 'video', '', ''] : (C[w] || (mineW[w] ? [mineW[w].py || '', mineW[w].ar || '', '', '', 'saved', mineW[w].en || '', ''] : ['', '', '', '', 'saved', '', '']));
+    const D = [
+      ['saved', F.deckSaved, F.deckSavedSub, '藏', '#FBE3EA'],
+      ['l1', F.deckL1, F.deckL1Sub, '一', '#E6E3FA'],
+      ['video', F.deckVideo, F.deckVideoSub, '影', '#ECE9FB'],
+      ['clips', F.deckClips, F.deckClipsSub, '片', '#FFF1D6'],
+      ['all', F.deckAll, F.deckAllSub, '全', '#F7EAF0']
+    ];
+    const decks = D.map(([id, name, sub, seal, color]) => ({
+      name, sub: I.t(id === 'clips' ? 'flash.deckClipCount' : 'flash.deckCount', { sub, n: I.num(this.deckWords(id).length) }), seal, color,
+      pressed: st.deck === id ? 'true' : 'false', pick: () => this.startDeck(id),
+      style: 'display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 18px; font-family: inherit; cursor: pointer; ' + (st.deck === id ? 'background: #FFFFFF; border: 2px solid #161B48;' : 'background: #FFFFFF; border: 1px solid #F2D6E0;')
+    }));
+    const pill = (on) => 'min-height: 44px; padding: 6px 14px; border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; text-align: ' + I.start + '; cursor: pointer; ' + (on ? 'background: #E6E3FA; border: 1.5px solid #7C86D8;' : 'background: #FBF3F6; border: 1.5px solid #F2D6E0;');
+    const modes = [['zh', F.modeZh], ['ar', F.modeMeaning]].map(([id, label]) => ({ label, pressed: st.mode === id ? 'true' : 'false', style: pill(st.mode === id), pick: () => this.setState({ mode: id, flipped: false }) }));
+    const pos = [[40, 92], [90, 78], [140, 64], [185, 46], [220, 26], [60, 86], [115, 70], [165, 56]];
+    const blossoms = pos.slice(0, Math.min(pos.length, st.sum.good)).map(([x, y], k) => ({ x, y, delay: (k * 0.12) + 's' }));
+    const weakUnique = st.weak.filter((v, i, a) => a.indexOf(v) === i);
+    return {
+      s: I.s, dir: I.dir, lang: I.lang, toggleLang: I.toggleLang, startSide: I.start,
+      branchStyle: 'position: absolute; top: 0; ' + I.end + ': 0; width: 180px; height: auto' + (isAr ? '' : '; transform: scaleX(-1)'),
+      sumGood: I.t('flash.sumGood', { n: I.num(st.sum.good) }), sumHard: I.t('flash.sumHard', { n: I.num(st.sum.hard) }), sumAgain: I.t('flash.sumAgain', { n: I.num(st.sum.again) }),
+      decks, modes, dueToday: I.num(6), total: I.num(Object.keys(C).length),
+      inSession: !done, done,
+      progressText: I.t('flash.progress', { n: I.num(Math.min(st.pos + 1, q.length)), t: I.num(q.length) }),
+      progressPct: Math.round((st.pos / q.length) * 100) + '%',
+      cardClass: 'card3d' + (st.flipped ? ' flipped' : ''),
+      flipped: st.flipped, notFlipped: !st.flipped,
+      flip: () => this.setState({ flipped: !st.flipped }),
+      zhFront: st.mode === 'zh', arFront: st.mode === 'ar',
+      frontAria: I.t('flash.frontAria', { n: I.num(st.pos + 1) }),
+      card: isClip ? { zh: '', py: '', meaning: '', ex: '', exTr: '', tag: '', hasEx: false } : { zh: w, py: c[0], meaning: isAr ? c[1] : c[5], ex: c[2], exTr: isAr ? c[3] : c[6], tag: c[4] === 'l1' ? F.tagL1 : (c[4] === 'saved' ? F.deckSaved : F.tagVideo), hasEx: !!c[2] },
+      rateAgain: () => this.rate('again'), rateHard: () => this.rate('hard'), rateGood: () => this.rate('good'),
+      isClip, notClip: !isClip, showClipSample: st.deck === 'clips' && CC.sample,
+      clip: cl ? { q: cl.q, py: cl.py || '', hasPy: !!cl.py, tr: (cl.tr && typeof cl.tr === 'object') ? I.pick(cl.tr) : (cl.tr || ''), hasTr: !!cl.tr,
+        pre: cl.pre, post: cl.post, bg: cl.bg, from: I.t('flash.clipFrom', { c: cl.channel }), hasVideo: !!cl.video, noVideo: !cl.video, watch: cl.video ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(cl.video) : '', gapWidth: (cl.q.length * 1.05) + 'em',
+        qSize: cl.q.length > 4 ? '40px' : '60px', kind: cl.q.length > 4 ? 'sentence' : 'word', audio: !!cl.audio } : { q: '', py: '', hasPy: false, tr: '', hasTr: false, pre: '', post: '', bg: '', from: '', gapWidth: '0', qSize: '60px', kind: 'word', audio: false, hasVideo: false, noVideo: true, watch: '' },
+      playClip: () => this.playClip(), clipPlaying: !!st.cplay, clipIdle: !st.cplay, clipPlayingPressed: st.cplay ? 'true' : 'false',
+      clipFill: 'display: block; height: 100%; width: ' + (st.cpos || 0) + '%; background: #F6C6D6; border-radius: 999px',
+      replayClip: () => { this.setState({ flipped: false, cpos: 0, cplay: false }); setTimeout(() => this.playClip(), 450); },
+      sum: st.sum, blossoms, hasWeak: weakUnique.length > 0,
+      reviewWeak: () => this.startDeck(st.deck, weakUnique), restart: () => this.startDeck(st.deck)
+    };
+  }
+}
+</script>
+</body>
+</html>

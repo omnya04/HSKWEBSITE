@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Pronunciation button</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Noto+Sans+SC:wght@500;700;900&amp;display=swap">
+<style>
+body{margin:0}
+.pb{transition:background-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.pb:hover{transform:translateY(-1px)}
+.pb:focus-visible,.pb-speed:focus-visible{outline:3px solid #8C84E8;outline-offset:2px}
+.pb[aria-disabled="true"]:hover{transform:none}
+@keyframes pbBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.pb-bar{transform-origin:50% 100%;animation:pbBar .8s ease-in-out infinite}
+.pb-bar.b2{animation-delay:-.27s}.pb-bar.b3{animation-delay:-.54s}
+.pb-slow .pb-bar{animation-duration:1.25s}
+@keyframes pbSpin{to{transform:rotate(360deg)}}
+.pb-spin{transform-origin:50% 50%;animation:pbSpin .9s linear infinite}
+.pb-speed{transition:background-color .2s ease,color .2s ease}
+.pb-fill{transition:width .12s linear}
+@media (prefers-reduced-motion: reduce){.pb,.pb-speed,.pb-fill{transition:none}.pb-bar,.pb-spin{animation:none}}
+</style>
+</helmet>
+<span dir="{{ dir }}" lang="{{ lang }}" class="{{ wrapClass }}" style="{{ wrapStyle }}">
+  <button type="button" class="pb" onClick="{{ play }}" aria-label="{{ aria }}" aria-disabled="{{ disabled }}" aria-pressed="{{ pressed }}" title="{{ title }}" data-audio-kind="{{ kind }}" data-audio-key="{{ audioKey }}" data-audio-src="{{ audioSrc }}" style="{{ btnStyle }}">
+    <span style="{{ iconWrapStyle }}">
+      <sc-if value="{{ showRing }}" hint-placeholder-val="{{ false }}">
+        <svg aria-hidden="true" width="{{ ringSize }}" height="{{ ringSize }}" viewBox="0 0 40 40" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="20" cy="20" r="18" fill="none" stroke="{{ ringTrack }}" stroke-width="2.5"></circle><circle class="pb-fill" cx="20" cy="20" r="18" fill="none" stroke="#161B48" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="{{ ringDash }}" stroke-opacity="{{ ringOpacity }}"></circle></svg>
+      </sc-if>
+      <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+        <svg aria-hidden="true" width="{{ icon }}" height="{{ icon }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+      </sc-if>
+      <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+        <svg aria-hidden="true" class="pb-spin" width="{{ icon }}" height="{{ icon }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>
+      </sc-if>
+      <sc-if value="{{ isPlaying }}" hint-placeholder-val="{{ false }}">
+        <svg aria-hidden="true" width="{{ icon }}" height="{{ icon }}" viewBox="0 0 24 24" fill="currentColor"><rect class="pb-bar" x="4" y="5" width="3.4" height="14" rx="1.7"></rect><rect class="pb-bar b2" x="10.3" y="5" width="3.4" height="14" rx="1.7"></rect><rect class="pb-bar b3" x="16.6" y="5" width="3.4" height="14" rx="1.7"></rect></svg>
+      </sc-if>
+      <sc-if value="{{ isPaused }}" hint-placeholder-val="{{ false }}">
+        <svg aria-hidden="true" width="{{ icon }}" height="{{ icon }}" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>
+      </sc-if>
+      <sc-if value="{{ isMissing }}" hint-placeholder-val="{{ false }}">
+        <svg aria-hidden="true" width="{{ icon }}" height="{{ icon }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg>
+      </sc-if>
+    </span>
+    <sc-if value="{{ showLabel }}" hint-placeholder-val="{{ false }}"><span>{{ label }}</span></sc-if>
+    <sc-if value="{{ showTrack }}" hint-placeholder-val="{{ false }}">
+      <span role="progressbar" aria-label="{{ s.audio.progress }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" style="{{ trackStyle }}"><span class="pb-fill" style="{{ fillStyle }}"></span></span>
+    </sc-if>
+  </button>
+  <sc-if value="{{ showSpeed }}" hint-placeholder-val="{{ false }}">
+    <span role="group" aria-label="{{ s.audio.speed }}" style="{{ speedGroupStyle }}">
+      <button type="button" class="pb-speed" onClick="{{ setNormal }}" aria-pressed="{{ normalPressed }}" style="{{ normalStyle }}">{{ s.audio.normal }}</button>
+      <button type="button" class="pb-speed" onClick="{{ setSlow }}" aria-pressed="{{ slowPressed }}" style="{{ slowStyle }}">{{ s.audio.slow }}</button>
+    </span>
+  </sc-if>
+  <sc-if value="{{ showMissingNote }}" hint-placeholder-val="{{ false }}">
+    <span style="font-size: 12.5px; color: #5B5F8E">{{ s.audio.missingShort }}</span>
+  </sc-if>
+</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zh":{"editor":"text","default":"你好"},"py":{"editor":"text","default":"nǐ hǎo"},"kind":{"editor":"enum","options":["word","sentence"],"default":"word"},"variant":{"editor":"enum","options":["icon","pill","card"],"default":"pill"},"available":{"editor":"boolean","default":true},"onDark":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["ar","en"],"default":"ar"},"preview":{"editor":"enum","options":["live","loading","playing","paused","missing"],"default":"live"},"$preview":{"width":380,"height":64}}'>
+/* i18n:start — generated from project/i18n/i18n-core.js; edit there, then run the build. */
+const HSK_I18N = (function () {
+  var LANG_KEY = 'hsk.lang';
+  var CACHE_KEY = 'hsk.i18n.v1.';
+  var DEFAULT_LANG = 'ar';
+  var LANGS = {
+    ar: { dir: 'rtl', files: ['./i18n/ar.json', '/_blob/cbcc7aa22a8c83bdc53823d201db9d5e'], start: 'right', end: 'left' },
+    en: { dir: 'ltr', files: ['./i18n/en.json', '/_blob/d67beaee43142837ae0afc96b465e9ba'], start: 'left', end: 'right' }
+  };
+  var SKELETON = {"audioKit":{"title":"","intro":"","variants":"","vIcon":"","vPill":"","vCard":"","kinds":"","kWord":"","kSentence":"","kSentenceIcon":"","kSentenceNote":"","sPaused":"","sentenceSample":"","states":"","sIdle":"","sLoading":"","sPlaying":"","sMissing":"","sMissingNote":"","speedNote":"","onDark":"","mapping":"","colWord":"","colPinyin":"","colFile":"","colFallback":"","colStatus":"","stWord":"","stSyll":"","stNone":"","mappingNote":"","tryIt":"","credits":""},"clips":{"open":"","openShort":"","openAria":"","title":"","subtitle":"","close":"","sample":"","sampleNote":"","player":"","playClip":"","counter":"","prev":"","next":"","replay":"","slow":"","caption":"","channel":"","loading":"","noneTitle":"","noneText":"","errorTitle":"","errorText":"","retry":"","searching":"","back":"","save":"","saved":"","saveAria":"","unsaveAria":"","blockedTitle":"","blockedText":"","openYouglish":"","tryParts":"","found":"","saveNeedsClip":"","watchYoutube":"","credit":"","ytTerms":"","gPrivacy":""},"common":{"siteName":"","login":"","otherLangShort":"","switchLangAria":"","breadcrumbLabel":"","levels":"","more":"","back":"","save":"","saved":"","saveAsCard":"","grammarWhy":"","minutes":"","hsk":""},"nav":{"label":"","home":"","levels":"","lessons":"","videos":"","stories":"","flash":"","saved":""},"audio":{"listen":"","playing":"","playingSlow":"","speed":"","normal":"","slow":"","listenAria":"","listenSlowAria":"","missingShort":"","missingAria":"","missingTip":"","listenSentence":"","paused":"","pauseAria":"","resumeAria":"","sentenceAria":"","sentenceSlowAria":"","missingSentenceTip":"","progress":"","sentenceCredit":"","credit":"","creditShort":""},"course":{"hsk1":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk2":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk3":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":"","l16":"","l17":"","l18":""}},"flash":{"deckClipCount":"","deckClips":"","deckClipsSub":"","clipTag":"","clipFront":"","clipPlay":"","clipHidden":"","clipAgain":"","clipFrom":"","clipsSample":"","pageTitle":"","title":"","intro":"","dueToday":"","totalWords":"","decks":"","reviewMode":"","directionLabel":"","modeZh":"","modeMeaning":"","session":"","progress":"","tapToFlip":"","frontAria":"","rateLabel":"","again":"","againHint":"","hard":"","hardHint":"","good":"","goodHint":"","flip":"","doneTitle":"","doneText":"","sumGood":"","sumHard":"","sumAgain":"","reviewWeak":"","restart":"","deckSaved":"","deckSavedSub":"","deckL1":"","deckL1Sub":"","deckVideo":"","deckVideoSub":"","deckAll":"","deckAllSub":"","deckCount":"","tagL1":"","tagVideo":""},"home":{"pageTitle":"","sceneAlt":"","heroTitle":"","heroTagline":"","heroText":"","ctaStart":"","ctaLevel":"","videosTitle":"","views":"","v1Title":"","v2Title":"","v3Title":"","levelsTitle":"","levelsText":"","beginner":"","intermediate":"","advanced":"","wordsCount":"","levelAria":"","f1Title":"","f1Text":"","f2Title":"","f2Text":"","f3Title":"","f3Text":"","f4Title":"","f4Text":""},"dialect":{"std":"","tw":"","yue":""},"hub":{"pageTitle":"","title":"","intro":"","searchLabel":"","placeholder":"","searchBtn":"","try":"","results":"","clipsCount":"","clipPos":"","prev":"","next":"","openFull":"","noResult":"","library":"","shown":"","fLevel":"","fDialect":"","fType":"","all":"","lvB":"","lvM":"","lvH":"","tVlog":"","tEdu":"","tCartoon":"","tInterview":"","tCooking":"","tNews":"","cover":"","noHsk":"","hskNA":"","channel":"","empty":"","sampleNote":"","twMandarin":"","v1":"","v2":"","v3":"","v4":"","v5":"","v6":"","v7":"","v8":""},"kit":{"pageTitle":"","title":"","intro":"","tryIt":"","vocabTitle":"","vocabNote":"","vocabMeaning1":"","vocabMeaning2":"","vocabMeaning3":"","typeNoun":"","typePhrase":"","noAudioNote":"","togglesTitle":"","togglesNote":"","pinyin":"","translation":"","on":"","off":"","popoverTitle":"","popoverNote":"","tapWord":"","saveTitle":"","saveNote":"","bookmark":"","favorite":"","saveWord":"","savedWord":"","progressTitle":"","progressNote":"","pBar":"","pRing":"","pSteps":"","pctRead":"","stepsOf":"","lessonsDone":"","feedbackTitle":"","feedbackNote":"","question":"","optA":"","optB":"","optC":"","right":"","wrong":"","hint":"","hintText":"","tryAgain":"","statesTitle":"","statesNote":"","stLoading":"","stEmpty":"","stError":"","stDone":"","emptyText":"","errorText":"","retry":"","doneText":"","next":"","a11yTitle":"","a11y1":"","a11y2":"","a11y3":"","a11y4":"","a11y5":""},"footer":{"about":"","terms":"","privacy":"","credits":"","label":""},"legal":{"pageTitle":"","title":"","intro":"","draft":"","draftNote":"","updated":"","tabsLabel":"","external":"","tH":"","t1H":"","t1":"","t2H":"","t2":"","t3H":"","t3":"","t3Link":"","t4H":"","t4":"","t5H":"","t5":"","pH":"","p1H":"","p1":"","p2H":"","p2":"","p3H":"","p3":"","p3Link":"","p3bH":"","p3b":"","p4H":"","p4":"","p5H":"","p5":"","cH":"","cIntro":"","colSource":"","colUse":"","colLicence":"","c1Use":"","c1Lic":"","c2Use":"","c2Lic":"","c3Use":"","c3Lic":"","c4Use":"","c4Lic":"","cNote":"","contactH":"","contact":""},"lesson":{"pageTitle":"","lessonN":"","hskLesson":"","companion":"","bookRef":"","sectionsLabel":"","secDialogue":"","secWords":"","secGrammar":"","secExamples":"","secPractice":"","hDialogue":"","hWords":"","hGrammar":"","hExamples":"","hPractice":"","pinyin":"","translation":"","dialogueNote":"","wordsCount":"","wordsNote":"","showAllWords":"","saveAria":"","unsaveAria":"","outOfSyllabus":"","grammarIntro":"","points1":"","points2":"","points3":"","points4":"","points5":"","wrong":"","right":"","note":"","score":"","scorePerfect":"","scoreRetry":"","tryAgain":"","closeWord":"","chooseAnswer":"","backToLevel":"","prev":"","next":"","finalTest":"","wordsCrumb":"","wordsTitle":"","backToLesson":"","reviewSaved":""},"speakers":{"wang":"","sara":"","ali":"","li":"","seller":"","waiter":"","students":""},"level":{"pageTitle":"","levelPick":"","stage2":"","intro2":"","newWords":"","soon":"","sampleNote2":"","stage3":"","intro3":"","sampleNote3":"","progressNone":"","startLesson":"","home":"","stage":"","intro":"","words":"","lessons":"","levelTest":"","progress":"","progressDone":"","continueLesson":"","sampleNote":"","tabsLabel":"","tabLessons":"","tabVideos":"","tabStories":"","tagDialogue":"","tagWords":"","tagGrammar":"","done":"","continue":"","start":"","showAll":"","showLess":"","testTitle":"","testText":"","testStart":"","levelWords":"","wordsOf":"","reviewFlash":"","streak":"","streakAria":"","v1":"","v2":"","v3":"","s1":"","s2":"","s3":""},"savedPage":{"pageTitle":"","title":"","intro":"","tabsLabel":"","tabWords":"","tabClips":"","tabStories":"","search":"","searchPh":"","from":"","fromAll":"","fromLesson":"","fromStory":"","fromVideo":"","count":"","reviewWords":"","reviewClips":"","remove":"","removeShort":"","undo":"","removed":"","goSource":"","goStory":"","bookmarked":"","favorite":"","sample":"","sampleNote":"","emptyWordsTitle":"","emptyWordsText":"","emptyClipsTitle":"","emptyClipsText":"","emptyStoriesTitle":"","emptyStoriesText":"","noMatch":"","openLibrary":"","openLesson":"","browserNote":""},"stories":{"pageTitle":"","title":"","intro":"","listLabel":"","levelLabel":"","all":"","soon":"","read":"","nextVersion":"","customTitle":"","customText":"","storyAria":"","back":"","storyMeta":"","chapterOf":"","settings":"","pinyin":"","pyAbove":"","pyHidden":"","translation":"","trUnder":"","trHidden":"","fontSize":"","smaller":"","bigger":"","smallerShort":"","biggerShort":"","listenChapter":"","playChapter":"","stopAudio":"","quizTitle":"","score":"","storyWords":"","savedN":"","chapters":"","s1":"","s2":"","s3":"","s4":"","s5":"","m1":"","m2":"","m3":"","m4":"","m5":""},"library":{"sampleBanner":"","tabsLabel":"","tabAll":"","tabProgress":"","tabBookmarks":"","tabFavorites":"","filters":"","fLevel":"","fCategory":"","fDifficulty":"","fTime":"","any":"","cDaily":"","cCulture":"","cTravel":"","cNature":"","cWork":"","cSociety":"","cScience":"","dEasy":"","dMedium":"","dHard":"","tShort":"","tMid":"","tLong":"","results":"","reset":"","min":"","minLong":"","progressN":"","notStarted":"","completed":"","start":"","continue":"","again":"","bookmark":"","unbookmark":"","favorite":"","unfavorite":"","bookmarkShort":"","favoriteShort":"","emptyTitle":"","emptyText":"","emptyTabTitle":"","emptyTabText":"","loading":"","errorTitle":"","errorText":"","retry":"","readProgress":"","sentence":"","trOff":"","trAr":"","trEn":"","closeWord":"","fbRight":"","fbWrong":"","doneTitle":"","doneText":"","nextStory":"","reviewWords":"","sourceTitle":"","sourceSample":"","sourceFuture":"","sampleTag":""},"video":{"pageTitle":"","title":"","embedPlaceholder":"","wordDialog":"","close":"","hearElsewhere":"","segmentsLabel":"","segment":"","prevLine":"","nextLine":"","play":"","pause":"","loop":"","speed":"","pinyin":"","translation":"","grammarPanel":"","backToVideo":"","fullLesson":"","source":"","openYoutube":"","levelFit":"","savedWords":"","dialectTitle":"","dialectText":"","transcript":"","sameLevel":"","r1":"","r2":"","r3":""}}; // every section/key with '' values, written by the build so a first render never breaks
+  var mem = {};
+  var merged = {};
+  function read(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function saved() { var l = read(LANG_KEY); return LANGS[l] ? l : DEFAULT_LANG; }
+  function other(l) { return l === 'ar' ? 'en' : 'ar'; }
+  function dict(l) {
+    if (!mem[l]) { var c = read(CACHE_KEY + l); if (c) { try { mem[l] = JSON.parse(c); } catch (e) {} } }
+    return mem[l] || {};
+  }
+  // project file first, then the uploaded copy of the same file
+  function load(l) {
+    var urls = LANGS[l].files.filter(function (u) { return u && u.indexOf('__') !== 0; });
+    var tryAt = function (k) {
+      return fetch(urls[k], { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { if (k + 1 < urls.length) return tryAt(k + 1); throw e; });
+    };
+    return tryAt(0).then(function (d) { mem[l] = d; merged = {}; write(CACHE_KEY + l, JSON.stringify(d)); return d; });
+  }
+  function deepMerge(a, b) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) out[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') ? deepMerge(a[k], b[k]) : b[k];
+    return out;
+  }
+  // The language's strings, with the other language filling any missing key.
+  function strings(l) { if (!merged[l]) merged[l] = deepMerge(deepMerge(SKELETON, dict(other(l))), dict(l)); return merged[l]; }
+  function lookup(l, key) {
+    var v = key.split('.').reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : undefined; }, strings(l));
+    return typeof v === 'string' ? v : '';
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function digits(l, n) { return l === 'ar' ? String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) : String(n); }
+  return {
+    // call in constructor: adds `lang` to state (from props.lang for child components, else the saved choice)
+    init: function (c, propLang) { c.state = Object.assign({ lang: LANGS[propLang] ? propLang : saved(), i18nRev: 0 }, c.state || {}); },
+    // call in componentDidMount: loads both dictionaries, follows language changes made in other pages/tabs
+    mount: function (c) {
+      var l = c.state.lang;
+      Promise.all([load(l), load(other(l))]).then(function () { c.setState({ i18nRev: c.state.i18nRev + 1 }); }).catch(function () {});
+      c.__i18nStorage = function (e) { if (e.key === LANG_KEY && LANGS[e.newValue] && e.newValue !== c.state.lang) c.setState({ lang: e.newValue }); };
+      try { window.addEventListener('storage', c.__i18nStorage); } catch (e) {}
+    },
+    unmount: function (c) { try { window.removeEventListener('storage', c.__i18nStorage); } catch (e) {} },
+    setLang: function (c, l) { if (!LANGS[l]) return; write(LANG_KEY, l); c.setState({ lang: l }); try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {} },
+    // everything a template needs: s (strings), dir, lang
+    ctx: function (c, langOverride) {
+      var l = langOverride && LANGS[langOverride] ? langOverride : c.state.lang;
+      var self = this;
+      try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {}
+      return {
+        lang: l, dir: LANGS[l].dir, isAr: l === 'ar', start: LANGS[l].start, end: LANGS[l].end,
+        s: strings(l),
+        t: function (key, vars) { return fmt(lookup(l, key), vars); },
+        num: function (n) { return digits(l, n); },
+        pick: function (pair) { return pair ? (pair[l] !== undefined ? pair[l] : pair[other(l)]) : ''; },
+        toggleLang: function () { self.setLang(c, other(l)); }
+      };
+    }
+  };
+})();
+// ── Shared saves: words, story marks, video clips. One place, every page; per-browser until accounts exist. ──
+var HSK_SAVED = (function () {
+  var KEYS = { words: 'hsk.words.saved', marks: 'hsk.stories.marks', clips: 'hsk.clips.saved' };
+  function get(k, d) { try { var v = JSON.parse(window.localStorage.getItem(KEYS[k]) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { window.localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} }
+  return {
+    // words: { 你好: { py, ar, en, from: 'l1' | 'story' | ..., at } }
+    words: function () { return get('words', {}); },
+    hasWord: function (zh) { return !!get('words', {})[zh]; },
+    toggleWord: function (zh, info) { var w = get('words', {}); if (w[zh]) delete w[zh]; else w[zh] = Object.assign({ at: Date.now() }, info || {}); put('words', w); return !!w[zh]; },
+    // story marks: { bm: { id: true }, fav: { id: true } }
+    marks: function (dflt) { return get('marks', dflt || { bm: {}, fav: {} }); },
+    toggleMark: function (kind, id, dflt) { var m = get('marks', dflt || { bm: {}, fav: {} }); m[kind] = m[kind] || {}; if (m[kind][id]) delete m[kind][id]; else m[kind][id] = true; put('marks', m); return m; },
+    // clips: [{ id, q, py, tr, audio, channel, t, pre, post, bg }]
+    clips: function () { return get('clips', []); },
+    setClips: function (list) { put('clips', list); },
+    // re-render a component when saves change in another page or tab
+    watch: function (c) { c.__savedWatch = function (e) { for (var k in KEYS) if (e.key === KEYS[k]) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); return; } }; try { window.addEventListener('storage', c.__savedWatch); } catch (e) {} },
+    unwatch: function (c) { try { window.removeEventListener('storage', c.__savedWatch); } catch (e) {} },
+    bump: function (c) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); }
+  };
+})();
+/* i18n:end */
+// Audio-CMN naming: words  → hsk/cmn-{hanzi}.mp3, syllables → syllabs/cmn-{pinyin}{tone}.mp3 (e.g. cmn-ni3.mp3)
+// Sentences resolve through the shared manifest (sent:{zh}) → a Mandarin Sentence Audio file, when one exists.
+const AUDIO_BASE = '/audio/cmn/';
+const TONES = { 'ā': 'a1', 'á': 'a2', 'ǎ': 'a3', 'à': 'a4', 'ē': 'e1', 'é': 'e2', 'ě': 'e3', 'è': 'e4', 'ī': 'i1', 'í': 'i2', 'ǐ': 'i3', 'ì': 'i4', 'ō': 'o1', 'ó': 'o2', 'ǒ': 'o3', 'ò': 'o4', 'ū': 'u1', 'ú': 'u2', 'ǔ': 'u3', 'ù': 'u4', 'ǖ': 'v1', 'ǘ': 'v2', 'ǚ': 'v3', 'ǜ': 'v4', 'ü': 'v0' };
+function numberedSyllables(py) {
+  return String(py || '').toLowerCase().split(/[\s'’-]+/).filter(Boolean).map((syl) => {
+    let tone = '5';
+    const base = syl.replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/g, (ch) => { const m = TONES[ch]; if (m[1] !== '0') tone = m[1]; return m[0]; }).replace(/[^a-zv]/g, '');
+    return base + tone;
+  });
+}
+// Audio bundles: audio/b/NN.json = { word: base64 mp3, 's:ni3': base64 }, NN = sum of code units % 64.
+const AUDIO_BUCKETS = 64;
+function hskAudioData(key) {
+  let n = 0; for (let k = 0; k < key.length; k++) n += key.charCodeAt(k);
+  const id = String(n % AUDIO_BUCKETS).padStart(2, '0');
+  const cache = window.__hskAudioBundles || (window.__hskAudioBundles = {});
+  if (!cache[id]) cache[id] = fetch('./audio/b/' + id + '.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { delete cache[id]; throw e; });
+  return cache[id].then((d) => d[key] || null);
+}
+const RING = 2 * Math.PI * 18;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HSK_I18N.init(this, props.lang);
+    let rate = 1; try { rate = window.localStorage.getItem('hsk.audio.rate') === '0.75' ? 0.75 : 1; } catch (e) {}
+    this.state = Object.assign(this.state, { phase: 'idle', rate, progress: 0 });
+  }
+  componentDidMount() { HSK_I18N.mount(this); }
+  componentWillUnmount() { HSK_I18N.unmount(this); this.stop(); }
+  setRate(rate) { try { window.localStorage.setItem('hsk.audio.rate', String(rate)); } catch (e) {} if (this.__audio) this.__audio.playbackRate = rate; this.setState({ rate }); }
+  stop() {
+    clearTimeout(this.__t); clearInterval(this.__iv);
+    const a = this.__audio; this.__audio = null;
+    if (a) { try { a.pause(); } catch (e) {} if (window.__hskNowPlaying === a) window.__hskNowPlaying = null; }
+  }
+  duration() { const base = this.props.kind === 'sentence' ? 3200 : 1100; return base / this.state.rate; }
+  tick() {
+    clearInterval(this.__iv);
+    this.__iv = setInterval(() => {
+      const p = Math.min(1, this.state.progress + 100 / this.duration());
+      if (p >= 1) { clearInterval(this.__iv); this.setState({ phase: 'idle', progress: 0 }); } else this.setState({ progress: p });
+    }, 100);
+  }
+  // Word: real Audio-CMN recording (word file, or the syllable file for a single character).
+  playWord(zh, py) {
+    this.setState({ phase: 'loading', progress: 0 });
+    const keys = [zh].concat(String(zh).length === 1 ? numberedSyllables(py).map((x) => 's:' + x) : []);
+    const idx = { v: 0 };
+    const next = () => hskAudioData(keys[idx.v]).then((b64) => { if (b64 || idx.v + 1 >= keys.length) return b64; idx.v++; return next(); });
+    next().then((b64) => {
+      if (!b64) { this.setState({ phase: 'idle', progress: 0, failed: true }); return; }
+      const a = new Audio('data:audio/mpeg;base64,' + b64);
+      try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+      a.playbackRate = this.state.rate;
+      if (window.__hskNowPlaying && window.__hskNowPlaying !== a) { try { window.__hskNowPlaying.pause(); } catch (e) {} }
+      window.__hskNowPlaying = a; this.__audio = a;
+      a.addEventListener('timeupdate', () => { if (a.duration) this.setState({ progress: Math.min(1, a.currentTime / a.duration) }); });
+      a.addEventListener('pause', () => { if (this.__audio === a && !a.ended) this.setState({ phase: 'paused' }); });
+      a.addEventListener('play', () => { if (this.__audio === a) this.setState({ phase: 'playing' }); });
+      a.addEventListener('ended', () => { if (this.__audio === a) { this.__audio = null; this.setState({ phase: 'idle', progress: 0 }); } });
+      a.play().catch(() => { this.setState({ phase: 'idle', progress: 0 }); });
+    }).catch(() => this.setState({ phase: 'idle', progress: 0, failed: true }));
+  }
+  press() {
+    const ph = this.state.phase;
+    if (ph === 'loading') return;
+    const a = this.__audio;
+    if (a) {
+      if (ph === 'playing') { a.pause(); return; }
+      if (ph === 'paused') { if (window.__hskNowPlaying && window.__hskNowPlaying !== a) { try { window.__hskNowPlaying.pause(); } catch (e) {} } window.__hskNowPlaying = a; a.playbackRate = this.state.rate; a.play().catch(() => {}); return; }
+    }
+    if (this.props.kind !== 'sentence') { this.stop(); this.playWord(this.props.zh ?? '你好', this.props.py ?? 'nǐ hǎo'); return; }
+    // Sentence recordings aren't hosted yet: UI-only stand-in, idle → loading → playing ⇄ paused → idle
+    if (ph === 'playing') { clearInterval(this.__iv); this.setState({ phase: 'paused' }); return; }
+    if (ph === 'paused') { this.setState({ phase: 'playing' }); this.tick(); return; }
+    this.stop();
+    this.setState({ phase: 'loading', progress: 0 });
+    this.__t = setTimeout(() => { this.setState({ phase: 'playing' }); this.tick(); }, 280);
+  }
+  renderVals() {
+    const i = HSK_I18N.ctx(this, this.props.lang);
+    const s = i.s; const a = s.audio || {};
+    const sentence = this.props.kind === 'sentence';
+    const zh = this.props.zh ?? (sentence ? '我是中国人。' : '你好');
+    const variant = sentence ? (this.props.variant === 'icon' ? 'icon' : 'pill') : (this.props.variant || 'pill');
+    const available = this.props.available !== false && this.props.preview !== 'missing' && !this.state.failed;
+    const pv = this.props.preview;
+    const forced = pv === 'loading' || pv === 'playing' || pv === 'paused';
+    const phase = !available ? 'missing' : (forced ? pv : this.state.phase);
+    const progress = forced ? (pv === 'loading' ? 0 : 0.45) : this.state.progress;
+    const slow = this.state.rate < 1;
+    const dark = !!this.props.onDark;
+    const size = variant === 'card' ? 64 : 44;
+    let bg = dark ? 'rgba(255,255,255,.14)' : '#E6E3FA', fg = dark ? '#FBF3F6' : '#161B48', border = '0';
+    if (phase === 'playing' || phase === 'paused') { bg = '#F6C6D6'; fg = '#161B48'; }
+    if (phase === 'missing') { bg = dark ? 'transparent' : '#F4F2FD'; fg = dark ? '#B9B6EE' : '#7E82AE'; border = '1.5px dashed ' + (dark ? 'rgba(255,255,255,.35)' : '#C2BBEE'); }
+    const pill = variant === 'pill';
+    const idleLabel = sentence ? a.listenSentence : a.listen;
+    const label = phase === 'missing' ? a.missingShort : (phase === 'playing' ? (slow ? a.playingSlow : a.playing) : (phase === 'paused' ? a.paused : idleLabel));
+    const syll = numberedSyllables(this.props.py ?? 'nǐ hǎo');
+    const audioKey = (sentence ? 'sent:' : 'cmn:') + zh;
+    const audioSrc = sentence ? 'manifest:' + audioKey : AUDIO_BASE + 'hsk/cmn-' + zh + '.mp3' + ' | ' + syll.map((x) => AUDIO_BASE + 'syllabs/cmn-' + x + '.mp3').join(' ');
+    const seg = (on) => 'min-height: 32px; padding: 4px 12px; border: 0; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #161B48; color: #FBF3F6' : 'background: transparent; color: ' + (dark ? '#FBF3F6' : '#161B48'));
+    const active = phase === 'playing' || phase === 'paused';
+    let aria;
+    if (phase === 'missing') aria = i.t('audio.missingAria', { zh });
+    else if (phase === 'playing') aria = i.t('audio.pauseAria', { zh });
+    else if (phase === 'paused') aria = i.t('audio.resumeAria', { zh });
+    else aria = sentence ? i.t(slow ? 'audio.sentenceSlowAria' : 'audio.sentenceAria', { zh }) : i.t(slow ? 'audio.listenSlowAria' : 'audio.listenAria', { zh });
+    const pct = Math.round(progress * 100);
+    const ring = sentence && variant === 'icon' && phase !== 'missing';
+    return {
+      s, dir: i.dir, lang: i.lang, kind: sentence ? 'sentence' : 'word',
+      wrapClass: slow ? 'pb-slow' : '',
+      wrapStyle: 'display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: "Baloo Bhaijaan 2", sans-serif; ' + (variant === 'card' ? 'flex-direction: column' : ''),
+      btnStyle: 'position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: ' + size + 'px; height: ' + size + 'px; ' + (pill ? 'padding: 0 16px; border-radius: 999px;' : (variant === 'card' ? 'border-radius: 999px;' : 'border-radius: ' + (sentence ? '999px' : '12px') + ';')) + ' background: ' + bg + '; color: ' + fg + '; border: ' + border + '; font-family: inherit; font-size: 15px; font-weight: 700; cursor: ' + (phase === 'missing' ? 'not-allowed' : 'pointer') + (phase === 'playing' ? '; box-shadow: 0 0 0 4px rgba(246,198,214,.45)' : ''),
+      iconWrapStyle: 'position: relative; display: inline-flex; align-items: center; justify-content: center; ' + (ring ? 'width: 40px; height: 40px' : ''),
+      showRing: ring, ringSize: 40, ringTrack: dark ? 'rgba(255,255,255,.25)' : 'rgba(22,27,72,.12)',
+      ringDash: (RING * progress).toFixed(1) + ' ' + RING.toFixed(1), ringOpacity: progress > 0 ? '1' : '0',
+      icon: variant === 'card' ? 26 : 18,
+      isIdle: phase === 'idle', isLoading: phase === 'loading', isPlaying: phase === 'playing', isPaused: phase === 'paused', isMissing: phase === 'missing',
+      showLabel: pill, label,
+      showTrack: sentence && pill && phase !== 'missing',
+      pct: String(pct),
+      trackStyle: 'display: block; width: 72px; height: 5px; border-radius: 999px; overflow: hidden; background: ' + (active ? 'rgba(22,27,72,.16)' : (dark ? 'rgba(255,255,255,.2)' : 'rgba(22,27,72,.1)')),
+      fillStyle: 'display: block; height: 100%; width: ' + pct + '%; background: #161B48; border-radius: 999px',
+      aria, pressed: phase === 'playing' ? 'true' : 'false',
+      title: phase === 'missing' ? (sentence ? a.missingSentenceTip : a.missingTip) : '',
+      disabled: phase === 'missing' ? 'true' : 'false',
+      play: () => { if (phase !== 'missing' && !forced) this.press(); },
+      showSpeed: available && variant !== 'icon',
+      showMissingNote: !available && variant === 'card',
+      speedGroupStyle: 'display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: ' + (dark ? 'rgba(255,255,255,.1)' : '#FFFFFF') + '; border: 1px solid ' + (dark ? 'rgba(255,255,255,.25)' : '#F2D6E0'),
+      normalPressed: slow ? 'false' : 'true', slowPressed: slow ? 'true' : 'false',
+      normalStyle: seg(!slow), slowStyle: seg(slow),
+      setNormal: () => this.setRate(1), setSlow: () => this.setRate(0.75),
+      audioKey, audioSrc
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Stories</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Noto+Sans+SC:wght@500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#FBF3F6}
+a{color:#161B48;text-decoration:none}a:hover{color:#3B3F86}
+button{font-family:inherit;color:#161B48}
+button:focus-visible,a:focus-visible{outline:3px solid #C79AB9;outline-offset:2px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.in1{animation:fadeUp .8s ease-out both}.in2{animation:fadeUp .8s .12s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pop{animation:pop .3s ease-out both}
+@keyframes tail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 1.8s ease-in-out infinite alternate}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.branch{transform-box:fill-box;transform-origin:100% 0%;animation:sway 7s ease-in-out infinite alternate}
+.tok{transition:background-color .2s ease}
+.tok:hover{background-color:#F4E1E5}
+.story{transition:transform .35s ease,box-shadow .35s ease}
+.story:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(22,27,72,.1)}
+.opt{transition:background-color .25s ease,border-color .25s ease}
+.chip,.ib{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.ib:hover{background-color:#FBE3EA !important}
+@keyframes skPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.sk{animation:skPulse 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.in1,.in2,.pop,.tail,.eye,.branch,.sk{animation:none !important}.tok,.story,.opt,.chip,.ib{transition:none}}
+</style>
+</helmet>
+<div dir="{{ dir }}" lang="{{ lang }}" style="background: #FBF3F6; color: #161B48; font-family: 'Baloo Bhaijaan 2', sans-serif; min-height: 100vh">
+
+  <dc-import name="SiteHeader" active="stories" lang="{{ lang }}" on-toggle-lang="{{ toggleLang }}" hint-size="100%,88px"></dc-import>
+
+  <main style="max-width: 1220px; margin: 0 auto; padding: 0 48px 80px">
+    <div class="in1" style="margin: 8px 0 22px">
+      <h1 style="margin: 0 0 4px; font-size: clamp(32px, 4vw, 46px); line-height: 1.15; font-weight: 800">{{ s.stories.title }}</h1>
+      <p style="margin: 0; font-size: 17px; color: #2B2F6E">{{ s.stories.intro }}</p>
+    </div>
+
+    <div class="in2" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+      <sc-if value="{{ libraryView }}" hint-placeholder-val="{{ true }}">
+      <section aria-label="{{ s.stories.listLabel }}" style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <p role="note" style="display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; background: #FFF6D9; border: 1px dashed #E2C35C; border-radius: 14px; font-size: 14px; line-height: 1.7; color: #5E4A0B">
+          <span aria-hidden="true" style="flex: 0 0 auto; padding: 1px 8px; background: #E2C35C; color: #FFFFFF; border-radius: 6px; font-size: 12px; font-weight: 800">{{ s.library.sampleTag }}</span>{{ s.library.sampleBanner }}
+        </p>
+
+        <div role="tablist" aria-label="{{ s.library.tabsLabel }}" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; align-self: flex-start; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 999px">
+          <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4">
+            <button type="button" role="tab" class="chip" onClick="{{ tb.pick }}" aria-selected="{{ tb.selected }}" style="{{ tb.style }}">{{ tb.label }} <span style="{{ tb.countStyle }}">{{ tb.count }}</span></button>
+          </sc-for>
+        </div>
+
+        <div role="group" aria-label="{{ s.library.filters }}" style="display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 20px">
+          <sc-for list="{{ filterRows }}" as="fr" hint-placeholder-count="4">
+            <div role="group" aria-label="{{ fr.label }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+              <span style="min-width: 96px; font-size: 14px; font-weight: 800; color: #5B5F8E">{{ fr.label }}</span>
+              <sc-for list="{{ fr.options }}" as="fo" hint-placeholder-count="5">
+                <button type="button" class="chip" onClick="{{ fo.pick }}" aria-pressed="{{ fo.pressed }}" style="{{ fo.style }}"><span style="unicode-bidi: isolate">{{ fo.label }}</span></button>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px">
+          <span role="status" style="font-size: 15px; font-weight: 700; color: #2B2F6E">{{ resultsText }}</span>
+          <sc-if value="{{ filtersOn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ resetFilters }}" style="min-height: 36px; padding: 2px 14px; background: transparent; border: 1.5px solid #F2D6E0; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer">{{ s.library.reset }}</button></sc-if>
+        </div>
+
+        <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+          <div role="status" aria-live="polite" aria-label="{{ s.library.loading }}" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
+            <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="6">
+              <div class="sk" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 20px">
+                <div style="display: flex; gap: 12px"><span style="width: 52px; height: 52px; background: #F4ECF1; border-radius: 14px"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 6px"><span style="width: 70%; height: 14px; background: #F4ECF1; border-radius: 6px"></span><span style="width: 45%; height: 12px; background: #F4ECF1; border-radius: 6px"></span></span></div>
+                <span style="height: 6px; background: #F4ECF1; border-radius: 999px"></span>
+                <span style="align-self: flex-end; width: 84px; height: 36px; background: #F4ECF1; border-radius: 999px"></span>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin: 0; text-align: center; font-size: 14px; color: #5B5F8E">{{ s.library.loading }}</p>
+        </sc-if>
+
+        <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 20px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px; text-align: center">
+            <span lang="zh" aria-hidden="true" style="font-family: 'Noto Sans SC', sans-serif; font-size: 44px; font-weight: 900; color: #EE9DB8">断</span>
+            <h2 style="margin: 0; font-size: 20px; font-weight: 800">{{ s.library.errorTitle }}</h2>
+            <p style="margin: 0; font-size: 15px; color: #5B5F8E">{{ s.library.errorText }}</p>
+            <button type="button" onClick="{{ retry }}" style="min-height: 44px; margin-top: 6px; padding: 0 22px; background: #161B48; color: #FBF3F6; border: 0; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer">{{ s.library.retry }}</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 20px; background: #FFFFFF; border: 1px dashed #E3C6D3; border-radius: 22px; text-align: center">
+            <span lang="zh" aria-hidden="true" style="font-family: 'Noto Sans SC', sans-serif; font-size: 44px; font-weight: 900; color: #C2BBEE">空</span>
+            <h2 style="margin: 0; font-size: 20px; font-weight: 800">{{ emptyTitle }}</h2>
+            <p style="margin: 0; font-size: 15px; color: #5B5F8E">{{ emptyText }}</p>
+            <sc-if value="{{ filtersOn }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ resetFilters }}" style="min-height: 44px; margin-top: 6px; padding: 0 22px; background: #161B48; color: #FBF3F6; border: 0; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer">{{ s.library.reset }}</button></sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
+        <sc-for list="{{ stories }}" as="sy" hint-placeholder-count="6">
+          <article class="story" aria-label="{{ sy.title }}" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 20px">
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <span lang="zh" aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; background: {{ sy.color }}; border-radius: 14px; font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 900">{{ sy.seal }}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span lang="zh" dir="ltr" style="align-self: flex-start; font-family: 'Noto Sans SC', sans-serif; font-size: 19px; font-weight: 700; unicode-bidi: isolate">{{ sy.zh }}</span>
+                <span style="font-size: 15px; font-weight: 700; color: #2B2F6E">{{ sy.title }}</span>
+              </span>
+              <span style="display: flex; gap: 2px">
+                <button type="button" class="ib" onClick="{{ sy.toggleBm }}" aria-pressed="{{ sy.bmPressed }}" aria-label="{{ sy.bmLabel }}" title="{{ s.library.bookmarkShort }}" style="{{ sy.bmStyle }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{ sy.bmFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"></path></svg></button>
+                <button type="button" class="ib" onClick="{{ sy.toggleFav }}" aria-pressed="{{ sy.favPressed }}" aria-label="{{ sy.favLabel }}" title="{{ s.library.favoriteShort }}" style="{{ sy.favStyle }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{ sy.favFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"></path></svg></button>
+              </span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 700">
+              <span dir="ltr" style="padding: 2px 10px; background: #161B48; color: #FBF3F6; border-radius: 999px; unicode-bidi: isolate">{{ sy.level }}</span>
+              <span style="padding: 2px 10px; background: #F4F2FD; border-radius: 999px">{{ sy.category }}</span>
+              <span style="{{ sy.diffStyle }}">{{ sy.difficulty }}</span>
+              <span style="padding: 2px 10px; background: #FBF3F6; border-radius: 999px; color: #5B5F8E">{{ sy.minutes }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span role="progressbar" aria-label="{{ s.library.readProgress }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ sy.pct }}" style="flex: 1; display: block; height: 6px; background: #F4ECF1; border-radius: 999px; overflow: hidden"><span style="{{ sy.barStyle }}"></span></span>
+              <span style="{{ sy.progressStyle }}">{{ sy.progressText }}</span>
+            </div>
+            <button type="button" onClick="{{ sy.open }}" style="{{ sy.ctaStyle }}">{{ sy.cta }}</button>
+          </article>
+        </sc-for>
+        </div>
+        </sc-if>
+
+        <div style="position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #161B48; color: #FBF3F6; border-radius: 20px; overflow: hidden">
+          <span lang="zh" aria-hidden="true" style="position: absolute; {{ endSide }}: 12px; bottom: -14px; font-family: 'Noto Sans SC', sans-serif; font-size: 90px; font-weight: 900; opacity: .08">编</span>
+          <span style="align-self: flex-start; padding: 2px 10px; background: #F6C6D6; color: #161B48; border-radius: 999px; font-size: 12px; font-weight: 800">{{ s.stories.nextVersion }}</span>
+          <span style="font-size: 17px; font-weight: 800">{{ s.stories.customTitle }}</span>
+          <span style="font-size: 14px; line-height: 1.7; color: #D9D3F5">{{ s.stories.customText }}</span>
+        </div>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ readerView }}" hint-placeholder-val="{{ false }}">
+      <article aria-label="{{ storyAria }}" class="in1" style="flex: 1 1 100%; max-width: 860px; margin: 0 auto; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <button type="button" onClick="{{ closeStory }}" style="min-height: 44px; padding: 0 18px; background: #FFFFFF; border: 1.5px solid #F2D6E0; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer">{{ s.stories.back }}</button>
+          <span style="flex: 1 1 160px; display: flex; align-items: center; gap: 10px; min-width: 160px">
+            <span role="progressbar" aria-label="{{ s.library.readProgress }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ readPct }}" style="flex: 1; display: block; height: 6px; background: #F4ECF1; border-radius: 999px; overflow: hidden"><span style="{{ readBarStyle }}"></span></span>
+            <span style="font-size: 13px; font-weight: 700; color: #5B5F8E; white-space: nowrap">{{ readText }}</span>
+          </span>
+          <button type="button" class="ib" onClick="{{ rToggleBm }}" aria-pressed="{{ rBmPressed }}" aria-label="{{ rBmLabel }}" style="{{ rBmStyle }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{ rBmFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"></path></svg><span>{{ s.library.bookmarkShort }}</span></button>
+          <button type="button" class="ib" onClick="{{ rToggleFav }}" aria-pressed="{{ rFavPressed }}" aria-label="{{ rFavLabel }}" style="{{ rFavStyle }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{ rFavFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"></path></svg><span>{{ s.library.favoriteShort }}</span></button>
+        </div>
+        <div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 24px 28px; background: #FBE3EA; border-radius: 26px; overflow: hidden; min-height: 200px">
+          <svg aria-hidden="true" viewBox="0 0 360 200" style="{{ catStyle }}">
+            <g class="branch"><path d="M360 0 C 320 16, 290 30, 250 40 C 220 48, 200 50, 170 58" fill="none" stroke="#3A2F5E" stroke-width="4" stroke-linecap="round"/><g fill="#EE9DB8"><circle cx="330" cy="14" r="9"/><circle cx="270" cy="36" r="10"/><circle cx="200" cy="52" r="8"/></g><g fill="#D9577A"><circle cx="270" cy="36" r="3.5"/></g></g>
+            <ellipse cx="160" cy="190" rx="130" ry="10" fill="#161B48" opacity="0.06"/>
+            <g class="tail"><path d="M214 168 C 250 160, 262 128, 244 108" fill="none" stroke="#C79AB9" stroke-width="12" stroke-linecap="round"/></g>
+            <ellipse cx="180" cy="160" rx="46" ry="34" fill="#C79AB9"/>
+            <circle cx="150" cy="118" r="34" fill="#C79AB9"/>
+            <path d="M122 98 L 124 70 L 144 90 Z" fill="#C79AB9"/><path d="M178 98 L 176 70 L 156 90 Z" fill="#C79AB9"/>
+            <path d="M127 92 L 128 78 L 139 89 Z" fill="#EE9DB8"/><path d="M173 92 L 172 78 L 161 89 Z" fill="#EE9DB8"/>
+            <g fill="#161B48"><ellipse class="eye" cx="138" cy="116" rx="4" ry="5"/><ellipse class="eye" cx="162" cy="116" rx="4" ry="5"/></g>
+            <path d="M146 128 q 4 4 8 0" fill="none" stroke="#161B48" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="150" cy="125" r="2.5" fill="#D9577A"/>
+            <g stroke="#161B48" stroke-width="1.4" opacity="0.6"><line x1="118" y1="124" x2="100" y2="120"/><line x1="118" y1="130" x2="100" y2="132"/><line x1="182" y1="124" x2="200" y2="120"/><line x1="182" y1="130" x2="200" y2="132"/></g>
+            <ellipse cx="70" cy="184" rx="34" ry="8" fill="#7C86D8"/><path d="M38 172 h64 l-6 12 h-52 z" fill="#7C86D8"/><ellipse cx="70" cy="172" rx="30" ry="6" fill="#FFFFFF"/>
+          </svg>
+          <div style="position: relative; max-width: 380px">
+            <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 14px; font-weight: 700; color: #9C4A6E">{{ s.stories.storyMeta }} <span style="padding: 1px 8px; background: #FFF6D9; border: 1px dashed #E2C35C; border-radius: 6px; font-size: 12px; color: #5E4A0B">{{ s.library.sampleTag }}</span></p>
+            <h2 style="margin: 0; font-size: 32px; font-weight: 800">{{ s.stories.s1 }} <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-weight: 700">我的小猫</span></h2>
+          </div>
+        </div>
+
+        <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #F2D6E0">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #2B2F6E">
+            <span lang="zh" title="Dì yī zhāng: Wǒ de xiǎo māo Dòudou" style="padding: 4px 12px; background: #ECE9FB; border-radius: 999px; font-family: 'Noto Sans SC', sans-serif">第一章：我的小猫豆豆</span>
+            <span aria-label="{{ chapterOf }}">{{ chapterShort }}</span>
+          </div>
+          <button type="button" onClick="{{ toggleAa }}" aria-expanded="{{ aaExpanded }}" aria-label="{{ s.stories.settings }}" style="min-width: 52px; height: 44px; padding: 0 14px; background: #FFFFFF; border: 1.5px solid #F2D6E0; border-radius: 12px; font-size: 18px; font-weight: 800; cursor: pointer">Aa</button>
+          <sc-if value="{{ aaOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="pop" role="dialog" aria-label="{{ s.stories.settings }}" style="position: absolute; top: 54px; {{ endSide }}: 0; z-index: 3; width: min(320px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 18px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 18px; box-shadow: 0 18px 40px rgba(22,27,72,.16)">
+              <div>
+                <p style="margin: 0 0 8px; font-size: 15px; font-weight: 800">{{ s.stories.pinyin }}</p>
+                <div style="display: flex; gap: 6px">
+                  <button type="button" onClick="{{ pyOn }}" aria-pressed="{{ pyPressed }}" style="{{ pyOnStyle }}">{{ s.stories.pyAbove }}</button>
+                  <button type="button" onClick="{{ pyOff }}" aria-pressed="{{ pyOffPressed }}" style="{{ pyOffStyle }}">{{ s.stories.pyHidden }}</button>
+                </div>
+              </div>
+              <div>
+                <p style="margin: 0 0 8px; font-size: 15px; font-weight: 800">{{ s.stories.translation }}</p>
+                <div style="display: flex; gap: 6px">
+                  <sc-for list="{{ trOpts }}" as="to" hint-placeholder-count="3">
+                    <button type="button" onClick="{{ to.pick }}" aria-pressed="{{ to.pressed }}" lang="{{ to.lang }}" style="{{ to.style }}">{{ to.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <div>
+                <p style="margin: 0 0 8px; font-size: 15px; font-weight: 800">{{ s.stories.fontSize }}</p>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <button type="button" onClick="{{ smaller }}" aria-label="{{ s.stories.smaller }}" style="width: 44px; height: 44px; background: #FBF3F6; border: 1.5px solid #F2D6E0; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer">{{ s.stories.smallerShort }}</button>
+                  <span style="flex: 1; text-align: center; font-size: 15px; font-weight: 700">{{ fontSize }}</span>
+                  <button type="button" onClick="{{ bigger }}" aria-label="{{ s.stories.bigger }}" style="width: 44px; height: 44px; background: #FBF3F6; border: 1.5px solid #F2D6E0; border-radius: 12px; font-size: 18px; font-weight: 800; cursor: pointer">{{ s.stories.biggerShort }}</button>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div lang="zh" style="display: flex; flex-direction: column; gap: 26px; padding: 8px 4px 12px">
+          <sc-for list="{{ paras }}" as="p" hint-placeholder-count="2">
+            <div>
+              <p style="margin: 0; font-family: 'Noto Sans SC', sans-serif; font-size: {{ fontSize }}; font-weight: 500; line-height: {{ lineHeight }}; direction: ltr; text-align: left; text-indent: 2em">
+                <sc-for list="{{ p.tokens }}" as="tk" hint-placeholder-count="12">
+                  <sc-if value="{{ tk.word }}" hint-placeholder-val="{{ true }}"><button type="button" class="tok" onClick="{{ tk.pick }}" aria-label="{{ tk.label }}" style="{{ tk.style }}"><ruby>{{ tk.zh }}<rt style="{{ rtStyle }}">{{ tk.py }}</rt></ruby></button></sc-if>
+                  <sc-if value="{{ tk.punct }}" hint-placeholder-val="{{ false }}"><span>{{ tk.zh }}</span></sc-if>
+                </sc-for>
+              </p>
+              <sc-if value="{{ p.hasSel }}" hint-placeholder-val="{{ false }}">
+                <div class="pop" role="status" lang="{{ lang }}" dir="{{ dir }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px; background: #161B48; color: #FBF3F6; border-radius: 14px">
+                  <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 24px; font-weight: 700">{{ p.sel.zh }}</span>
+                  <span lang="zh-Latn" style="font-size: 15px; color: #D9D3F5">{{ p.sel.py }}</span>
+                  <span style="font-size: 16px">{{ p.sel.meaning }}</span>
+                  <dc-import name="PronounceButton" zh="{{ p.sel.zh }}" py="{{ p.sel.py }}" variant="pill" on-dark="{{ true }}" available="{{ p.sel.available }}" lang="{{ lang }}" hint-size="250px,44px"></dc-import>
+                  <button type="button" onClick="{{ p.sel.save }}" aria-pressed="{{ p.sel.savedPressed }}" style="min-height: 36px; padding: 4px 14px; background: #F6C6D6; color: #161B48; border: 0; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer">{{ p.sel.saveLabel }}</button>
+                  <button type="button" onClick="{{ closeSel }}" aria-label="{{ s.library.closeWord }}" style="margin-inline-start: auto; width: 36px; height: 36px; background: rgba(255,255,255,.12); color: #FBF3F6; border: 0; border-radius: 999px; font-size: 18px; cursor: pointer">×</button>
+                  <div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15)">
+                    <span style="font-size: 13px; font-weight: 700; color: #D9D3F5">{{ s.library.sentence }}</span>
+                    <span lang="zh" dir="ltr" style="flex: 1; min-width: 0; font-family: 'Noto Sans SC', sans-serif; font-size: 18px; unicode-bidi: isolate; text-align: start">{{ p.sel.sentence }}</span>
+                    <button type="button" class="clipb" onClick="{{ p.sel.openVideo }}" aria-expanded="{{ p.sel.videoExpanded }}" aria-label="{{ p.sel.videoAria }}" style="{{ p.sel.videoStyle }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg><span>{{ s.clips.open }}</span></button>
+                  </div>
+                </div>
+                <sc-if value="{{ p.sel.videoOpen }}" hint-placeholder-val="{{ false }}">
+                  <dc-import name="ClipSearch" q="{{ p.sel.sentence }}" words="{{ p.sel.sentenceWords }}" lang="{{ lang }}" on-close="{{ closeVideo }}" hint-size="100%,640px"></dc-import>
+                </sc-if>
+              </sc-if>
+              <sc-if value="{{ showTr }}" hint-placeholder-val="{{ false }}">
+                <p class="pop" lang="{{ trLang }}" dir="{{ trDir }}" style="margin: 10px 0 0; padding: 12px 16px; background: #FBF3F6; border-radius: 14px; font-family: 'Baloo Bhaijaan 2', sans-serif; font-size: 17px; line-height: 1.8; color: #2B2F6E">{{ p.tr }}</p>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+
+        <section aria-label="{{ s.stories.quizTitle }}" style="display: flex; flex-direction: column; gap: 14px; padding: 22px; background: #F3F1FD; border-radius: 24px">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h3 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.stories.quizTitle }}</h3>
+            <span style="font-size: 15px; font-weight: 700; color: #3442C4">{{ score }}</span>
+          </div>
+          <sc-for list="{{ quiz }}" as="q" hint-placeholder-count="3">
+            <div role="group" aria-label="{{ q.text }}" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border-radius: 18px">
+              <div>
+                <p lang="zh" style="margin: 0; font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700"><span dir="ltr" style="unicode-bidi: isolate">{{ q.text }}</span></p>
+                <sc-if value="{{ showPy }}" hint-placeholder-val="{{ true }}"><p lang="zh-Latn" style="margin: 2px 0 0; font-size: 14px; color: #5B5F8E"><span dir="ltr" style="unicode-bidi: isolate">{{ q.py }}</span></p></sc-if>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="3">
+                  <button type="button" class="opt" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button>
+                </sc-for>
+              </div>
+              <sc-if value="{{ q.answered }}" hint-placeholder-val="{{ false }}">
+                <p class="pop" role="status" style="{{ q.fbStyle }}"><span aria-hidden="true">{{ q.fbIcon }}</span> <span>{{ q.fbText }}</span></p>
+              </sc-if>
+            </div>
+          </sc-for>
+        </section>
+
+        <sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}">
+          <section class="pop" role="status" style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: #161B48; color: #FBF3F6; border-radius: 24px; overflow: hidden">
+            <span lang="zh" aria-hidden="true" style="position: absolute; {{ endSide }}: 14px; top: -10px; font-family: 'Noto Sans SC', sans-serif; font-size: 110px; font-weight: 900; opacity: .1">好</span>
+            <h3 style="position: relative; margin: 0; font-size: 24px; font-weight: 800">{{ s.library.doneTitle }}</h3>
+            <p style="position: relative; margin: 0; font-size: 16px; color: #D9D3F5">{{ doneText }}</p>
+            <div style="position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+              <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #F6C6D6; color: #161B48; border-radius: 999px; font-size: 15px; font-weight: 700">{{ s.library.nextStory }}</a>
+              <a href="Flash.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: transparent; color: #FBF3F6; border: 1.5px solid rgba(255,255,255,.4); border-radius: 999px; font-size: 15px; font-weight: 700">{{ s.library.reviewWords }}</a>
+            </div>
+          </section>
+        </sc-if>
+
+        <section aria-label="{{ s.stories.storyWords }}" style="padding: 20px 22px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px">
+            <h3 style="margin: 0; font-size: 20px; font-weight: 800">{{ s.stories.storyWords }}</h3>
+            <span style="font-size: 14px; color: #5B5F8E">{{ savedText }}</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ vocab }}" as="v" hint-placeholder-count="8">
+              <button type="button" onClick="{{ v.toggle }}" aria-pressed="{{ v.pressed }}" style="{{ v.style }}"><span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 17px; font-weight: 700">{{ v.zh }}</span> <span style="font-size: 14px">{{ v.meaning }}</span> <span aria-hidden="true">{{ v.star }}</span></button>
+            </sc-for>
+          </div>
+        </section>
+        <section aria-label="{{ s.library.sourceTitle }}" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; background: #F4F2FD; border-radius: 16px; font-size: 14px; line-height: 1.7; color: #2B2F6E">
+          <strong style="font-size: 15px; color: #161B48">{{ s.library.sourceTitle }}</strong>
+          <span>{{ s.library.sourceSample }}</span>
+          <span style="color: #5B5F8E">{{ s.library.sourceFuture }}</span>
+          <span style="color: #5B5F8E">{{ s.audio.creditShort }} · {{ s.audio.sentenceCredit }}</span>
+        </section>
+        <nav aria-label="{{ s.stories.chapters }}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px">
+          <span style="font-size: 15px; font-weight: 700; color: #5B5F8E">{{ chapterOf }}</span>
+          <a href="#" style="display: flex; align-items: center; min-height: 48px; padding: 0 24px; background: #161B48; color: #FBF3F6; border-radius: 999px; font-size: 16px; font-weight: 700"><span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; margin-inline-end: 6px">第二章：豆豆想出去</span> {{ arrow }}</a>
+        </nav>
+      </article>
+      </sc-if>
+    </div>
+  </main>
+  <dc-import name="SiteFooter" lang="{{ lang }}" hint-size="100%,110px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preview":{"editor":"enum","options":["live","loading","empty","error"],"default":"live"},"$preview":{"width":1440,"height":1100}}'>
+/* i18n:start — generated from project/i18n/i18n-core.js; edit there, then run the build. */
+const HSK_I18N = (function () {
+  var LANG_KEY = 'hsk.lang';
+  var CACHE_KEY = 'hsk.i18n.v1.';
+  var DEFAULT_LANG = 'ar';
+  var LANGS = {
+    ar: { dir: 'rtl', files: ['./i18n/ar.json', '/_blob/cbcc7aa22a8c83bdc53823d201db9d5e'], start: 'right', end: 'left' },
+    en: { dir: 'ltr', files: ['./i18n/en.json', '/_blob/d67beaee43142837ae0afc96b465e9ba'], start: 'left', end: 'right' }
+  };
+  var SKELETON = {"audioKit":{"title":"","intro":"","variants":"","vIcon":"","vPill":"","vCard":"","kinds":"","kWord":"","kSentence":"","kSentenceIcon":"","kSentenceNote":"","sPaused":"","sentenceSample":"","states":"","sIdle":"","sLoading":"","sPlaying":"","sMissing":"","sMissingNote":"","speedNote":"","onDark":"","mapping":"","colWord":"","colPinyin":"","colFile":"","colFallback":"","colStatus":"","stWord":"","stSyll":"","stNone":"","mappingNote":"","tryIt":"","credits":""},"clips":{"open":"","openShort":"","openAria":"","title":"","subtitle":"","close":"","sample":"","sampleNote":"","player":"","playClip":"","counter":"","prev":"","next":"","replay":"","slow":"","caption":"","channel":"","loading":"","noneTitle":"","noneText":"","errorTitle":"","errorText":"","retry":"","searching":"","back":"","save":"","saved":"","saveAria":"","unsaveAria":"","blockedTitle":"","blockedText":"","openYouglish":"","tryParts":"","found":"","saveNeedsClip":"","watchYoutube":"","credit":"","ytTerms":"","gPrivacy":""},"common":{"siteName":"","login":"","otherLangShort":"","switchLangAria":"","breadcrumbLabel":"","levels":"","more":"","back":"","save":"","saved":"","saveAsCard":"","grammarWhy":"","minutes":"","hsk":""},"nav":{"label":"","home":"","levels":"","lessons":"","videos":"","stories":"","flash":"","saved":""},"audio":{"listen":"","playing":"","playingSlow":"","speed":"","normal":"","slow":"","listenAria":"","listenSlowAria":"","missingShort":"","missingAria":"","missingTip":"","listenSentence":"","paused":"","pauseAria":"","resumeAria":"","sentenceAria":"","sentenceSlowAria":"","missingSentenceTip":"","progress":"","sentenceCredit":"","credit":"","creditShort":""},"course":{"hsk1":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk2":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk3":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":"","l16":"","l17":"","l18":""}},"flash":{"deckClipCount":"","deckClips":"","deckClipsSub":"","clipTag":"","clipFront":"","clipPlay":"","clipHidden":"","clipAgain":"","clipFrom":"","clipsSample":"","pageTitle":"","title":"","intro":"","dueToday":"","totalWords":"","decks":"","reviewMode":"","directionLabel":"","modeZh":"","modeMeaning":"","session":"","progress":"","tapToFlip":"","frontAria":"","rateLabel":"","again":"","againHint":"","hard":"","hardHint":"","good":"","goodHint":"","flip":"","doneTitle":"","doneText":"","sumGood":"","sumHard":"","sumAgain":"","reviewWeak":"","restart":"","deckSaved":"","deckSavedSub":"","deckL1":"","deckL1Sub":"","deckVideo":"","deckVideoSub":"","deckAll":"","deckAllSub":"","deckCount":"","tagL1":"","tagVideo":""},"home":{"pageTitle":"","sceneAlt":"","heroTitle":"","heroTagline":"","heroText":"","ctaStart":"","ctaLevel":"","videosTitle":"","views":"","v1Title":"","v2Title":"","v3Title":"","levelsTitle":"","levelsText":"","beginner":"","intermediate":"","advanced":"","wordsCount":"","levelAria":"","f1Title":"","f1Text":"","f2Title":"","f2Text":"","f3Title":"","f3Text":"","f4Title":"","f4Text":""},"dialect":{"std":"","tw":"","yue":""},"hub":{"pageTitle":"","title":"","intro":"","searchLabel":"","placeholder":"","searchBtn":"","try":"","results":"","clipsCount":"","clipPos":"","prev":"","next":"","openFull":"","noResult":"","library":"","shown":"","fLevel":"","fDialect":"","fType":"","all":"","lvB":"","lvM":"","lvH":"","tVlog":"","tEdu":"","tCartoon":"","tInterview":"","tCooking":"","tNews":"","cover":"","noHsk":"","hskNA":"","channel":"","empty":"","sampleNote":"","twMandarin":"","v1":"","v2":"","v3":"","v4":"","v5":"","v6":"","v7":"","v8":""},"kit":{"pageTitle":"","title":"","intro":"","tryIt":"","vocabTitle":"","vocabNote":"","vocabMeaning1":"","vocabMeaning2":"","vocabMeaning3":"","typeNoun":"","typePhrase":"","noAudioNote":"","togglesTitle":"","togglesNote":"","pinyin":"","translation":"","on":"","off":"","popoverTitle":"","popoverNote":"","tapWord":"","saveTitle":"","saveNote":"","bookmark":"","favorite":"","saveWord":"","savedWord":"","progressTitle":"","progressNote":"","pBar":"","pRing":"","pSteps":"","pctRead":"","stepsOf":"","lessonsDone":"","feedbackTitle":"","feedbackNote":"","question":"","optA":"","optB":"","optC":"","right":"","wrong":"","hint":"","hintText":"","tryAgain":"","statesTitle":"","statesNote":"","stLoading":"","stEmpty":"","stError":"","stDone":"","emptyText":"","errorText":"","retry":"","doneText":"","next":"","a11yTitle":"","a11y1":"","a11y2":"","a11y3":"","a11y4":"","a11y5":""},"footer":{"about":"","terms":"","privacy":"","credits":"","label":""},"legal":{"pageTitle":"","title":"","intro":"","draft":"","draftNote":"","updated":"","tabsLabel":"","external":"","tH":"","t1H":"","t1":"","t2H":"","t2":"","t3H":"","t3":"","t3Link":"","t4H":"","t4":"","t5H":"","t5":"","pH":"","p1H":"","p1":"","p2H":"","p2":"","p3H":"","p3":"","p3Link":"","p3bH":"","p3b":"","p4H":"","p4":"","p5H":"","p5":"","cH":"","cIntro":"","colSource":"","colUse":"","colLicence":"","c1Use":"","c1Lic":"","c2Use":"","c2Lic":"","c3Use":"","c3Lic":"","c4Use":"","c4Lic":"","cNote":"","contactH":"","contact":""},"lesson":{"pageTitle":"","lessonN":"","hskLesson":"","companion":"","bookRef":"","sectionsLabel":"","secDialogue":"","secWords":"","secGrammar":"","secExamples":"","secPractice":"","hDialogue":"","hWords":"","hGrammar":"","hExamples":"","hPractice":"","pinyin":"","translation":"","dialogueNote":"","wordsCount":"","wordsNote":"","showAllWords":"","saveAria":"","unsaveAria":"","outOfSyllabus":"","grammarIntro":"","points1":"","points2":"","points3":"","points4":"","points5":"","wrong":"","right":"","note":"","score":"","scorePerfect":"","scoreRetry":"","tryAgain":"","closeWord":"","chooseAnswer":"","backToLevel":"","prev":"","next":"","finalTest":"","wordsCrumb":"","wordsTitle":"","backToLesson":"","reviewSaved":""},"speakers":{"wang":"","sara":"","ali":"","li":"","seller":"","waiter":"","students":""},"level":{"pageTitle":"","levelPick":"","stage2":"","intro2":"","newWords":"","soon":"","sampleNote2":"","stage3":"","intro3":"","sampleNote3":"","progressNone":"","startLesson":"","home":"","stage":"","intro":"","words":"","lessons":"","levelTest":"","progress":"","progressDone":"","continueLesson":"","sampleNote":"","tabsLabel":"","tabLessons":"","tabVideos":"","tabStories":"","tagDialogue":"","tagWords":"","tagGrammar":"","done":"","continue":"","start":"","showAll":"","showLess":"","testTitle":"","testText":"","testStart":"","levelWords":"","wordsOf":"","reviewFlash":"","streak":"","streakAria":"","v1":"","v2":"","v3":"","s1":"","s2":"","s3":""},"savedPage":{"pageTitle":"","title":"","intro":"","tabsLabel":"","tabWords":"","tabClips":"","tabStories":"","search":"","searchPh":"","from":"","fromAll":"","fromLesson":"","fromStory":"","fromVideo":"","count":"","reviewWords":"","reviewClips":"","remove":"","removeShort":"","undo":"","removed":"","goSource":"","goStory":"","bookmarked":"","favorite":"","sample":"","sampleNote":"","emptyWordsTitle":"","emptyWordsText":"","emptyClipsTitle":"","emptyClipsText":"","emptyStoriesTitle":"","emptyStoriesText":"","noMatch":"","openLibrary":"","openLesson":"","browserNote":""},"stories":{"pageTitle":"","title":"","intro":"","listLabel":"","levelLabel":"","all":"","soon":"","read":"","nextVersion":"","customTitle":"","customText":"","storyAria":"","back":"","storyMeta":"","chapterOf":"","settings":"","pinyin":"","pyAbove":"","pyHidden":"","translation":"","trUnder":"","trHidden":"","fontSize":"","smaller":"","bigger":"","smallerShort":"","biggerShort":"","listenChapter":"","playChapter":"","stopAudio":"","quizTitle":"","score":"","storyWords":"","savedN":"","chapters":"","s1":"","s2":"","s3":"","s4":"","s5":"","m1":"","m2":"","m3":"","m4":"","m5":""},"library":{"sampleBanner":"","tabsLabel":"","tabAll":"","tabProgress":"","tabBookmarks":"","tabFavorites":"","filters":"","fLevel":"","fCategory":"","fDifficulty":"","fTime":"","any":"","cDaily":"","cCulture":"","cTravel":"","cNature":"","cWork":"","cSociety":"","cScience":"","dEasy":"","dMedium":"","dHard":"","tShort":"","tMid":"","tLong":"","results":"","reset":"","min":"","minLong":"","progressN":"","notStarted":"","completed":"","start":"","continue":"","again":"","bookmark":"","unbookmark":"","favorite":"","unfavorite":"","bookmarkShort":"","favoriteShort":"","emptyTitle":"","emptyText":"","emptyTabTitle":"","emptyTabText":"","loading":"","errorTitle":"","errorText":"","retry":"","readProgress":"","sentence":"","trOff":"","trAr":"","trEn":"","closeWord":"","fbRight":"","fbWrong":"","doneTitle":"","doneText":"","nextStory":"","reviewWords":"","sourceTitle":"","sourceSample":"","sourceFuture":"","sampleTag":""},"video":{"pageTitle":"","title":"","embedPlaceholder":"","wordDialog":"","close":"","hearElsewhere":"","segmentsLabel":"","segment":"","prevLine":"","nextLine":"","play":"","pause":"","loop":"","speed":"","pinyin":"","translation":"","grammarPanel":"","backToVideo":"","fullLesson":"","source":"","openYoutube":"","levelFit":"","savedWords":"","dialectTitle":"","dialectText":"","transcript":"","sameLevel":"","r1":"","r2":"","r3":""}}; // every section/key with '' values, written by the build so a first render never breaks
+  var mem = {};
+  var merged = {};
+  function read(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function saved() { var l = read(LANG_KEY); return LANGS[l] ? l : DEFAULT_LANG; }
+  function other(l) { return l === 'ar' ? 'en' : 'ar'; }
+  function dict(l) {
+    if (!mem[l]) { var c = read(CACHE_KEY + l); if (c) { try { mem[l] = JSON.parse(c); } catch (e) {} } }
+    return mem[l] || {};
+  }
+  // project file first, then the uploaded copy of the same file
+  function load(l) {
+    var urls = LANGS[l].files.filter(function (u) { return u && u.indexOf('__') !== 0; });
+    var tryAt = function (k) {
+      return fetch(urls[k], { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { if (k + 1 < urls.length) return tryAt(k + 1); throw e; });
+    };
+    return tryAt(0).then(function (d) { mem[l] = d; merged = {}; write(CACHE_KEY + l, JSON.stringify(d)); return d; });
+  }
+  function deepMerge(a, b) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) out[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') ? deepMerge(a[k], b[k]) : b[k];
+    return out;
+  }
+  // The language's strings, with the other language filling any missing key.
+  function strings(l) { if (!merged[l]) merged[l] = deepMerge(deepMerge(SKELETON, dict(other(l))), dict(l)); return merged[l]; }
+  function lookup(l, key) {
+    var v = key.split('.').reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : undefined; }, strings(l));
+    return typeof v === 'string' ? v : '';
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function digits(l, n) { return l === 'ar' ? String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) : String(n); }
+  return {
+    // call in constructor: adds `lang` to state (from props.lang for child components, else the saved choice)
+    init: function (c, propLang) { c.state = Object.assign({ lang: LANGS[propLang] ? propLang : saved(), i18nRev: 0 }, c.state || {}); },
+    // call in componentDidMount: loads both dictionaries, follows language changes made in other pages/tabs
+    mount: function (c) {
+      var l = c.state.lang;
+      Promise.all([load(l), load(other(l))]).then(function () { c.setState({ i18nRev: c.state.i18nRev + 1 }); }).catch(function () {});
+      c.__i18nStorage = function (e) { if (e.key === LANG_KEY && LANGS[e.newValue] && e.newValue !== c.state.lang) c.setState({ lang: e.newValue }); };
+      try { window.addEventListener('storage', c.__i18nStorage); } catch (e) {}
+    },
+    unmount: function (c) { try { window.removeEventListener('storage', c.__i18nStorage); } catch (e) {} },
+    setLang: function (c, l) { if (!LANGS[l]) return; write(LANG_KEY, l); c.setState({ lang: l }); try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {} },
+    // everything a template needs: s (strings), dir, lang
+    ctx: function (c, langOverride) {
+      var l = langOverride && LANGS[langOverride] ? langOverride : c.state.lang;
+      var self = this;
+      try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {}
+      return {
+        lang: l, dir: LANGS[l].dir, isAr: l === 'ar', start: LANGS[l].start, end: LANGS[l].end,
+        s: strings(l),
+        t: function (key, vars) { return fmt(lookup(l, key), vars); },
+        num: function (n) { return digits(l, n); },
+        pick: function (pair) { return pair ? (pair[l] !== undefined ? pair[l] : pair[other(l)]) : ''; },
+        toggleLang: function () { self.setLang(c, other(l)); }
+      };
+    }
+  };
+})();
+// ── Shared saves: words, story marks, video clips. One place, every page; per-browser until accounts exist. ──
+var HSK_SAVED = (function () {
+  var KEYS = { words: 'hsk.words.saved', marks: 'hsk.stories.marks', clips: 'hsk.clips.saved' };
+  function get(k, d) { try { var v = JSON.parse(window.localStorage.getItem(KEYS[k]) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { window.localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} }
+  return {
+    // words: { 你好: { py, ar, en, from: 'l1' | 'story' | ..., at } }
+    words: function () { return get('words', {}); },
+    hasWord: function (zh) { return !!get('words', {})[zh]; },
+    toggleWord: function (zh, info) { var w = get('words', {}); if (w[zh]) delete w[zh]; else w[zh] = Object.assign({ at: Date.now() }, info || {}); put('words', w); return !!w[zh]; },
+    // story marks: { bm: { id: true }, fav: { id: true } }
+    marks: function (dflt) { return get('marks', dflt || { bm: {}, fav: {} }); },
+    toggleMark: function (kind, id, dflt) { var m = get('marks', dflt || { bm: {}, fav: {} }); m[kind] = m[kind] || {}; if (m[kind][id]) delete m[kind][id]; else m[kind][id] = true; put('marks', m); return m; },
+    // clips: [{ id, q, py, tr, audio, channel, t, pre, post, bg }]
+    clips: function () { return get('clips', []); },
+    setClips: function (list) { put('clips', list); },
+    // re-render a component when saves change in another page or tab
+    watch: function (c) { c.__savedWatch = function (e) { for (var k in KEYS) if (e.key === KEYS[k]) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); return; } }; try { window.addEventListener('storage', c.__savedWatch); } catch (e) {} },
+    unwatch: function (c) { try { window.removeEventListener('storage', c.__savedWatch); } catch (e) {} },
+    bump: function (c) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); }
+  };
+})();
+/* i18n:end */
+const MARKS_SAMPLE = { bm: { birthday: true, train: true }, fav: { beijing: true, cat: true } };
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.timer = null;
+    // placeholder library state: id → progress %, bookmarked, favorite
+    this.state = { aa: false, audio: false, apos: 0, open: false, openId: 'cat', tab: 'all', f: { level: 'all', cat: 'all', diff: 'all', time: 'all' },
+      showPy: true, trLang: 'off', sel: null, video: false, size: 26, answers: {}, retried: false };
+    HSK_I18N.init(this);
+  }
+  componentDidMount() { HSK_I18N.mount(this); HSK_SAVED.watch(this); }
+  componentWillUnmount() { HSK_I18N.unmount(this); HSK_SAVED.unwatch(this); if (this.timer) clearInterval(this.timer); }
+  toggleAudio() {
+    if (this.state.audio) { clearInterval(this.timer); this.timer = null; this.setState({ audio: false }); return; }
+    this.setState({ audio: true, apos: this.state.apos >= 100 ? 0 : this.state.apos });
+    this.timer = setInterval(() => { const p = this.state.apos + 2; if (p >= 100) { clearInterval(this.timer); this.timer = null; this.setState({ apos: 100, audio: false }); } else { this.setState({ apos: p }); } }, 300);
+  }
+  // bookmarks/favorites and saved words go through the shared store (HSK_SAVED); sample marks until the user sets any
+  flip(key, id) { HSK_SAVED.toggleMark(key, id, MARKS_SAMPLE); HSK_SAVED.bump(this); }
+  flipWord(t, d) { HSK_SAVED.toggleWord(t, { py: d[0], ar: d[1], en: d[2], audio: !!d[3], from: 'story:cat' }); HSK_SAVED.bump(this); }
+  renderVals() {
+    const st = Object.assign({}, this.state, HSK_SAVED.marks(MARKS_SAMPLE));
+    const savedMap = HSK_SAVED.words();
+    const I = HSK_I18N.ctx(this); const T = I.s.stories || {}; const LB = I.s.library || {}; const isAr = I.isAr;
+    try { document.title = T.pageTitle || document.title; } catch (e) {}
+    const iso = (x) => '⁦' + x + '⁩';
+    // ── PLACEHOLDER library data (design only; real texts come later, after license checks) ──
+    // [id, zh, {ar,en} title, level 1–7 (7 = HSK 7–9), category, difficulty, minutes, progress %, seal, colour]
+    const LIB = [
+      ['cat', '我的小猫', { ar: T.s1, en: T.s1 }, 1, 'daily', 'easy', 2, 40, '猫', '#FBE3EA'],
+      ['home', '我的家', { ar: T.s2, en: T.s2 }, 1, 'daily', 'easy', 3, 0, '家', '#E6E3FA'],
+      ['shop', '去商店', { ar: T.s3, en: T.s3 }, 1, 'daily', 'easy', 3, 100, '店', '#ECE9FB'],
+      ['snow', '下雪了', { ar: T.s4, en: T.s4 }, 2, 'nature', 'easy', 4, 0, '雪', '#E8ECF8'],
+      ['birthday', '生日快乐', { ar: 'عيد ميلاد سعيد', en: 'Happy birthday' }, 2, 'culture', 'medium', 5, 0, '生', '#F7EAF0'],
+      ['train', '坐火车', { ar: 'بالقطار', en: 'By train' }, 3, 'travel', 'medium', 7, 15, '车', '#E6E3FA'],
+      ['beijing', '在北京', { ar: T.s5, en: T.s5 }, 3, 'travel', 'medium', 8, 0, '京', '#FBE3EA'],
+      ['moon', '中秋节', { ar: 'عيد منتصف الخريف', en: 'Mid-Autumn Festival' }, 4, 'culture', 'medium', 10, 0, '月', '#FFF1D6'],
+      ['job', '我的新工作', { ar: 'شغلي الجديد', en: 'My new job' }, 5, 'work', 'hard', 12, 0, '工', '#E8ECF8'],
+      ['city', '城市和农村', { ar: 'المدينة والريف', en: 'City and countryside' }, 6, 'society', 'hard', 15, 0, '城', '#ECE9FB'],
+      ['ai', '人工智能和生活', { ar: 'الذكاء الاصطناعي والحياة', en: 'AI and everyday life' }, 7, 'science', 'hard', 18, 0, '智', '#F7EAF0']
+    ];
+    const lvLabel = (n) => n === 7 ? 'HSK 7–9' : 'HSK ' + n;
+    const CAT = { daily: LB.cDaily, culture: LB.cCulture, travel: LB.cTravel, nature: LB.cNature, work: LB.cWork, society: LB.cSociety, science: LB.cScience };
+    const DIFF = { easy: LB.dEasy, medium: LB.dMedium, hard: LB.dHard };
+    const DIFF_COL = { easy: ['#E3F4EA', '#1E6B43'], medium: ['#FFF1D6', '#7A5208'], hard: ['#FBE3EA', '#9C2F55'] };
+    const timeBand = (m) => m <= 5 ? 'short' : (m <= 10 ? 'mid' : 'long');
+    const f = st.f;
+    const inTab = (x) => st.tab === 'all' || (st.tab === 'progress' && x[7] > 0 && x[7] < 100) || (st.tab === 'bm' && st.bm[x[0]]) || (st.tab === 'fav' && st.fav[x[0]]);
+    const passes = (x) => (f.level === 'all' || x[3] === f.level) && (f.cat === 'all' || x[4] === f.cat) && (f.diff === 'all' || x[5] === f.diff) && (f.time === 'all' || timeBand(x[6]) === f.time);
+    const chip = (on) => 'min-height: 36px; padding: 2px 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #161B48; color: #FBF3F6; border: 1.5px solid #161B48;' : 'background: #FBF3F6; color: #161B48; border: 1.5px solid #F2D6E0;');
+    const setF = (k, v) => this.setState({ f: Object.assign({}, f, { [k]: v }) });
+    const row = (k, label, opts) => ({ label, options: [['all', LB.any]].concat(opts).map(([v, l]) => ({ label: l, pressed: f[k] === v ? 'true' : 'false', style: chip(f[k] === v), pick: () => setF(k, v) })) });
+    const filterRows = [
+      row('level', LB.fLevel, [1, 2, 3, 4, 5, 6, 7].map((n) => [n, iso(lvLabel(n))])),
+      row('cat', LB.fCategory, Object.keys(CAT).map((k) => [k, CAT[k]])),
+      row('diff', LB.fDifficulty, Object.keys(DIFF).map((k) => [k, DIFF[k]])),
+      row('time', LB.fTime, [['short', LB.tShort], ['mid', LB.tMid], ['long', LB.tLong]])
+    ];
+    const filtersOn = Object.keys(f).some((k) => f[k] !== 'all');
+    const TABS = [['all', LB.tabAll], ['progress', LB.tabProgress], ['bm', LB.tabBookmarks], ['fav', LB.tabFavorites]];
+    const tabs = TABS.map(([id, label]) => {
+      const on = st.tab === id; const n = LIB.filter((x) => (id === 'all' || (id === 'progress' && x[7] > 0 && x[7] < 100) || (id === 'bm' && st.bm[x[0]]) || (id === 'fav' && st.fav[x[0]]))).length;
+      return { label, count: I.num(n), selected: on ? 'true' : 'false', pick: () => this.setState({ tab: id }),
+        style: 'display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 2px 16px; border: 0; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #161B48; color: #FBF3F6' : 'background: transparent; color: #161B48'),
+        countStyle: 'min-width: 22px; padding: 0 6px; border-radius: 999px; font-size: 12px; ' + (on ? 'background: rgba(255,255,255,.2)' : 'background: #F4F2FD') };
+    });
+    const ib = (on) => 'display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; height: 40px; padding: 0 8px; background: transparent; border: 0; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: ' + (on ? '#C2457A' : '#5B5F8E');
+    const visible = LIB.filter((x) => inTab(x) && passes(x));
+    const stories = visible.map(([id, zh, tt, lv, cat, diff, mins, pct, seal, color]) => {
+      const title = I.pick(tt); const done = pct >= 100; const bmOn = !!st.bm[id]; const favOn = !!st.fav[id];
+      return { zh, title, seal, color, level: lvLabel(lv), category: CAT[cat], difficulty: DIFF[diff], minutes: I.t('library.minLong', { n: I.num(mins) }),
+        diffStyle: 'padding: 2px 10px; border-radius: 999px; background: ' + DIFF_COL[diff][0] + '; color: ' + DIFF_COL[diff][1],
+        pct: String(pct), barStyle: 'display: block; height: 100%; width: ' + pct + '%; border-radius: 999px; background: ' + (done ? '#3FA36B' : '#161B48'),
+        progressText: done ? LB.completed : (pct > 0 ? I.t('library.progressN', { n: I.num(pct) }) : LB.notStarted),
+        progressStyle: 'font-size: 13px; font-weight: 700; white-space: nowrap; color: ' + (done ? '#1E6B43' : '#5B5F8E'),
+        cta: done ? LB.again : (pct > 0 ? LB.continue : LB.start),
+        ctaStyle: 'align-self: flex-end; min-height: 40px; padding: 0 20px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (pct > 0 && !done ? 'background: #161B48; color: #FBF3F6; border: 0' : 'background: #FFFFFF; color: #161B48; border: 1.5px solid #161B48'),
+        open: () => this.setState({ open: true, openId: id, sel: null }),
+        bmPressed: bmOn ? 'true' : 'false', bmFill: bmOn ? 'currentColor' : 'none', bmStyle: ib(bmOn), bmLabel: I.t(bmOn ? 'library.unbookmark' : 'library.bookmark', { title }), toggleBm: () => this.flip('bm', id),
+        favPressed: favOn ? 'true' : 'false', favFill: favOn ? 'currentColor' : 'none', favStyle: ib(favOn), favLabel: I.t(favOn ? 'library.unfavorite' : 'library.favorite', { title }), toggleFav: () => this.flip('fav', id) };
+    });
+    const pv = st.retried ? 'live' : (this.props.preview || 'live');
+    const isLoading = pv === 'loading', isError = pv === 'error';
+    const isEmpty = !isLoading && !isError && (pv === 'empty' || stories.length === 0);
+    const tabEmpty = st.tab !== 'all' && !filtersOn;
+    // ── sample story (the only one with real text in the design) ──
+    const D = {
+      '我': ['wǒ', 'أنا', 'I, me', true], '有': ['yǒu', 'عندي، يملك', 'to have', true], '一只': ['yì zhī', 'واحد (مصنّف للحيوانات)', 'one (animal measure word)', false], '小猫': ['xiǎo māo', 'قطة صغيرة', 'kitten', false],
+      '它': ['tā', 'هو/هي (لغير الإنسان)', 'it', true], '叫': ['jiào', 'اسمه، يُسمّى', 'to be called', true], '豆豆': ['Dòudou', 'دودو (اسم القطة)', 'Doudou (the cat’s name)', false], '很': ['hěn', 'كثير، جدًا', 'very', true],
+      '小': ['xiǎo', 'صغير', 'small', true], '也': ['yě', 'أيضًا، بعد', 'also', true], '可爱': ['kě’ài', 'لطيف، حلو', 'cute', true], '喜欢': ['xǐhuan', 'يحب', 'to like', true],
+      '喝': ['hē', 'يشرب', 'to drink', true], '牛奶': ['niúnǎi', 'حليب', 'milk', true], '早上': ['zǎoshang', 'الصبح', 'morning', false], '说': ['shuō', 'يقول', 'to say', true],
+      '你好': ['nǐ hǎo', 'مرحبًا', 'hello', false], '喵': ['miāo', 'مياو', 'meow', true], '的': ['de', 'أداة الملكية', 'possessive particle', true]
+    };
+    const gl = (t) => (isAr ? D[t][1] : D[t][2]);
+    const L = [
+      [['我', '有', '一只', '小猫', '。'], 'Wǒ yǒu yì zhī xiǎo māo.', 'عندي قطة صغيرة.', 'I have a little cat.'],
+      [['它', '叫', '豆豆', '。'], 'Tā jiào Dòudou.', 'اسمها دودو.', 'Her name is Doudou.'],
+      [['豆豆', '很', '小', '，', '也', '很', '可爱', '。'], 'Dòudou hěn xiǎo, yě hěn kě’ài.', 'دودو صغيرة، وحلوة كثير.', 'Doudou is small and very cute.'],
+      [['豆豆', '喜欢', '喝', '牛奶', '。'], 'Dòudou xǐhuan hē niúnǎi.', 'دودو تحب تشرب حليب.', 'Doudou likes drinking milk.'],
+      [['早上', '，', '我', '说', '：“', '豆豆', '，', '你好', '！”'], 'Zǎoshang, wǒ shuō: “Dòudou, nǐ hǎo!”', 'الصبح أقول: "مرحبًا يا دودو!"', 'In the morning I say: “Hello, Doudou!”'],
+      [['豆豆', '说', '：“', '喵', '！”'], 'Dòudou shuō: “Miāo!”', 'دودو تقول: "مياو!"', 'Doudou says: “Meow!”'],
+      [['我', '很', '喜欢', '我', '的', '小猫', '。'], 'Wǒ hěn xǐhuan wǒ de xiǎo māo.', 'أحب قطتي الصغيرة كثير.', 'I really love my little cat.']
+    ];
+    const PARA = [[0, 1, 2, 3], [4, 5, 6]];
+    const sentenceZh = (li) => L[li][0].join('').replace(/[“”]/g, (c) => c);
+    const trL = st.trLang;
+    const paras = PARA.map((idx) => {
+      const tokens = [];
+      idx.forEach((li) => L[li][0].forEach((t, ti) => {
+        const d = D[t]; const on = !!(st.sel && st.sel.li === li && st.sel.ti === ti);
+        tokens.push({ zh: t, py: d ? d[0] : '', word: !!d, punct: !d, label: d ? (t + '، ' + gl(t)) : '',
+          pick: () => this.setState({ sel: on ? null : { li, ti }, video: false }),
+          style: 'padding: 0 1px; border: 0; border-radius: 6px; font: inherit; color: inherit; cursor: pointer; ' + (on ? 'background: #F6C6D6;' : 'background: transparent;') });
+      }));
+      let sel = { zh: '', py: '', meaning: '', available: false, saveLabel: '', save: null, savedPressed: 'false', sentence: '', sentenceWords: '', videoOpen: false, videoExpanded: 'false', videoAria: '', openVideo: null, videoStyle: '' };
+      const inPara = !!(st.sel && idx.indexOf(st.sel.li) !== -1);
+      if (inPara) {
+        const t = L[st.sel.li][0][st.sel.ti]; const d = D[t]; const isS = !!savedMap[t];
+        sel = { zh: t, py: d[0], meaning: gl(t), available: d[3], saveLabel: isS ? I.s.common.saved : I.s.common.saveAsCard, savedPressed: isS ? 'true' : 'false',
+          save: () => this.flipWord(t, d),
+          sentence: sentenceZh(st.sel.li), sentenceWords: L[st.sel.li][0].map((w) => (D[w] ? w : '/')).join(' '),
+          videoOpen: !!st.video, videoExpanded: st.video ? 'true' : 'false', videoAria: I.t('clips.openAria', { q: sentenceZh(st.sel.li) }),
+          openVideo: () => this.setState({ video: !st.video }),
+          videoStyle: 'display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; ' + (st.video ? 'background: #FBF3F6; color: #161B48; border: 0' : 'background: rgba(255,255,255,.12); color: #FBF3F6; border: 0') };
+      }
+      return { tokens, hasSel: inPara, sel, tr: idx.map((li) => (trL === 'en' ? L[li][3] : L[li][2])).join(' ') };
+    });
+    const opt = (on) => 'flex: 1; min-height: 44px; padding: 4px 10px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #161B48; color: #FBF3F6; border: 1.5px solid #161B48;' : 'background: #FBF3F6; color: #161B48; border: 1.5px solid #F2D6E0;');
+    const trOpts = [['off', LB.trOff, I.lang], ['ar', LB.trAr, 'ar'], ['en', LB.trEn, 'en']].map(([id, label, lg]) => ({ label, lang: lg, pressed: trL === id ? 'true' : 'false', style: opt(trL === id), pick: () => this.setState({ trLang: id }) }));
+    const secs = Math.round(st.apos * 0.9);
+    const Q = [
+      ['小猫叫什么？', ['豆豆', '小猫', '牛奶'], 0, 'Xiǎo māo jiào shénme?'],
+      ['豆豆喜欢喝什么？', ['茶', '牛奶', '咖啡'], 1, 'Dòudou xǐhuan hē shénme?'],
+      ['豆豆说什么？', ['你好', '喵', '谢谢'], 1, 'Dòudou shuō shénme?']
+    ];
+    let right = 0, done = 0;
+    const quiz = Q.map(([text, opts, ok, qpy], qi) => {
+      const a = st.answers[qi]; const answered = a !== undefined; const good = a === ok;
+      if (answered) { done++; if (good) right++; }
+      return { text, py: qpy, answered,
+        fbIcon: good ? '✓' : '✗', fbText: good ? LB.fbRight : I.t('library.fbWrong', { a: iso(opts[ok]) }),
+        fbStyle: 'display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; font-weight: 700; ' + (good ? 'background: #E3F4EA; color: #1E6B43' : 'background: #FBE3EA; color: #9C2F55'),
+        options: opts.map((label, oi) => {
+        let bg = '#FBF3F6', bd = '#F2D6E0';
+        if (answered && oi === ok) { bg = '#E3F4EA'; bd = '#3FA36B'; } else if (answered && oi === a) { bg = '#FBE3EA'; bd = '#E58AAB'; }
+        return { label, pressed: a === oi ? 'true' : 'false', pick: () => this.setState({ answers: Object.assign({}, st.answers, { [qi]: oi }) }),
+          style: 'min-height: 48px; padding: 8px 12px; background: ' + bg + '; border: 1.5px solid ' + bd + '; border-radius: 14px; font-family: "Noto Sans SC", "Baloo Bhaijaan 2", sans-serif; font-size: 18px; font-weight: 700; cursor: pointer' };
+      }) };
+    });
+    const quizDone = done === Q.length;
+    const vocabList = ['小猫', '叫', '可爱', '喜欢', '喝', '牛奶', '早上', '说'];
+    const vocab = vocabList.map((w) => { const on = !!savedMap[w]; return { zh: w, meaning: gl(w), star: on ? '★' : '☆', pressed: on ? 'true' : 'false',
+      toggle: () => this.flipWord(w, D[w]),
+      style: 'display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 14px; border-radius: 999px; font-family: inherit; cursor: pointer; ' + (on ? 'background: #FBE3EA; border: 1.5px solid #F6C6D6;' : 'background: #FBF3F6; border: 1.5px solid #F2D6E0;') }; });
+    const savedCount = vocabList.filter((w) => savedMap[w]).length;
+    const openItem = LIB.find((x) => x[0] === st.openId) || LIB[0];
+    const readPct = quizDone ? 100 : Math.max(openItem[0] === 'cat' ? 40 : 0, Math.round(done / Q.length * 100 * 0.6 + 40 * (done ? 1 : 0)));
+    const rTitle = I.pick(openItem[2]); const rBm = !!st.bm[openItem[0]]; const rFav = !!st.fav[openItem[0]];
+    const rib = (on) => 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; background: ' + (on ? '#FBE3EA' : '#FFFFFF') + '; border: 1.5px solid ' + (on ? '#F6C6D6' : '#F2D6E0') + '; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: ' + (on ? '#C2457A' : '#161B48');
+    return {
+      s: I.s, dir: I.dir, lang: I.lang, toggleLang: I.toggleLang, endSide: I.end,
+      tabs, filterRows, filtersOn, resetFilters: () => this.setState({ f: { level: 'all', cat: 'all', diff: 'all', time: 'all' } }),
+      resultsText: I.t('library.results', { n: I.num(stories.length) }),
+      isLoading, isError, isEmpty, showGrid: !isLoading && !isError && !isEmpty, skeletons: [1, 2, 3, 4, 5, 6],
+      emptyTitle: tabEmpty ? LB.emptyTabTitle : LB.emptyTitle, emptyText: tabEmpty ? LB.emptyTabText : LB.emptyText,
+      retry: () => this.setState({ retried: true }),
+      catStyle: 'position: absolute; ' + I.end + ': 10px; bottom: 0; width: 320px; height: auto' + (isAr ? '' : '; transform: scaleX(-1)'),
+      storyAria: I.t('stories.storyAria', { title: T.s1 || '' }),
+      chapterOf: I.t('stories.chapterOf', { n: I.num(1), t: I.num(3) }), chapterShort: I.num(1) + ' / ' + I.num(3),
+      arrow: isAr ? '←' : '→',
+      savedText: I.t('stories.savedN', { n: I.num(savedCount) }),
+      paras, showTr: trL !== 'off', trLang: trL === 'en' ? 'en' : 'ar', trDir: trL === 'en' ? 'ltr' : 'rtl', trOpts,
+      closeSel: () => this.setState({ sel: null, video: false }), closeVideo: () => this.setState({ video: false }),
+      rtStyle: st.showPy ? 'font-family: "Baloo Bhaijaan 2", sans-serif; font-size: 0.42em; color: #7E82AE; font-weight: 500' : 'display: none',
+      lineHeight: st.showPy ? '2.6' : '2',
+      aaOpen: st.aa, aaExpanded: st.aa ? 'true' : 'false', toggleAa: () => this.setState({ aa: !st.aa }),
+      pyOn: () => this.setState({ showPy: true }), pyOff: () => this.setState({ showPy: false }),
+      pyPressed: st.showPy ? 'true' : 'false', pyOffPressed: st.showPy ? 'false' : 'true', pyOnStyle: opt(st.showPy), pyOffStyle: opt(!st.showPy),
+      audioOn: st.audio, audioOff: !st.audio, audioLabel: st.audio ? T.stopAudio : T.playChapter, toggleAudio: () => this.toggleAudio(),
+      audioPct: st.apos + '%', audioTime: '0:' + String(secs).padStart(2, '0') + ' / 1:30',
+      libraryView: !st.open, readerView: st.open, closeStory: () => { if (this.timer) { clearInterval(this.timer); this.timer = null; } this.setState({ open: false, sel: null, aa: false, audio: false }); },
+      stories, quiz, vocab, savedCount, quizDone,
+      doneText: I.t('library.doneText', { r: I.num(right), t: I.num(Q.length), n: I.num(savedCount) }),
+      readPct: String(readPct), readText: quizDone ? LB.completed : I.t('library.progressN', { n: I.num(readPct) }),
+      readBarStyle: 'display: block; height: 100%; width: ' + readPct + '%; border-radius: 999px; background: ' + (quizDone ? '#3FA36B' : '#161B48'),
+      rBmPressed: rBm ? 'true' : 'false', rBmFill: rBm ? 'currentColor' : 'none', rBmStyle: rib(rBm), rBmLabel: I.t(rBm ? 'library.unbookmark' : 'library.bookmark', { title: rTitle }), rToggleBm: () => this.flip('bm', openItem[0]),
+      rFavPressed: rFav ? 'true' : 'false', rFavFill: rFav ? 'currentColor' : 'none', rFavStyle: rib(rFav), rFavLabel: I.t(rFav ? 'library.unfavorite' : 'library.favorite', { title: rTitle }), rToggleFav: () => this.flip('fav', openItem[0]),
+      score: quizDone ? I.t('stories.score', { r: I.num(right), t: I.num(Q.length) }) : '',
+      fontSize: st.size + 'px', showPy: st.showPy,
+      smaller: () => this.setState({ size: Math.max(20, st.size - 3) }), bigger: () => this.setState({ size: Math.min(38, st.size + 3) })
+    };
+  }
+}
+</script>
+</body>
+</html>

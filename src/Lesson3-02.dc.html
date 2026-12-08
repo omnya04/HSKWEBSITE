@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Lesson 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Noto+Sans+SC:wght@500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#FBF3F6}
+a{color:#161B48;text-decoration:none}a:hover{color:#3B3F86}
+button{font-family:inherit;color:#161B48}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.in1{animation:fadeUp .8s ease-out both}.in2{animation:fadeUp .8s .12s ease-out both}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.branch{transform-box:fill-box;transform-origin:0% 0%;animation:sway 7s ease-in-out infinite alternate}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.pop{animation:pop .3s ease-out both}
+.tok{transition:background-color .2s ease,color .2s ease}
+.tok:hover{background-color:#F4E1E5}
+.wcard{transition:transform .3s ease,box-shadow .3s ease}
+.wcard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(22,27,72,.1)}
+.opt{transition:background-color .25s ease,border-color .25s ease}
+.opt:hover{border-color:#C79AB9 !important}
+.btn{transition:transform .3s ease}
+.btn:hover{transform:translateY(-2px)}
+@supports (animation-timeline: view()){.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
+@media (prefers-reduced-motion: reduce){.in1,.in2,.branch,.pop,.reveal{animation:none !important}.tok,.wcard,.opt,.btn{transition:none}}
+</style>
+</helmet>
+<div dir="{{ dir }}" lang="{{ lang }}" style="background: #FBF3F6; color: #161B48; font-family: 'Baloo Bhaijaan 2', sans-serif; min-height: 100vh">
+  <dc-import name="SiteHeader" active="lessons" lang="{{ lang }}" on-toggle-lang="{{ toggleLang }}" hint-size="100%,88px"></dc-import>
+
+<sc-if value="{{ lessonView }}" hint-placeholder-val="{{ true }}">
+  <main style="max-width: 1120px; margin: 0 auto; padding: 0 48px 80px">
+    <nav aria-label="{{ s.common.breadcrumbLabel }}" class="in1" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; font-size: 15px; color: #5B5F8E">
+      <a href="Level.dc.html" style="color: #5B5F8E">{{ s.common.levels }}</a><span aria-hidden="true">{{ crumbSep }}</span>
+      <a href="Level.dc.html" style="color: #5B5F8E">HSK 3</a><span aria-hidden="true">{{ crumbSep }}</span>
+      <span aria-current="page" style="font-weight: 700; color: #161B48">{{ lessonN }}</span>
+    </nav>
+
+    <section class="in2" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 28px 32px; background: #FBE3EA; border-radius: 26px; overflow: hidden">
+      <svg aria-hidden="true" viewBox="0 0 1000 200" preserveAspectRatio="xMinYMax slice" style="{{ heroArtStyle }}">
+        <path d="M0 200 V140 C 80 110, 170 120, 260 140 C 350 160, 450 130, 560 160 L 700 200 Z" fill="#EECAD8"></path>
+        <g class="branch">
+          <path d="M0 30 C 50 40, 90 56, 130 72 C 160 84, 190 86, 220 92" fill="none" stroke="#3A2F5E" stroke-width="5" stroke-linecap="round"></path>
+          <g fill="#EE9DB8"><circle cx="40" cy="36" r="10"></circle><circle cx="100" cy="62" r="11"></circle><circle cx="160" cy="84" r="9"></circle><circle cx="214" cy="92" r="8"></circle></g>
+          <g fill="#D9577A"><circle cx="40" cy="36" r="3.5"></circle><circle cx="100" cy="62" r="4"></circle></g>
+        </g>
+      </svg>
+      <span lang="zh" style="position: relative; display: flex; align-items: center; justify-content: center; min-width: 72px; height: 72px; padding: 0 10px; background: #161B48; color: #FBF3F6; border-radius: 16px; font-family: 'Noto Sans SC', sans-serif; font-size: 36px; font-weight: 900">二</span>
+      <div style="position: relative; flex: 1 1 360px; min-width: 0">
+        <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #9C4A6E">{{ hskLesson }}</p>
+        <h1 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; font-weight: 800">{{ title }} <span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; font-weight: 700; unicode-bidi: isolate">你们想吃什么就点什么</span></h1>
+        <p style="margin: 8px 0 0; font-size: 16px; color: #2B2F6E">{{ c.desc }}</p>
+      </div>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; background: rgba(255,255,255,.8); border-radius: 16px; font-size: 14px">
+        <span style="font-weight: 700">{{ s.lesson.companion }} <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif">新HSK教程3</span></span>
+        <span style="color: #5B5F8E">{{ bookRef }}</span>
+      </div>
+    </section>
+
+    <nav aria-label="{{ s.lesson.sectionsLabel }}" style="position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; padding: 10px 0; background: #FBF3F6">
+      <sc-for list="{{ secNav }}" as="sn" hint-placeholder-count="5">
+        <a href="{{ sn.href }}" style="padding: 8px 16px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 999px; font-size: 15px; font-weight: 700">{{ sn.label }}</a>
+      </sc-for>
+    </nav>
+
+    <section id="dialogue" class="reveal" style="padding-top: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px">
+        <h2 style="margin: 0; font-size: 28px; font-weight: 800">{{ hDialogue }}</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" onClick="{{ togglePy }}" aria-pressed="{{ pyPressed }}" style="{{ pyStyle }}">{{ s.lesson.pinyin }}</button>
+          <button type="button" onClick="{{ toggleAr }}" aria-pressed="{{ arPressed }}" style="{{ arStyle }}">{{ s.lesson.translation }}</button>
+        </div>
+      </div>
+      <p style="margin: 0 0 18px; font-size: 15px; color: #5B5F8E">{{ s.lesson.dialogueNote }}</p>
+      <div style="position: relative; background: linear-gradient(160deg, #EFEAFB 0%, #F7ECEE 55%, #EEEBFC 100%); border-radius: 26px; overflow: hidden">
+      <ol style="position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 28px clamp(16px, 4vw, 56px); list-style: none">
+        <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="8">
+          <li style="display: flex; gap: 12px; align-items: flex-start; flex-direction: {{ ln.dir }}">
+            <span lang="zh" title="{{ ln.who }}" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: {{ ln.color }}; border-radius: 12px; font-family: 'Noto Sans SC', sans-serif; font-size: 18px; font-weight: 900">{{ ln.seal }}</span>
+            <div style="max-width: 78%; display: flex; flex-direction: column; gap: 4px; align-items: {{ ln.align }}">
+              <span style="font-size: 13px; font-weight: 700; color: #2B2F6E">{{ ln.who }}</span>
+              <div style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 6px 18px rgba(22,27,72,.08)">
+                <div style="flex: 1; min-width: 0">
+                <p lang="zh" dir="ltr" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; margin: 0; font-family: 'Noto Sans SC', sans-serif; font-size: 24px; font-weight: 700">
+                  <sc-for list="{{ ln.tokens }}" as="tk" hint-placeholder-count="3">
+                    <sc-if value="{{ tk.word }}" hint-placeholder-val="{{ true }}">
+                      <button type="button" class="tok" onClick="{{ tk.pick }}" aria-label="{{ tk.label }}" aria-expanded="{{ tk.expanded }}" style="{{ tk.style }}">{{ tk.zh }}</button>
+                    </sc-if>
+                    <sc-if value="{{ tk.punct }}" hint-placeholder-val="{{ false }}"><span>{{ tk.zh }}</span></sc-if>
+                  </sc-for>
+                </p>
+                <sc-if value="{{ showPy }}" hint-placeholder-val="{{ true }}"><p lang="zh-Latn" dir="ltr" style="margin: 4px 0 0; font-size: 15px; color: #5B5F8E; text-align: left">{{ ln.py }}</p></sc-if>
+                <sc-if value="{{ showAr }}" hint-placeholder-val="{{ true }}"><p style="margin: 4px 0 0; font-size: 16px; color: #2B2F6E">{{ ln.tr }}</p></sc-if>
+                <div style="display: flex; margin-top: 8px"><button type="button" class="clipb" onClick="{{ ln.openClip }}" aria-expanded="{{ ln.clipExpanded }}" aria-label="{{ ln.clipAria }}" style="{{ ln.clipStyle }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg><span>{{ s.clips.open }}</span></button></div>
+                </div>
+              </div>
+              <sc-if value="{{ ln.hasSel }}" hint-placeholder-val="{{ false }}">
+                <div class="pop" role="status" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; background: #161B48; color: #FBF3F6; border-radius: 14px">
+                  <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700">{{ ln.sel.zh }}</span>
+                  <span lang="zh-Latn" style="font-size: 15px; color: #D9D3F5">{{ ln.sel.py }}</span>
+                  <span style="font-size: 16px">{{ ln.sel.meaning }}</span>
+                  <dc-import name="PronounceButton" zh="{{ ln.sel.zh }}" py="{{ ln.sel.py }}" variant="pill" on-dark="{{ true }}" available="{{ ln.sel.available }}" lang="{{ lang }}" hint-size="250px,44px"></dc-import>
+                  <button type="button" onClick="{{ ln.sel.save }}" aria-pressed="{{ ln.sel.savedPressed }}" style="min-height: 36px; padding: 4px 14px; background: #F6C6D6; color: #161B48; border: 0; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer">{{ ln.sel.saveLabel }}</button>
+                  <button type="button" class="clipb" onClick="{{ ln.sel.openClip }}" aria-expanded="{{ ln.sel.clipExpanded }}" aria-label="{{ ln.sel.clipAria }}" style="{{ ln.sel.clipStyle }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg><span>{{ s.clips.openShort }}</span></button>
+                  <a href="{{ ln.sel.gref }}" style="font-size: 14px; font-weight: 700; color: #FBF3F6; text-decoration: underline">{{ s.common.grammarWhy }}</a>
+                  <button type="button" onClick="{{ closeSel }}" aria-label="{{ s.lesson.closeWord }}" style="margin-inline-start: auto; width: 36px; height: 36px; background: rgba(255,255,255,.12); color: #FBF3F6; border: 0; border-radius: 999px; font-size: 18px; cursor: pointer">×</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ ln.clipOpen }}" hint-placeholder-val="{{ false }}">
+                <dc-import name="ClipSearch" q="{{ ln.clipQ }}" py="{{ ln.clipPy }}" tr="{{ ln.clipTr }}" audio="{{ ln.clipAudio }}" words="{{ ln.clipWords }}" lang="{{ lang }}" on-close="{{ closeClip }}" hint-size="100%,640px"></dc-import>
+              </sc-if>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+      </div>
+    </section>
+
+    <section id="words" class="reveal" style="padding-top: 48px">
+      <h2 style="margin: 0 0 6px; font-size: 28px; font-weight: 800">{{ hWords }} <span style="font-size: 18px; font-weight: 600; color: #5B5F8E">{{ wordsCount }}</span></h2>
+      <p style="margin: 0 0 18px; font-size: 15px; color: #5B5F8E">{{ wordsNote }}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px">
+        <sc-for list="{{ wordsPreview }}" as="w" hint-placeholder-count="4">
+          <article class="wcard" aria-label="{{ w.zh }}" style="position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #FFFFFF; border: 1.5px solid #F2D6E0; border-radius: 20px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+              <span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; font-size: 32px; font-weight: 700; unicode-bidi: isolate">{{ w.zh }}</span>
+              <dc-import name="PronounceButton" zh="{{ w.zh }}" py="{{ w.py }}" variant="icon" available="{{ w.available }}" lang="{{ lang }}" hint-size="44px,44px"></dc-import>
+            </div>
+            <span lang="zh-Latn" dir="ltr" style="align-self: flex-start; font-size: 16px; color: #5B5F8E; unicode-bidi: isolate">{{ w.py }}</span>
+            <span style="font-size: 17px; font-weight: 700">{{ w.meaning }}</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px">
+              <span style="padding: 2px 10px; background: #F4F2FD; border-radius: 999px; font-size: 13px; font-weight: 700">{{ w.type }}</span>
+              <span style="display: flex; gap: 6px"><button type="button" class="clipb" onClick="{{ w.openVideo }}" aria-label="{{ w.videoAria }}" title="{{ s.clips.openShort }}" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #FBF3F6; color: #161B48; border: 1.5px solid #F2D6E0; border-radius: 12px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg></button><button type="button" onClick="{{ w.toggle }}" aria-pressed="{{ w.pressed }}" aria-label="{{ w.saveAria }}" style="{{ w.saveStyle }}"><span aria-hidden="true">{{ w.star }}</span></button></span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: center; margin-top: 18px">
+        <button type="button" class="btn" onClick="{{ openWords }}" style="min-height: 44px; padding: 10px 24px; background: #FFFFFF; color: #161B48; border: 1.5px solid #161B48; border-radius: 999px; font-size: 16px; font-weight: 700; cursor: pointer">{{ showAllWords }}</button>
+      </div>
+    </section>
+
+    <section id="grammar" class="reveal" style="padding-top: 48px">
+      <h2 style="margin: 0 0 6px; font-size: 28px; font-weight: 800">{{ hGrammar }}</h2>
+      <p style="margin: 0 0 20px; font-size: 16px; color: #5B5F8E">{{ grammarIntro }}</p>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <sc-for list="{{ grammar }}" as="g" hint-placeholder-count="3">
+        <article id="{{ g.id }}" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px; scroll-margin-top: 70px">
+          <header style="display: flex; align-items: center; gap: 12px">
+            <span style="{{ g.badgeStyle }}">{{ g.badge }}</span>
+            <h3 style="margin: 0; font-size: 22px; font-weight: 800"><sc-for list="{{ g.h }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for></h3>
+          </header>
+          <p style="margin: 0; font-size: 17px; line-height: 1.9; color: #232766"><sc-for list="{{ g.p }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for></p>
+          <sc-if value="{{ g.hasF }}" hint-placeholder-val="{{ true }}">
+            <div dir="ltr" style="{{ g.formulaStyle }}">
+              <sc-for list="{{ g.formula }}" as="fi" hint-placeholder-count="3">
+                <span lang="{{ fi.lang }}" dir="{{ fi.dir }}" aria-hidden="{{ fi.hidden }}" style="{{ fi.style }}">{{ fi.t }}</span>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ g.hasEx }}" hint-placeholder-val="{{ true }}">
+            <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none">
+              <sc-for list="{{ g.ex }}" as="e" hint-placeholder-count="3">
+                <li style="padding: 10px 14px; background: #FBF3F6; border-radius: 12px"><span dir="ltr" style="display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; unicode-bidi: isolate"><span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700">{{ e.zh }}</span><span lang="zh-Latn" style="font-size: 14px; color: #5B5F8E">{{ e.py }}</span></span><br><span style="font-size: 15px">{{ e.tr }}</span></li>
+              </sc-for>
+            </ul>
+          </sc-if>
+          <sc-for list="{{ g.notes }}" as="nt" hint-placeholder-count="1">
+            <p style="margin: 0; padding: 10px 14px; background: #ECE9FB; border-radius: 12px; font-size: 16px; line-height: 1.8"><b>{{ s.lesson.note }}</b> <sc-for list="{{ nt.segs }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for></p>
+          </sc-for>
+          <sc-if value="{{ g.hasBad }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <span style="flex: 1 1 200px; padding: 10px 14px; background: #FBE3EA; border-radius: 12px; font-size: 16px"><b style="color: #B8456A">{{ s.lesson.wrong }}</b> <sc-for list="{{ g.bad }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for>: <sc-for list="{{ g.why }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for></span>
+              <span style="flex: 1 1 200px; padding: 10px 14px; background: #E6E3FA; border-radius: 12px; font-size: 16px"><b style="color: #3442C4">{{ s.lesson.right }}</b> <sc-for list="{{ g.good }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="font-weight: 800">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for></span>
+            </div>
+          </sc-if>
+        </article>
+        </sc-for>
+        <article id="g-tip" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #161B48; color: #FBF3F6; border-radius: 22px; scroll-margin-top: 70px">
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800"><sc-for list="{{ c.tipTitle }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="{{ tipBold }}">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for></h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #D9D3F5"><sc-for list="{{ c.tipBody }}" as="sg" hint-placeholder-count="1"><sc-if value="{{ sg.zh }}" hint-placeholder-val="{{ false }}"><span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; unicode-bidi: isolate">{{ sg.t }}</span></sc-if><sc-if value="{{ sg.b }}" hint-placeholder-val="{{ false }}"><b style="{{ tipBold }}">{{ sg.t }}</b></sc-if><sc-if value="{{ sg.plain }}" hint-placeholder-val="{{ true }}">{{ sg.t }}</sc-if></sc-for></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="examples" class="reveal" style="padding-top: 48px">
+      <h2 style="margin: 0 0 18px; font-size: 28px; font-weight: 800">{{ hExamples }}</h2>
+      <ul style="display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{ examples }}" as="ex" hint-placeholder-count="5">
+          <li style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 16px">
+            <sc-if value="{{ ex.noAudio }}" hint-placeholder-val="{{ true }}"><button type="button" class="clipb" onClick="{{ ex.openVideo }}" aria-label="{{ ex.videoAria }}" title="{{ s.clips.openShort }}" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #FBF3F6; color: #161B48; border: 1.5px solid #F2D6E0; border-radius: 999px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg></button></sc-if>
+            <span dir="ltr" style="flex: 1 1 auto; display: flex; justify-content: flex-start"><span dir="ltr" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; unicode-bidi: isolate"><span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 700">{{ ex.zh }}</span><span lang="zh-Latn" style="font-size: 15px; color: #5B5F8E">{{ ex.py }}</span></span></span>
+            <span style="font-size: 16px; color: #2B2F6E">{{ ex.tr }}</span>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <section id="practice" class="reveal" style="padding-top: 48px">
+      <h2 style="margin: 0 0 6px; font-size: 28px; font-weight: 800">{{ hPractice }}</h2>
+      <p style="margin: 0 0 18px; font-size: 15px; color: #5B5F8E">{{ score }}</p>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <sc-for list="{{ quiz }}" as="q" hint-placeholder-count="3">
+          <div role="group" aria-label="{{ q.text }}" style="padding: 20px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 20px">
+            <p style="margin: 0; font-size: 18px; font-weight: 800">{{ q.text }}</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px">
+              <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="3">
+                <button type="button" class="opt" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}"><span aria-hidden="true">{{ o.icon }}</span> {{ o.label }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ q.answered }}" hint-placeholder-val="{{ false }}">
+              <div class="pop" role="status" style="{{ q.fbStyle }}">
+                <span aria-hidden="true" style="font-size: 18px">{{ q.fbIcon }}</span>
+                <span style="flex: 1">{{ q.feedback }}</span>
+                <sc-if value="{{ q.wrong }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ q.retry }}" style="min-height: 36px; padding: 0 14px; background: #FFFFFF; border: 1px solid currentColor; border-radius: 999px; font-size: 14px; font-weight: 700; color: inherit; cursor: pointer">{{ s.lesson.tryAgain }}</button></sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px">
+      <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ true }}"><a class="btn" href="Lesson3-01.dc.html" style="padding: 12px 26px; border: 1.5px solid #161B48; border-radius: 999px; font-size: 16px; font-weight: 700">{{ prevLabel }}</a></sc-if>
+      <a class="btn" href="Level.dc.html" style="padding: 12px 26px; border: 1.5px solid #F2D6E0; border-radius: 999px; font-size: 16px; font-weight: 700">{{ s.lesson.backToLevel }}</a>
+      <a class="btn" href="Lesson3-03.dc.html" style="padding: 12px 26px; background: #161B48; color: #FBF3F6; border-radius: 999px; font-size: 16px; font-weight: 700">{{ nextLabel }}</a>
+    </div>
+    <p style="margin: 28px 0 0; font-size: 13px; color: #7E82AE">{{ s.audio.credit }}</p>
+  </main>
+</sc-if>
+
+<sc-if value="{{ wordsView }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 1120px; margin: 0 auto; padding: 0 48px 80px">
+    <nav aria-label="{{ s.common.breadcrumbLabel }}" class="in1" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 18px; font-size: 15px; color: #5B5F8E">
+      <a href="Level.dc.html" style="color: #5B5F8E">{{ s.common.levels }}</a><span aria-hidden="true">{{ crumbSep }}</span>
+      <a href="Level.dc.html" style="color: #5B5F8E">HSK 3</a><span aria-hidden="true">{{ crumbSep }}</span>
+      <button type="button" onClick="{{ closeWords }}" style="padding: 0; background: none; border: 0; font-size: 15px; color: #5B5F8E; cursor: pointer">{{ lessonN }}</button><span aria-hidden="true">{{ crumbSep }}</span>
+      <span aria-current="page" style="font-weight: 700; color: #161B48">{{ s.lesson.wordsCrumb }}</span>
+    </nav>
+    <section class="in2" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 30px; background: #FBE3EA; border-radius: 26px">
+      <div style="flex: 1 1 360px; min-width: 0">
+        <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #9C4A6E">{{ hskLesson }}</p>
+        <h1 style="margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.2; font-weight: 800">{{ wordsTitle }} <span style="font-size: 20px; font-weight: 600; color: #5B5F8E">{{ wordsCount }}</span></h1>
+        <p style="margin: 8px 0 0; font-size: 16px; color: #2B2F6E">{{ wordsNote }}</p>
+      </div>
+      <button type="button" class="btn" onClick="{{ closeWords }}" style="min-height: 44px; padding: 10px 24px; background: #161B48; color: #FBF3F6; border: 0; border-radius: 999px; font-size: 16px; font-weight: 700; cursor: pointer">{{ s.lesson.backToLesson }}</button>
+    </section>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 24px">
+      <sc-for list="{{ words }}" as="w" hint-placeholder-count="12">
+          <article class="wcard" aria-label="{{ w.zh }}" style="position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #FFFFFF; border: 1.5px solid #F2D6E0; border-radius: 20px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+              <span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; font-size: 32px; font-weight: 700; unicode-bidi: isolate">{{ w.zh }}</span>
+              <dc-import name="PronounceButton" zh="{{ w.zh }}" py="{{ w.py }}" variant="icon" available="{{ w.available }}" lang="{{ lang }}" hint-size="44px,44px"></dc-import>
+            </div>
+            <span lang="zh-Latn" dir="ltr" style="align-self: flex-start; font-size: 16px; color: #5B5F8E; unicode-bidi: isolate">{{ w.py }}</span>
+            <span style="font-size: 17px; font-weight: 700">{{ w.meaning }}</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 4px">
+              <span style="padding: 2px 10px; background: #F4F2FD; border-radius: 999px; font-size: 13px; font-weight: 700">{{ w.type }}</span>
+              <span style="display: flex; gap: 6px"><button type="button" class="clipb" onClick="{{ w.openVideo }}" aria-label="{{ w.videoAria }}" title="{{ s.clips.openShort }}" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #FBF3F6; color: #161B48; border: 1.5px solid #F2D6E0; border-radius: 12px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"></path></svg></button><button type="button" onClick="{{ w.toggle }}" aria-pressed="{{ w.pressed }}" aria-label="{{ w.saveAria }}" style="{{ w.saveStyle }}"><span aria-hidden="true">{{ w.star }}</span></button></span>
+            </div>
+          </article>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px">
+      <button type="button" class="btn" onClick="{{ closeWords }}" style="min-height: 44px; padding: 10px 24px; background: #FFFFFF; color: #161B48; border: 1.5px solid #161B48; border-radius: 999px; font-size: 16px; font-weight: 700; cursor: pointer">{{ s.lesson.backToLesson }}</button>
+      <a class="btn" href="Flash.dc.html" style="padding: 12px 26px; background: #161B48; color: #FBF3F6; border-radius: 999px; font-size: 16px; font-weight: 700">{{ s.lesson.reviewSaved }}</a>
+    </div>
+    <p style="margin: 28px 0 0; font-size: 13px; color: #7E82AE">{{ s.audio.credit }}</p>
+  </main>
+</sc-if>
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="{{ s.clips.title }}" onKeyDown="{{ modalKey }}" onClick="{{ modalBackdrop }}" style="position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(22,27,72,.45)">
+    <div style="width: min(680px, 100%); max-height: 100%; overflow: auto">
+      <dc-import name="ClipSearch" q="{{ modal.q }}" py="{{ modal.py }}" tr="{{ modal.tr }}" audio="{{ modal.audio }}" words="{{ modal.words }}" lang="{{ lang }}" on-close="{{ closeModal }}" hint-size="100%,640px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+
+  <dc-import name="SiteFooter" lang="{{ lang }}" hint-size="100%,110px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5260}}'>
+/* i18n:start — generated from project/i18n/i18n-core.js; edit there, then run the build. */
+const HSK_I18N = (function () {
+  var LANG_KEY = 'hsk.lang';
+  var CACHE_KEY = 'hsk.i18n.v1.';
+  var DEFAULT_LANG = 'ar';
+  var LANGS = {
+    ar: { dir: 'rtl', files: ['./i18n/ar.json', '/_blob/cbcc7aa22a8c83bdc53823d201db9d5e'], start: 'right', end: 'left' },
+    en: { dir: 'ltr', files: ['./i18n/en.json', '/_blob/d67beaee43142837ae0afc96b465e9ba'], start: 'left', end: 'right' }
+  };
+  var SKELETON = {"audioKit":{"title":"","intro":"","variants":"","vIcon":"","vPill":"","vCard":"","kinds":"","kWord":"","kSentence":"","kSentenceIcon":"","kSentenceNote":"","sPaused":"","sentenceSample":"","states":"","sIdle":"","sLoading":"","sPlaying":"","sMissing":"","sMissingNote":"","speedNote":"","onDark":"","mapping":"","colWord":"","colPinyin":"","colFile":"","colFallback":"","colStatus":"","stWord":"","stSyll":"","stNone":"","mappingNote":"","tryIt":"","credits":""},"clips":{"open":"","openShort":"","openAria":"","title":"","subtitle":"","close":"","sample":"","sampleNote":"","player":"","playClip":"","counter":"","prev":"","next":"","replay":"","slow":"","caption":"","channel":"","loading":"","noneTitle":"","noneText":"","errorTitle":"","errorText":"","retry":"","searching":"","back":"","save":"","saved":"","saveAria":"","unsaveAria":"","blockedTitle":"","blockedText":"","openYouglish":"","tryParts":"","found":"","saveNeedsClip":"","watchYoutube":"","credit":"","ytTerms":"","gPrivacy":""},"common":{"siteName":"","login":"","otherLangShort":"","switchLangAria":"","breadcrumbLabel":"","levels":"","more":"","back":"","save":"","saved":"","saveAsCard":"","grammarWhy":"","minutes":"","hsk":""},"nav":{"label":"","home":"","levels":"","lessons":"","videos":"","stories":"","flash":"","saved":""},"audio":{"listen":"","playing":"","playingSlow":"","speed":"","normal":"","slow":"","listenAria":"","listenSlowAria":"","missingShort":"","missingAria":"","missingTip":"","listenSentence":"","paused":"","pauseAria":"","resumeAria":"","sentenceAria":"","sentenceSlowAria":"","missingSentenceTip":"","progress":"","sentenceCredit":"","credit":"","creditShort":""},"course":{"hsk1":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk2":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk3":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":"","l16":"","l17":"","l18":""}},"flash":{"deckClipCount":"","deckClips":"","deckClipsSub":"","clipTag":"","clipFront":"","clipPlay":"","clipHidden":"","clipAgain":"","clipFrom":"","clipsSample":"","pageTitle":"","title":"","intro":"","dueToday":"","totalWords":"","decks":"","reviewMode":"","directionLabel":"","modeZh":"","modeMeaning":"","session":"","progress":"","tapToFlip":"","frontAria":"","rateLabel":"","again":"","againHint":"","hard":"","hardHint":"","good":"","goodHint":"","flip":"","doneTitle":"","doneText":"","sumGood":"","sumHard":"","sumAgain":"","reviewWeak":"","restart":"","deckSaved":"","deckSavedSub":"","deckL1":"","deckL1Sub":"","deckVideo":"","deckVideoSub":"","deckAll":"","deckAllSub":"","deckCount":"","tagL1":"","tagVideo":""},"home":{"pageTitle":"","sceneAlt":"","heroTitle":"","heroTagline":"","heroText":"","ctaStart":"","ctaLevel":"","videosTitle":"","views":"","v1Title":"","v2Title":"","v3Title":"","levelsTitle":"","levelsText":"","beginner":"","intermediate":"","advanced":"","wordsCount":"","levelAria":"","f1Title":"","f1Text":"","f2Title":"","f2Text":"","f3Title":"","f3Text":"","f4Title":"","f4Text":""},"dialect":{"std":"","tw":"","yue":""},"hub":{"pageTitle":"","title":"","intro":"","searchLabel":"","placeholder":"","searchBtn":"","try":"","results":"","clipsCount":"","clipPos":"","prev":"","next":"","openFull":"","noResult":"","library":"","shown":"","fLevel":"","fDialect":"","fType":"","all":"","lvB":"","lvM":"","lvH":"","tVlog":"","tEdu":"","tCartoon":"","tInterview":"","tCooking":"","tNews":"","cover":"","noHsk":"","hskNA":"","channel":"","empty":"","sampleNote":"","twMandarin":"","v1":"","v2":"","v3":"","v4":"","v5":"","v6":"","v7":"","v8":""},"kit":{"pageTitle":"","title":"","intro":"","tryIt":"","vocabTitle":"","vocabNote":"","vocabMeaning1":"","vocabMeaning2":"","vocabMeaning3":"","typeNoun":"","typePhrase":"","noAudioNote":"","togglesTitle":"","togglesNote":"","pinyin":"","translation":"","on":"","off":"","popoverTitle":"","popoverNote":"","tapWord":"","saveTitle":"","saveNote":"","bookmark":"","favorite":"","saveWord":"","savedWord":"","progressTitle":"","progressNote":"","pBar":"","pRing":"","pSteps":"","pctRead":"","stepsOf":"","lessonsDone":"","feedbackTitle":"","feedbackNote":"","question":"","optA":"","optB":"","optC":"","right":"","wrong":"","hint":"","hintText":"","tryAgain":"","statesTitle":"","statesNote":"","stLoading":"","stEmpty":"","stError":"","stDone":"","emptyText":"","errorText":"","retry":"","doneText":"","next":"","a11yTitle":"","a11y1":"","a11y2":"","a11y3":"","a11y4":"","a11y5":""},"footer":{"about":"","terms":"","privacy":"","credits":"","label":""},"legal":{"pageTitle":"","title":"","intro":"","draft":"","draftNote":"","updated":"","tabsLabel":"","external":"","tH":"","t1H":"","t1":"","t2H":"","t2":"","t3H":"","t3":"","t3Link":"","t4H":"","t4":"","t5H":"","t5":"","pH":"","p1H":"","p1":"","p2H":"","p2":"","p3H":"","p3":"","p3Link":"","p3bH":"","p3b":"","p4H":"","p4":"","p5H":"","p5":"","cH":"","cIntro":"","colSource":"","colUse":"","colLicence":"","c1Use":"","c1Lic":"","c2Use":"","c2Lic":"","c3Use":"","c3Lic":"","c4Use":"","c4Lic":"","cNote":"","contactH":"","contact":""},"lesson":{"pageTitle":"","lessonN":"","hskLesson":"","companion":"","bookRef":"","sectionsLabel":"","secDialogue":"","secWords":"","secGrammar":"","secExamples":"","secPractice":"","hDialogue":"","hWords":"","hGrammar":"","hExamples":"","hPractice":"","pinyin":"","translation":"","dialogueNote":"","wordsCount":"","wordsNote":"","showAllWords":"","saveAria":"","unsaveAria":"","outOfSyllabus":"","grammarIntro":"","points1":"","points2":"","points3":"","points4":"","points5":"","wrong":"","right":"","note":"","score":"","scorePerfect":"","scoreRetry":"","tryAgain":"","closeWord":"","chooseAnswer":"","backToLevel":"","prev":"","next":"","finalTest":"","wordsCrumb":"","wordsTitle":"","backToLesson":"","reviewSaved":""},"speakers":{"wang":"","sara":"","ali":"","li":"","seller":"","waiter":"","students":""},"level":{"pageTitle":"","levelPick":"","stage2":"","intro2":"","newWords":"","soon":"","sampleNote2":"","stage3":"","intro3":"","sampleNote3":"","progressNone":"","startLesson":"","home":"","stage":"","intro":"","words":"","lessons":"","levelTest":"","progress":"","progressDone":"","continueLesson":"","sampleNote":"","tabsLabel":"","tabLessons":"","tabVideos":"","tabStories":"","tagDialogue":"","tagWords":"","tagGrammar":"","done":"","continue":"","start":"","showAll":"","showLess":"","testTitle":"","testText":"","testStart":"","levelWords":"","wordsOf":"","reviewFlash":"","streak":"","streakAria":"","v1":"","v2":"","v3":"","s1":"","s2":"","s3":""},"savedPage":{"pageTitle":"","title":"","intro":"","tabsLabel":"","tabWords":"","tabClips":"","tabStories":"","search":"","searchPh":"","from":"","fromAll":"","fromLesson":"","fromStory":"","fromVideo":"","count":"","reviewWords":"","reviewClips":"","remove":"","removeShort":"","undo":"","removed":"","goSource":"","goStory":"","bookmarked":"","favorite":"","sample":"","sampleNote":"","emptyWordsTitle":"","emptyWordsText":"","emptyClipsTitle":"","emptyClipsText":"","emptyStoriesTitle":"","emptyStoriesText":"","noMatch":"","openLibrary":"","openLesson":"","browserNote":""},"stories":{"pageTitle":"","title":"","intro":"","listLabel":"","levelLabel":"","all":"","soon":"","read":"","nextVersion":"","customTitle":"","customText":"","storyAria":"","back":"","storyMeta":"","chapterOf":"","settings":"","pinyin":"","pyAbove":"","pyHidden":"","translation":"","trUnder":"","trHidden":"","fontSize":"","smaller":"","bigger":"","smallerShort":"","biggerShort":"","listenChapter":"","playChapter":"","stopAudio":"","quizTitle":"","score":"","storyWords":"","savedN":"","chapters":"","s1":"","s2":"","s3":"","s4":"","s5":"","m1":"","m2":"","m3":"","m4":"","m5":""},"library":{"sampleBanner":"","tabsLabel":"","tabAll":"","tabProgress":"","tabBookmarks":"","tabFavorites":"","filters":"","fLevel":"","fCategory":"","fDifficulty":"","fTime":"","any":"","cDaily":"","cCulture":"","cTravel":"","cNature":"","cWork":"","cSociety":"","cScience":"","dEasy":"","dMedium":"","dHard":"","tShort":"","tMid":"","tLong":"","results":"","reset":"","min":"","minLong":"","progressN":"","notStarted":"","completed":"","start":"","continue":"","again":"","bookmark":"","unbookmark":"","favorite":"","unfavorite":"","bookmarkShort":"","favoriteShort":"","emptyTitle":"","emptyText":"","emptyTabTitle":"","emptyTabText":"","loading":"","errorTitle":"","errorText":"","retry":"","readProgress":"","sentence":"","trOff":"","trAr":"","trEn":"","closeWord":"","fbRight":"","fbWrong":"","doneTitle":"","doneText":"","nextStory":"","reviewWords":"","sourceTitle":"","sourceSample":"","sourceFuture":"","sampleTag":""},"video":{"pageTitle":"","title":"","embedPlaceholder":"","wordDialog":"","close":"","hearElsewhere":"","segmentsLabel":"","segment":"","prevLine":"","nextLine":"","play":"","pause":"","loop":"","speed":"","pinyin":"","translation":"","grammarPanel":"","backToVideo":"","fullLesson":"","source":"","openYoutube":"","levelFit":"","savedWords":"","dialectTitle":"","dialectText":"","transcript":"","sameLevel":"","r1":"","r2":"","r3":""}}; // every section/key with '' values, written by the build so a first render never breaks
+  var mem = {};
+  var merged = {};
+  function read(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function saved() { var l = read(LANG_KEY); return LANGS[l] ? l : DEFAULT_LANG; }
+  function other(l) { return l === 'ar' ? 'en' : 'ar'; }
+  function dict(l) {
+    if (!mem[l]) { var c = read(CACHE_KEY + l); if (c) { try { mem[l] = JSON.parse(c); } catch (e) {} } }
+    return mem[l] || {};
+  }
+  // project file first, then the uploaded copy of the same file
+  function load(l) {
+    var urls = LANGS[l].files.filter(function (u) { return u && u.indexOf('__') !== 0; });
+    var tryAt = function (k) {
+      return fetch(urls[k], { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { if (k + 1 < urls.length) return tryAt(k + 1); throw e; });
+    };
+    return tryAt(0).then(function (d) { mem[l] = d; merged = {}; write(CACHE_KEY + l, JSON.stringify(d)); return d; });
+  }
+  function deepMerge(a, b) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) out[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') ? deepMerge(a[k], b[k]) : b[k];
+    return out;
+  }
+  // The language's strings, with the other language filling any missing key.
+  function strings(l) { if (!merged[l]) merged[l] = deepMerge(deepMerge(SKELETON, dict(other(l))), dict(l)); return merged[l]; }
+  function lookup(l, key) {
+    var v = key.split('.').reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : undefined; }, strings(l));
+    return typeof v === 'string' ? v : '';
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function digits(l, n) { return l === 'ar' ? String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) : String(n); }
+  return {
+    // call in constructor: adds `lang` to state (from props.lang for child components, else the saved choice)
+    init: function (c, propLang) { c.state = Object.assign({ lang: LANGS[propLang] ? propLang : saved(), i18nRev: 0 }, c.state || {}); },
+    // call in componentDidMount: loads both dictionaries, follows language changes made in other pages/tabs
+    mount: function (c) {
+      var l = c.state.lang;
+      Promise.all([load(l), load(other(l))]).then(function () { c.setState({ i18nRev: c.state.i18nRev + 1 }); }).catch(function () {});
+      c.__i18nStorage = function (e) { if (e.key === LANG_KEY && LANGS[e.newValue] && e.newValue !== c.state.lang) c.setState({ lang: e.newValue }); };
+      try { window.addEventListener('storage', c.__i18nStorage); } catch (e) {}
+    },
+    unmount: function (c) { try { window.removeEventListener('storage', c.__i18nStorage); } catch (e) {} },
+    setLang: function (c, l) { if (!LANGS[l]) return; write(LANG_KEY, l); c.setState({ lang: l }); try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {} },
+    // everything a template needs: s (strings), dir, lang
+    ctx: function (c, langOverride) {
+      var l = langOverride && LANGS[langOverride] ? langOverride : c.state.lang;
+      var self = this;
+      try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {}
+      return {
+        lang: l, dir: LANGS[l].dir, isAr: l === 'ar', start: LANGS[l].start, end: LANGS[l].end,
+        s: strings(l),
+        t: function (key, vars) { return fmt(lookup(l, key), vars); },
+        num: function (n) { return digits(l, n); },
+        pick: function (pair) { return pair ? (pair[l] !== undefined ? pair[l] : pair[other(l)]) : ''; },
+        toggleLang: function () { self.setLang(c, other(l)); }
+      };
+    }
+  };
+})();
+// ── Shared saves: words, story marks, video clips. One place, every page; per-browser until accounts exist. ──
+var HSK_SAVED = (function () {
+  var KEYS = { words: 'hsk.words.saved', marks: 'hsk.stories.marks', clips: 'hsk.clips.saved' };
+  function get(k, d) { try { var v = JSON.parse(window.localStorage.getItem(KEYS[k]) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { window.localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} }
+  return {
+    // words: { 你好: { py, ar, en, from: 'l1' | 'story' | ..., at } }
+    words: function () { return get('words', {}); },
+    hasWord: function (zh) { return !!get('words', {})[zh]; },
+    toggleWord: function (zh, info) { var w = get('words', {}); if (w[zh]) delete w[zh]; else w[zh] = Object.assign({ at: Date.now() }, info || {}); put('words', w); return !!w[zh]; },
+    // story marks: { bm: { id: true }, fav: { id: true } }
+    marks: function (dflt) { return get('marks', dflt || { bm: {}, fav: {} }); },
+    toggleMark: function (kind, id, dflt) { var m = get('marks', dflt || { bm: {}, fav: {} }); m[kind] = m[kind] || {}; if (m[kind][id]) delete m[kind][id]; else m[kind][id] = true; put('marks', m); return m; },
+    // clips: [{ id, q, py, tr, audio, channel, t, pre, post, bg }]
+    clips: function () { return get('clips', []); },
+    setClips: function (list) { put('clips', list); },
+    // re-render a component when saves change in another page or tab
+    watch: function (c) { c.__savedWatch = function (e) { for (var k in KEYS) if (e.key === KEYS[k]) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); return; } }; try { window.addEventListener('storage', c.__savedWatch); } catch (e) {} },
+    unwatch: function (c) { try { window.removeEventListener('storage', c.__savedWatch); } catch (e) {} },
+    bump: function (c) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); }
+  };
+})();
+/* i18n:end */
+const META = {"n": 2, "cn": "二", "zh": "你们想吃什么就点什么", "page": 10, "points": 3, "prevHref": "Lesson3-01.dc.html", "nextHref": "Lesson3-03.dc.html", "lv": 3, "last": 18, "hasNext": true};
+const SHARED = {"D": {"你们": ["nǐmen", "أنتم", "you (plural)", true], "好": ["hǎo", "مرة، جدًا", "very, quite", true], "这": ["zhè", "هذا", "this", true], "是": ["shì", "يكون (هو/هي)", "to be", true], "菜单": ["càidān", "المنيو", "menu", true], "谢谢": ["xièxie", "شكرًا", "thank you", true], "莎拉": ["Shālā", "سارة (اسم)", "Sara (name)", false], "阿里": ["Ālǐ", "علي (اسم)", "Ali (name)", false], "想": ["xiǎng", "يبغى، يفكر، يشتاق", "to want; to miss; to think", true], "吃": ["chī", "ياكل", "to eat", true], "什么": ["shénme", "وش، ماذا", "what", true], "就": ["jiù", "بالضبط، هو نفسه", "exactly, precisely", true], "点": ["diǎn", "يطلب (أكل)", "to order (food)", true], "别": ["bié", "لا (تسوي)", "don’t", true], "客气": ["kèqi", "يتكلّف، مؤدب", "polite; to stand on ceremony", true], "这里": ["zhèlǐ", "هنا", "here", true], "的": ["de", "أداة الملكية", "possessive particle", true], "菜": ["cài", "أكلة، طبخة", "dish, food", true], "又": ["yòu", "و… كمان (又…又…)", "both… and; again", true], "便宜": ["piányi", "رخيص", "cheap", true], "好吃": ["hǎochī", "لذيذ", "tasty", true], "哪个": ["nǎge", "أي واحد", "which one", true], "都": ["dōu", "كلهم، كل", "all, both", true], "我": ["wǒ", "أنا", "I, me", true], "饿": ["è", "جوعان", "hungry", true], "渴": ["kě", "عطشان", "thirsty", true], "马上": ["mǎshàng", "على طول، الحين", "right away", true], "喝": ["hē", "يشرب", "to drink", true], "一点儿": ["yìdiǎnr", "شوي", "a little", true], "饮料": ["yǐnliào", "مشروب", "drink", true], "来": ["lái", "يجي", "to come", true], "我们": ["wǒmen", "إحنا", "we, us", true], "这儿": ["zhèr", "هنا", "here", false], "鸡": ["jī", "دجاج", "chicken", true], "很": ["hěn", "مرّة", "very", true], "那": ["nà", "إذن، طيب", "then, in that case", true], "一": ["yī", "واحد", "one", true], "个": ["gè", "المميّز العام", "general measure word", true], "再": ["zài", "مرة ثانية", "again", true], "三": ["sān", "ثلاثة", "three", true], "碗": ["wǎn", "صحن عميق، بولة", "bowl", true], "米饭": ["mǐfàn", "رز", "cooked rice", true], "不": ["bù", "لا، مو", "not, no", true], "太": ["tài", "مرّة، زيادة", "too, so", true], "会": ["huì", "يعرف (مهارة)", "can (learned skill)", true], "用": ["yòng", "يستخدم", "to use", true], "筷子": ["kuàizi", "عيدان الأكل", "chopsticks", true], "能": ["néng", "يقدر", "can, be able to", true], "给": ["gěi", "لـ (يوجّه الفعل لشخص)", "to, for (someone)", true], "勺子": ["sháozi", "ملعقة", "spoon", true], "吗": ["ma", "أداة السؤال", "yes/no question particle", true], "没": ["méi", "ما (نفي الماضي)", "not (past)", true], "问题": ["wèntí", "سؤال، مشكلة", "question, problem", true], "拿": ["ná", "ياخذ، يمسك", "to take, to hold", true], "你": ["nǐ", "أنت", "you", true], "尝尝": ["chángchang", "يذوق شوي", "to have a taste", false], "这个": ["zhège", "هذا", "this one", true], "好久": ["hǎojiǔ", "من زمان", "a long time", true], "这么": ["zhème", "كذا، لهالدرجة", "so, this (much)", true], "了": ["le", "تغيّر الحال / اكتمال الفعل", "change-of-state / completion particle", true], "喜欢": ["xǐhuan", "يحب", "to like", true], "完": ["wán", "يخلّص", "to finish", true]}, "P": {"服": ["waiter", "#EEEBFC", true], "王": ["wang", "#D9D3F5", false], "莎": ["sara", "#FBE3EA", false], "阿": ["ali", "#E6E2F7", false]}, "raw": [["服", ["你们", "好", "，", "这", "是", "菜单", "。"], "Nǐmen hǎo, zhè shì càidān."], ["王", ["谢谢", "。", "莎拉", "、", "阿里", "，", "你们", "想", "吃", "什么", "就", "点", "什么", "，", "别", "客气", "。"], "Xièxie. Shālā, Ālǐ, nǐmen xiǎng chī shénme jiù diǎn shénme, bié kèqi."], ["莎", ["这里", "的", "菜", "又", "便宜", "又", "好吃", "，", "哪个", "菜", "都", "好吃", "。"], "Zhèli de cài yòu piányi yòu hǎochī, nǎge cài dōu hǎochī."], ["阿", ["我", "又", "饿", "又", "渴", "，", "想", "马上", "喝", "一点儿", "饮料", "。"], "Wǒ yòu è yòu kě, xiǎng mǎshàng hē yìdiǎnr yǐnliào."], ["服", ["好", "的", "，", "饮料", "马上", "就", "来", "。", "我们", "这儿", "的", "鸡", "很", "好吃", "。"], "Hǎo de, yǐnliào mǎshàng jiù lái. Wǒmen zhèr de jī hěn hǎochī."], ["王", ["那", "来", "一", "个", "鸡", "，", "再", "来", "三", "碗", "米饭", "。"], "Nà lái yí ge jī, zài lái sān wǎn mǐfàn."], ["莎", ["我", "不", "太", "会", "用", "筷子", "，", "能", "给", "我", "一", "个", "勺子", "吗", "？"], "Wǒ bú tài huì yòng kuàizi, néng gěi wǒ yí ge sháozi ma?"], ["服", ["没", "问题", "，", "我", "马上", "拿", "来", "。"], "Méi wèntí, wǒ mǎshàng ná lái."], ["阿", ["莎拉", "，", "你", "尝尝", "这个", "，", "好久", "没", "吃", "这么", "好吃", "的", "菜", "了", "！"], "Shālā, nǐ chángchang zhège, hǎojiǔ méi chī zhème hǎochī de cài le!"], ["王", ["你们", "喜欢", "哪个", "就", "吃", "哪个", "，", "吃", "完", "了", "我们", "再", "点", "。"], "Nǐmen xǐhuan nǎge jiù chī nǎge, chī wán le wǒmen zài diǎn."]], "W": [["不用", "búyòng", "ما يحتاج، لا تتعب نفسك", "no need to", "ظرف", "adverb", true], ["菜单", "càidān", "المنيو", "menu", "اسم", "noun", true], ["尝", "cháng", "يذوق", "to taste", "فعل", "verb", true], ["蛋糕", "dàngāo", "كيكة", "cake", "اسم", "noun", true], ["饿", "è", "جوعان", "hungry", "صفة", "adjective", true], ["方便", "fāngbiàn", "سهل، مريح، مناسب", "convenient", "صفة", "adjective", true], ["方便面", "fāngbiànmiàn", "نودلز سريعة", "instant noodles", "اسم", "noun", false], ["服务", "fúwù", "يخدم، خدمة", "to serve; service", "فعل / اسم", "verb / noun", true], ["好久", "hǎojiǔ", "من زمان", "a long time", "عبارة", "phrase", true], ["鸡", "jī", "دجاج", "chicken", "اسم", "noun", true], ["记", "jì", "يكتب، يسجّل", "to write down, to note", "فعل", "verb", true], ["简单", "jiǎndān", "بسيط", "simple", "صفة", "adjective", true], ["渴", "kě", "عطشان", "thirsty", "صفة", "adjective", true], ["客气", "kèqi", "يتكلّف، مؤدب", "polite; to stand on ceremony", "صفة", "adjective", true], ["筷子", "kuàizi", "عيدان الأكل", "chopsticks", "اسم", "noun", true], ["马上", "mǎshàng", "على طول، الحين", "right away", "ظرف", "adverb", true], ["热情", "rèqíng", "ودود، بشوش", "warm, friendly", "صفة", "adjective", true], ["勺子", "sháozi", "ملعقة", "spoon", "اسم", "noun", true], ["双", "shuāng", "زوج (مميّز)", "pair", "مميّز", "measure word", true], ["外卖", "wàimài", "أكل توصيل", "takeaway, delivery food", "اسم", "noun", false], ["碗", "wǎn", "صحن عميق، بولة", "bowl", "اسم / مميّز", "noun / measure word", true], ["选", "xuǎn", "يختار", "to choose", "فعل", "verb", true], ["饮料", "yǐnliào", "مشروب", "drink", "اسم", "noun", true], ["用", "yòng", "يستخدم", "to use", "فعل", "verb", true], ["又", "yòu", "و… كمان (又…又…)", "both… and; again", "ظرف", "adverb", true], ["员", "yuán", "موظف، عضو (لاحقة)", "member, staff (suffix)", "لاحقة", "suffix", true], ["张", "zhāng", "مميّز للأشياء المسطّحة (طاولة، ورقة)", "measure word for flat things", "مميّز", "measure word", true], ["只", "zhī", "مميّز لبعض الأشياء (واحد من زوج)", "measure word (one of a pair)", "مميّز", "measure word", true]], "G": {"又": "#g3-youyou", "都": "#g3-wh2", "就": "#g3-wh3"}, "REC": ["老师好"]};
+const CONTENT = {"ar": {"desc": "توصف شي بصفتين مع بعض بـ ⁦又……又⁩……، وتقول «أي واحد/أي مكان» بـ ⁦哪个……都⁩، وتربط نفس كلمة السؤال مرتين (⁦什么……什么⁩).", "scene": "وانغ مينغ يعزم أصحابه في مطعم", "lineTr": ["هلا، تفضلوا المنيو.", "مشكور. سارة، علي، اطلبوا اللي تبونه، لا تستحون.", "الأكل هنا رخيص ولذيذ، أي طبق لذيذ.", "أنا جوعان وعطشان، أبي أشرب شي على طول.", "تمام، المشروب جاي على طول. الدجاج عندنا لذيذ.", "أجل جيب دجاج، وثلاث صحون رز.", "ما أعرف أستخدم العيدان زين، ممكن تعطيني ملعقة؟", "ولا يهمك، أجيبها الحين.", "سارة، ذوقي هذا، من زمان ما أكلت شي بهاللذاذة!", "كلوا اللي يعجبكم، وإذا خلص نطلب زيادة."], "grammar": [{"id": "g3-youyou", "num": 1, "h": [{"t": "又……又……", "zh": true, "b": false, "plain": false}, {"t": ": «و… و…»", "zh": false, "b": false, "plain": true}], "p": [{"t": "تقول إن الشخص أو الشي فيه ", "zh": false, "b": false, "plain": true}, {"t": "صفتين مع بعض", "zh": false, "b": true, "plain": false}, {"t": ": ", "zh": false, "b": false, "plain": true}, {"t": "又", "zh": true, "b": false, "plain": false}, {"t": " + صفة١ + ", "zh": false, "b": false, "plain": true}, {"t": "又", "zh": true, "b": false, "plain": false}, {"t": " + صفة٢. ", "zh": false, "b": false, "plain": true}, {"t": "我又饿又渴", "zh": true, "b": false, "plain": false}, {"t": " = أنا جوعان وعطشان.", "zh": false, "b": false, "plain": true}], "f": [{"kind": "z", "t": "又"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "صفة ١"}, {"kind": "plus", "t": "+"}, {"kind": "z", "t": "又"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "صفة ٢"}], "hasF": true, "ex": [{"zh": "我又饿又渴。", "py": "Wǒ yòu è yòu kě.", "tr": "أنا جوعان وعطشان."}, {"zh": "这里的菜又便宜又好吃。", "py": "Zhèli de cài yòu piányi yòu hǎochī.", "tr": "الأكل هنا رخيص ولذيذ."}, {"zh": "那个女孩儿又高又漂亮。", "py": "Nàge nǚháir yòu gāo yòu piàoliang.", "tr": "البنت هذيك طويلة وحلوة."}, {"zh": "这个碗又大又好看。", "py": "Zhège wǎn yòu dà yòu hǎokàn.", "tr": "هالبولة كبيرة وحلوة."}], "hasEx": true, "notes": [], "hasBad": true, "bad": [{"t": "我又饿和渴。", "zh": true, "b": false, "plain": false}], "why": [{"t": "كل صفة قبلها ", "zh": false, "b": false, "plain": true}, {"t": "又", "zh": true, "b": false, "plain": false}, {"t": "، وما نستخدم ", "zh": false, "b": false, "plain": true}, {"t": "和", "zh": true, "b": false, "plain": false}, {"t": ".", "zh": false, "b": false, "plain": true}], "good": [{"t": "我又饿又渴。", "zh": true, "b": false, "plain": false}]}, {"id": "g3-wh2", "num": 2, "h": [{"t": "كلمات السؤال بدون سؤال (٢): «أي واحد» + ", "zh": false, "b": false, "plain": true}, {"t": "都", "zh": true, "b": false, "plain": false}], "p": [{"t": "哪个", "zh": true, "b": false, "plain": false}, {"t": "، ", "zh": false, "b": false, "plain": true}, {"t": "哪儿", "zh": true, "b": false, "plain": false}, {"t": "، ", "zh": false, "b": false, "plain": true}, {"t": "什么", "zh": true, "b": false, "plain": false}, {"t": "، ", "zh": false, "b": false, "plain": true}, {"t": "谁", "zh": true, "b": false, "plain": false}, {"t": " تقدر تعني «أي واحد / أي مكان / أي شي / أي أحد»، ومعها غالبًا ", "zh": false, "b": false, "plain": true}, {"t": "都", "zh": true, "b": false, "plain": false}, {"t": ": ", "zh": false, "b": false, "plain": true}, {"t": "哪个菜都好吃", "zh": true, "b": false, "plain": false}, {"t": " = أي طبق لذيذ.", "zh": false, "b": false, "plain": true}], "f": [{"kind": "z", "t": "哪个 / 哪儿 / 什么 / 谁"}, {"kind": "plus", "t": "+"}, {"kind": "z", "t": "都"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "الفعل أو الصفة"}], "hasF": true, "ex": [{"zh": "哪个菜都好吃。", "py": "Nǎge cài dōu hǎochī.", "tr": "أي طبق لذيذ."}, {"zh": "这次旅游，我去哪儿都可以。", "py": "Zhè cì lǚyóu, wǒ qù nǎr dōu kěyǐ.", "tr": "هالسفرة، أي مكان أروحه عادي عندي."}, {"zh": "你什么时候来都可以。", "py": "Nǐ shénme shíhou lái dōu kěyǐ.", "tr": "تعال أي وقت."}, {"zh": "谁都喜欢她做的菜。", "py": "Shéi dōu xǐhuan tā zuò de cài.", "tr": "الكل يحب أكلها."}], "hasEx": true, "notes": [], "hasBad": false, "bad": [], "why": [], "good": []}, {"id": "g3-wh3", "num": 3, "h": [{"t": "كلمات السؤال بدون سؤال (٣): ", "zh": false, "b": false, "plain": true}, {"t": "什么……就……什么", "zh": true, "b": false, "plain": false}], "p": [{"t": "نفس كلمة السؤال تتكرر مرتين، وتعني نفس الشي: ", "zh": false, "b": false, "plain": true}, {"t": "你们想吃什么就点什么", "zh": true, "b": false, "plain": false}, {"t": " = اطلبوا اللي تبون تاكلونه. إذا الفاعل واحد ما نكرره، وإذا مختلف يجي الفاعل الثاني قبل ", "zh": false, "b": false, "plain": true}, {"t": "就", "zh": true, "b": false, "plain": false}, {"t": ".", "zh": false, "b": false, "plain": true}], "f": [{"kind": "s", "t": "جملة ١ + كلمة سؤال"}, {"kind": "plus", "t": "+"}, {"kind": "z", "t": "就"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "جملة ٢ + نفس الكلمة"}], "hasF": true, "ex": [{"zh": "你们想吃什么就点什么。", "py": "Nǐmen xiǎng chī shénme jiù diǎn shénme.", "tr": "اطلبوا اللي تبون تاكلونه."}, {"zh": "你喜欢哪个就吃哪个。", "py": "Nǐ xǐhuan nǎge jiù chī nǎge.", "tr": "كل اللي يعجبك."}, {"zh": "你想去哪儿，我们就去哪儿。", "py": "Nǐ xiǎng qù nǎr, wǒmen jiù qù nǎr.", "tr": "وين ما تبي تروح، نروح."}, {"zh": "你什么时候有时间，我们就什么时候去。", "py": "Nǐ shénme shíhou yǒu shíjiān, wǒmen jiù shénme shíhou qù.", "tr": "متى ما فضيت، نروح."}], "hasEx": true, "notes": [], "hasBad": true, "bad": [{"t": "你想去哪儿，就我们去哪儿。", "zh": true, "b": false, "plain": false}], "why": [{"t": "إذا الفاعل مختلف، يجي ", "zh": false, "b": false, "plain": true}, {"t": "قبل", "zh": false, "b": true, "plain": false}, {"t": " ", "zh": false, "b": false, "plain": true}, {"t": "就", "zh": true, "b": false, "plain": false}, {"t": ".", "zh": false, "b": false, "plain": true}], "good": [{"t": "你想去哪儿，我们就去哪儿。", "zh": true, "b": false, "plain": false}]}], "tipTitle": [{"t": "في المطعم", "zh": false, "b": false, "plain": true}], "tipBody": [{"t": "菜单", "zh": true, "b": false, "plain": false}, {"t": " = المنيو، و", "zh": false, "b": false, "plain": true}, {"t": "点菜", "zh": true, "b": false, "plain": false}, {"t": " = يطلب. إذا ما تعرف تستخدم ", "zh": false, "b": false, "plain": true}, {"t": "筷子", "zh": true, "b": false, "plain": false}, {"t": "، اطلب ", "zh": false, "b": false, "plain": true}, {"t": "勺子", "zh": true, "b": false, "plain": false}, {"t": ". ولما أحد يعزمك يقول لك ", "zh": false, "b": false, "plain": true}, {"t": "别客气", "zh": true, "b": false, "plain": false}, {"t": " = لا تستحي.", "zh": false, "b": false, "plain": true}], "examples": [{"zh": "我想我饿了。", "py": "Wǒ xiǎng wǒ è le.", "tr": "أحس إني جعت.", "audio": true, "words": "我 想 我 饿 了"}, {"zh": "你想尝尝吗？", "py": "Nǐ xiǎng chángchang ma?", "tr": "تبي تذوق؟", "audio": true, "words": "你 想 尝尝 吗"}, {"zh": "我马上就好。", "py": "Wǒ mǎshàng jiù hǎo.", "tr": "بخلص على طول.", "audio": true, "words": "我 马上 就 好"}, {"zh": "我们谁都不认识。", "py": "Wǒmen shéi dōu bú rènshi.", "tr": "ما نعرف أي أحد.", "audio": true, "words": "我们 谁 都 不 认识"}, {"zh": "哪儿方便哪儿吃。", "py": "Nǎr fāngbiàn nǎr chī.", "tr": "ناكل في أي مكان يناسب.", "audio": true, "words": "哪儿 方便 哪儿 吃"}], "quiz": [["«أنا جوعان وعطشان»:", ["我又饿和渴。", "我又饿又渴。", "我饿又又渴。"], 1, "صح! ⁦又⁩ قبل كل صفة.", "لا، الصح ⁦我又饿又渴。⁩"], ["«أي طبق لذيذ»:", ["哪个菜都好吃。", "哪个菜好吃吗？", "都哪个菜好吃。"], 0, "صح! ⁦哪个……都⁩.", "لا، الصح ⁦哪个菜都好吃。⁩"], ["«وين ما تبي تروح، نروح»:", ["你想去哪儿，就我们去哪儿。", "你想去哪儿，我们就去哪儿。", "你去哪儿想，我们就去。"], 1, "صح! الفاعل الثاني قبل ⁦就⁩.", "لا، الصح ⁦你想去哪儿，我们就去哪儿。⁩"]]}, "en": {"desc": "Give two qualities at once with ⁦又……又⁩……, say “any one / anywhere” with ⁦哪个……都⁩, and echo the same question word twice (⁦什么……什么⁩).", "scene": "Wang Ming treats his friends at a restaurant", "lineTr": ["Hello, here’s the menu.", "Thanks. Sara, Ali, order whatever you like, don’t be shy.", "The food here is cheap and tasty; every dish is good.", "I’m hungry and thirsty, I want a drink right away.", "Sure, the drinks are coming right up. Our chicken is very good.", "Then one chicken, and three bowls of rice.", "I’m not good with chopsticks, could I have a spoon?", "No problem, I’ll bring one right away.", "Sara, try this; I haven’t had food this good in ages!", "Eat whichever you like, and when it’s finished we’ll order more."], "grammar": [{"id": "g3-youyou", "num": 1, "h": [{"t": "又……又……", "zh": true, "b": false, "plain": false}, {"t": ": “both… and…”", "zh": false, "b": false, "plain": true}], "p": [{"t": "Say a person or thing has ", "zh": false, "b": false, "plain": true}, {"t": "two qualities at once", "zh": false, "b": true, "plain": false}, {"t": ": ", "zh": false, "b": false, "plain": true}, {"t": "又", "zh": true, "b": false, "plain": false}, {"t": " + quality 1 + ", "zh": false, "b": false, "plain": true}, {"t": "又", "zh": true, "b": false, "plain": false}, {"t": " + quality 2. ", "zh": false, "b": false, "plain": true}, {"t": "我又饿又渴", "zh": true, "b": false, "plain": false}, {"t": " = I’m hungry and thirsty.", "zh": false, "b": false, "plain": true}], "f": [{"kind": "z", "t": "又"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "Quality 1"}, {"kind": "plus", "t": "+"}, {"kind": "z", "t": "又"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "Quality 2"}], "hasF": true, "ex": [{"zh": "我又饿又渴。", "py": "Wǒ yòu è yòu kě.", "tr": "I’m hungry and thirsty."}, {"zh": "这里的菜又便宜又好吃。", "py": "Zhèli de cài yòu piányi yòu hǎochī.", "tr": "The food here is cheap and tasty."}, {"zh": "那个女孩儿又高又漂亮。", "py": "Nàge nǚháir yòu gāo yòu piàoliang.", "tr": "That girl is tall and pretty."}, {"zh": "这个碗又大又好看。", "py": "Zhège wǎn yòu dà yòu hǎokàn.", "tr": "This bowl is big and nice-looking."}], "hasEx": true, "notes": [], "hasBad": true, "bad": [{"t": "我又饿和渴。", "zh": true, "b": false, "plain": false}], "why": [{"t": "Each quality takes its own ", "zh": false, "b": false, "plain": true}, {"t": "又", "zh": true, "b": false, "plain": false}, {"t": "; don’t use ", "zh": false, "b": false, "plain": true}, {"t": "和", "zh": true, "b": false, "plain": false}, {"t": ".", "zh": false, "b": false, "plain": true}], "good": [{"t": "我又饿又渴。", "zh": true, "b": false, "plain": false}]}, {"id": "g3-wh2", "num": 2, "h": [{"t": "Question words without a question (2): “any” + ", "zh": false, "b": false, "plain": true}, {"t": "都", "zh": true, "b": false, "plain": false}], "p": [{"t": "哪个", "zh": true, "b": false, "plain": false}, {"t": ", ", "zh": false, "b": false, "plain": true}, {"t": "哪儿", "zh": true, "b": false, "plain": false}, {"t": ", ", "zh": false, "b": false, "plain": true}, {"t": "什么", "zh": true, "b": false, "plain": false}, {"t": ", ", "zh": false, "b": false, "plain": true}, {"t": "谁", "zh": true, "b": false, "plain": false}, {"t": " can mean “any one / anywhere / anything / anyone”, usually with ", "zh": false, "b": false, "plain": true}, {"t": "都", "zh": true, "b": false, "plain": false}, {"t": ": ", "zh": false, "b": false, "plain": true}, {"t": "哪个菜都好吃", "zh": true, "b": false, "plain": false}, {"t": " = every dish is good.", "zh": false, "b": false, "plain": true}], "f": [{"kind": "z", "t": "哪个 / 哪儿 / 什么 / 谁"}, {"kind": "plus", "t": "+"}, {"kind": "z", "t": "都"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "Verb or adjective"}], "hasF": true, "ex": [{"zh": "哪个菜都好吃。", "py": "Nǎge cài dōu hǎochī.", "tr": "Every dish is good."}, {"zh": "这次旅游，我去哪儿都可以。", "py": "Zhè cì lǚyóu, wǒ qù nǎr dōu kěyǐ.", "tr": "On this trip, I’m happy to go anywhere."}, {"zh": "你什么时候来都可以。", "py": "Nǐ shénme shíhou lái dōu kěyǐ.", "tr": "Come any time."}, {"zh": "谁都喜欢她做的菜。", "py": "Shéi dōu xǐhuan tā zuò de cài.", "tr": "Everyone loves the food she cooks."}], "hasEx": true, "notes": [], "hasBad": false, "bad": [], "why": [], "good": []}, {"id": "g3-wh3", "num": 3, "h": [{"t": "Question words without a question (3): ", "zh": false, "b": false, "plain": true}, {"t": "什么……就……什么", "zh": true, "b": false, "plain": false}], "p": [{"t": "The same question word appears twice and refers to the same thing: ", "zh": false, "b": false, "plain": true}, {"t": "你们想吃什么就点什么", "zh": true, "b": false, "plain": false}, {"t": " = order whatever you want to eat. With the same subject it isn’t repeated; with a different subject, the second goes before ", "zh": false, "b": false, "plain": true}, {"t": "就", "zh": true, "b": false, "plain": false}, {"t": ".", "zh": false, "b": false, "plain": true}], "f": [{"kind": "s", "t": "Clause 1 + question word"}, {"kind": "plus", "t": "+"}, {"kind": "z", "t": "就"}, {"kind": "plus", "t": "+"}, {"kind": "s", "t": "Clause 2 + same word"}], "hasF": true, "ex": [{"zh": "你们想吃什么就点什么。", "py": "Nǐmen xiǎng chī shénme jiù diǎn shénme.", "tr": "Order whatever you want to eat."}, {"zh": "你喜欢哪个就吃哪个。", "py": "Nǐ xǐhuan nǎge jiù chī nǎge.", "tr": "Eat whichever one you like."}, {"zh": "你想去哪儿，我们就去哪儿。", "py": "Nǐ xiǎng qù nǎr, wǒmen jiù qù nǎr.", "tr": "Wherever you want to go, we’ll go."}, {"zh": "你什么时候有时间，我们就什么时候去。", "py": "Nǐ shénme shíhou yǒu shíjiān, wǒmen jiù shénme shíhou qù.", "tr": "Whenever you’re free, we’ll go."}], "hasEx": true, "notes": [], "hasBad": true, "bad": [{"t": "你想去哪儿，就我们去哪儿。", "zh": true, "b": false, "plain": false}], "why": [{"t": "With a different subject, it goes ", "zh": false, "b": false, "plain": true}, {"t": "before", "zh": false, "b": true, "plain": false}, {"t": " ", "zh": false, "b": false, "plain": true}, {"t": "就", "zh": true, "b": false, "plain": false}, {"t": ".", "zh": false, "b": false, "plain": true}], "good": [{"t": "你想去哪儿，我们就去哪儿。", "zh": true, "b": false, "plain": false}]}], "tipTitle": [{"t": "At a restaurant", "zh": false, "b": false, "plain": true}], "tipBody": [{"t": "菜单", "zh": true, "b": false, "plain": false}, {"t": " = menu, and ", "zh": false, "b": false, "plain": true}, {"t": "点菜", "zh": true, "b": false, "plain": false}, {"t": " = to order. If you can’t use ", "zh": false, "b": false, "plain": true}, {"t": "筷子", "zh": true, "b": false, "plain": false}, {"t": ", ask for a ", "zh": false, "b": false, "plain": true}, {"t": "勺子", "zh": true, "b": false, "plain": false}, {"t": ". When someone treats you they’ll say ", "zh": false, "b": false, "plain": true}, {"t": "别客气", "zh": true, "b": false, "plain": false}, {"t": " = don’t be shy.", "zh": false, "b": false, "plain": true}], "examples": [{"zh": "我想我饿了。", "py": "Wǒ xiǎng wǒ è le.", "tr": "I think I’m hungry.", "audio": true, "words": "我 想 我 饿 了"}, {"zh": "你想尝尝吗？", "py": "Nǐ xiǎng chángchang ma?", "tr": "Do you want a taste?", "audio": true, "words": "你 想 尝尝 吗"}, {"zh": "我马上就好。", "py": "Wǒ mǎshàng jiù hǎo.", "tr": "I’ll be ready in a moment.", "audio": true, "words": "我 马上 就 好"}, {"zh": "我们谁都不认识。", "py": "Wǒmen shéi dōu bú rènshi.", "tr": "We don’t know anyone.", "audio": true, "words": "我们 谁 都 不 认识"}, {"zh": "哪儿方便哪儿吃。", "py": "Nǎr fāngbiàn nǎr chī.", "tr": "We’ll eat wherever is convenient.", "audio": true, "words": "哪儿 方便 哪儿 吃"}], "quiz": [["“I’m hungry and thirsty”:", ["我又饿和渴。", "我又饿又渴。", "我饿又又渴。"], 1, "Right! ⁦又⁩ before each quality.", "No, it’s ⁦我又饿又渴。⁩"], ["“Every dish is good”:", ["哪个菜都好吃。", "哪个菜好吃吗？", "都哪个菜好吃。"], 0, "Right! ⁦哪个……都⁩.", "No, it’s ⁦哪个菜都好吃。⁩"], ["“Wherever you want to go, we’ll go”:", ["你想去哪儿，就我们去哪儿。", "你想去哪儿，我们就去哪儿。", "你去哪儿想，我们就去。"], 1, "Right! The second subject before ⁦就⁩.", "No, it’s ⁦你想去哪儿，我们就去哪儿。⁩"]]}};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { page: 'lesson', showPy: true, showAr: true, sel: null, clip: null, modal: null, answers: {} };
+    HSK_I18N.init(this);
+  }
+  componentDidMount() { HSK_I18N.mount(this); HSK_SAVED.watch(this); }
+  componentWillUnmount() { HSK_I18N.unmount(this); HSK_SAVED.unwatch(this); }
+  renderVals() {
+    const st = this.state;
+    const i = HSK_I18N.ctx(this);
+    const T = i.s.lesson || {};
+    const c = CONTENT[i.lang] || CONTENT.ar;
+    const course = (i.s.course || {})['hsk' + META.lv] || {};
+    const title = course['l' + META.n] || '';
+    const titleOf = (k) => course['l' + k] || '';
+    try { document.title = i.t('lesson.pageTitle', { n: META.n, title }); } catch (e) {}
+    const D = SHARED.D;
+    const gloss = (t) => (i.isAr ? D[t][1] : D[t][2]);
+    // saved words live in the shared store (HSK_SAVED) so the "My saved" page and flashcards see them
+    const savedMap = HSK_SAVED.words();
+    const flipWord = (zh, py, ar, en, audio) => { HSK_SAVED.toggleWord(zh, { py, ar, en, audio: !!audio, from: (META.lv === 1 ? 'l' : 'l' + META.lv + '-') + META.n }); HSK_SAVED.bump(this); };
+    // real-video clip search (design only; YouGlish once permission is confirmed)
+    const clipBtn = (li, q, dark, py, tr, audio) => {
+      const on = !!(st.clip && st.clip.li === li && st.clip.q === q);
+      return { clipExpanded: on ? 'true' : 'false', clipAria: i.t('clips.openAria', { q }),
+        openClip: () => this.setState({ clip: on ? null : { li, q, py, tr, audio: !!audio } }),
+        clipStyle: 'display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; ' +
+          (dark ? (on ? 'background: #FBF3F6; color: #161B48; border: 0' : 'background: rgba(255,255,255,.12); color: #FBF3F6; border: 0') : (on ? 'background: #161B48; color: #FBF3F6; border: 1.5px solid #161B48' : 'background: #FBF3F6; color: #161B48; border: 1.5px solid #F2D6E0')) };
+    };
+    const lines = SHARED.raw.map(([sp, toks, py], li) => {
+      const p = SHARED.P[sp];
+      const tokens = toks.map((t, ti) => {
+        const d = D[t];
+        const on = !!(st.sel && st.sel.li === li && st.sel.ti === ti);
+        return {
+          zh: t, word: !!d, punct: !d, label: d ? (t + '، ' + gloss(t)) : '', expanded: on ? 'true' : 'false',
+          pick: () => this.setState({ sel: on ? null : { li, ti } }),
+          style: 'padding: 0 4px; border: 0; border-radius: 6px; font: inherit; color: inherit; cursor: pointer; ' + (on ? 'background: #F6C6D6;' : 'background: transparent;') + ' text-decoration: underline dotted #C79AB9; text-underline-offset: 6px'
+        };
+      });
+      let sel = null;
+      if (st.sel && st.sel.li === li) {
+        const t = toks[st.sel.ti]; const d = D[t];
+        const isSaved = !!savedMap[t];
+        sel = { gref: SHARED.G[t] || '#grammar', zh: t, py: d[0], meaning: gloss(t), available: d[3],
+          saveLabel: isSaved ? i.s.common.saved : i.s.common.saveAsCard, savedPressed: isSaved ? 'true' : 'false',
+          save: () => flipWord(t, d[0], d[1], d[2], d[3]) };
+        Object.assign(sel, clipBtn(li, t, true, d[0], gloss(t), d[3]));
+      }
+      return {
+        who: (i.s.speakers || {})[p[0]] || '', seal: sp, color: p[1],
+        dir: p[2] ? 'row' : 'row-reverse', align: p[2] ? 'flex-start' : 'flex-end',
+        tokens, py, tr: c.lineTr[li], hasSel: !!sel, zhText: toks.join(''), audio: SHARED.REC.indexOf(toks.join('').replace(/[^一-鿿]/g, '')) !== -1,
+        sel: sel || { gref: '#grammar', zh: '', py: '', meaning: '', available: false, saveLabel: '', savedPressed: 'false', save: null, clipExpanded: 'false', clipAria: '', openClip: null, clipStyle: '' },
+        ...clipBtn(li, toks.join('').replace(/[^一-鿿]/g, ''), false, py, c.lineTr[li], SHARED.REC.indexOf(toks.join('').replace(/[^一-鿿]/g, '')) !== -1),
+        clipOpen: !!(st.clip && st.clip.li === li), clipQ: st.clip && st.clip.li === li ? st.clip.q : '', clipPy: st.clip && st.clip.li === li ? st.clip.py : '', clipTr: st.clip && st.clip.li === li ? st.clip.tr : '', clipAudio: !!(st.clip && st.clip.li === li && st.clip.audio),
+        clipWords: toks.map((t) => (D[t] ? t : '/')).join(' ')
+      };
+    });
+    const openVideo = (q, py, tr, audio, words) => () => this.setState({ modal: { q, py, tr, audio: !!audio, words: words || '' } });
+    const examples = c.examples.map((ex) => Object.assign({}, ex, { noAudio: true, videoAria: i.t('clips.openAria', { q: ex.zh }),
+      openVideo: openVideo(ex.zh.replace(/[^一-鿿]/g, ''), ex.py, ex.tr, false, ex.words) }));
+    const words = SHARED.W.map(([zh, py, ar, en, ta, te, available]) => {
+      const on = !!savedMap[zh];
+      return {
+        zh, py, meaning: i.isAr ? ar : en, type: i.isAr ? ta : te, available,
+        star: on ? '★' : '☆', pressed: on ? 'true' : 'false',
+        saveAria: i.t(on ? 'lesson.unsaveAria' : 'lesson.saveAria', { zh }),
+        toggle: () => flipWord(zh, py, ar, en, available),
+        videoAria: i.t('clips.openAria', { q: zh }), openVideo: openVideo(zh, py, i.isAr ? ar : en, available, ''),
+        saveStyle: 'width: 40px; height: 40px; border-radius: 12px; font-size: 20px; cursor: pointer; ' + (on ? 'background: #FBE3EA; border: 1.5px solid #F6C6D6; color: #C2457A' : 'background: #FFFFFF; border: 1.5px solid #F2D6E0; color: #5B5F8E')
+      };
+    });
+    const savedCount = SHARED.W.filter((x) => savedMap[x[0]]).length;
+    const ACC = [['#7C86D8', '#F3F1FD', '#E6E3FA'], ['#C79AB9', '#F4F2FD', '#FBE3EA'], ['#D9577A', '#FBF3F6', '#ECE9FB']];
+    const grammar = c.grammar.map((g, gi) => {
+      const acc = ACC[gi % 3];
+      return Object.assign({}, g, {
+        badge: i.num(g.num),
+        badgeStyle: 'display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; background: ' + acc[2] + '; border-radius: 10px; font-weight: 800',
+        formulaStyle: 'display: flex; flex-wrap: wrap; align-items: center; justify-content: ' + (i.isAr ? 'flex-end' : 'flex-start') + '; gap: 10px; padding: 14px 16px; background: ' + acc[1] + '; border-radius: 14px; font-size: 17px; font-weight: 700',
+        formula: g.f.map((fi) => ({
+          t: fi.t, hidden: fi.kind === 'plus' ? 'true' : 'false',
+          lang: fi.kind === 's' ? i.lang : 'zh', dir: fi.kind === 's' ? i.dir : 'ltr',
+          style: fi.kind === 's' ? ('padding: 6px 14px; background: #FFFFFF; border: 1.5px dashed ' + acc[0] + '; border-radius: 10px')
+            : fi.kind === 'z' ? ('padding: 6px 14px; background: ' + acc[0] + '; color: #FFFFFF; border-radius: 10px; font-family: "Noto Sans SC", sans-serif')
+            : fi.kind === 'q' ? 'font-family: "Noto Sans SC", sans-serif' : ''
+        }))
+      });
+    });
+    let right = 0, done = 0;
+    const quiz = c.quiz.map(([text, opts, ok, good, bad], qi) => {
+      const a = st.answers[qi];
+      const answered = a !== undefined;
+      if (answered) { done++; if (a === ok) right++; }
+      return {
+        text, answered,
+        feedback: answered ? (a === ok ? good : bad) : '',
+        fbIcon: a === ok ? '✓' : '✗', wrong: answered && a !== ok,
+        retry: () => { const n = Object.assign({}, st.answers); delete n[qi]; this.setState({ answers: n }); },
+        fbStyle: 'display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; ' + (answered && a === ok ? 'background: #E3F4EA; color: #1E6B43' : 'background: #FBE3EA; color: #9C2F55'),
+        options: opts.map((label, oi) => {
+          let bg = '#FFFFFF', bd = '#F2D6E0', icon = '';
+          if (answered && oi === ok) { bg = '#E3F4EA'; bd = '#3FA36B'; icon = '✓'; }
+          else if (answered && oi === a) { bg = '#FBE3EA'; bd = '#E58AAB'; icon = '✗'; }
+          return {
+            label, icon, pressed: a === oi ? 'true' : 'false',
+            pick: () => this.setState({ answers: Object.assign({}, st.answers, { [qi]: oi }) }),
+            style: 'min-height: 48px; padding: 10px 14px; background: ' + bg + '; border: 1.5px solid ' + bd + '; border-radius: 14px; font-size: 18px; font-weight: 700; cursor: pointer'
+          };
+        })
+      };
+    });
+    const score = done === quiz.length ? (i.t('lesson.score', { r: i.num(right), t: i.num(quiz.length) }) + (right === quiz.length ? T.scorePerfect : T.scoreRetry)) : T.chooseAnswer;
+    const pill = (on) => 'min-height: 44px; padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #E6E3FA; border: 1.5px solid #7C86D8;' : 'background: #FFFFFF; border: 1.5px solid #F2D6E0;');
+    const sec = [['dialogue', 'secDialogue'], ['words', 'secWords'], ['grammar', 'secGrammar'], ['examples', 'secExamples'], ['practice', 'secPractice']];
+    const scrollTop = () => { try { window.scrollTo(0, 0); } catch (e) {} };
+    return {
+      closeSel: () => this.setState({ sel: null }),
+      closeClip: () => this.setState({ clip: null }),
+      examples, modalOpen: !!st.modal, modal: st.modal || { q: '', py: '', tr: '', audio: false, words: '' },
+      closeModal: () => this.setState({ modal: null }),
+      modalKey: (e) => { if (e && e.key === 'Escape') this.setState({ modal: null }); },
+      modalBackdrop: (e) => { if (e && e.target === e.currentTarget) this.setState({ modal: null }); },
+      s: i.s, dir: i.dir, lang: i.lang, toggleLang: i.toggleLang, c,
+      crumbSep: i.isAr ? '‹' : '›',
+      title, lessonN: i.t('lesson.lessonN', { n: i.num(META.n) }), hskLesson: i.t('lesson.hskLesson', { n: i.num(META.n), lv: META.lv }),
+      bookRef: i.t('lesson.bookRef', { n: i.num(META.n), p: i.num(META.page) }),
+      heroArtStyle: 'position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 25%, transparent 70%); mask-image: linear-gradient(to right, #000 0%, #000 25%, transparent 70%)' + (i.isAr ? '' : '; transform: scaleX(-1)'),
+      tipBold: 'color: #EE9DB8',
+      secNav: sec.map(([id, key], k) => ({ href: '#' + id, label: i.t('lesson.' + key, { n: i.num(k + 1) }) })),
+      hDialogue: i.t('lesson.hDialogue', { n: i.num(1), scene: c.scene }), hWords: i.t('lesson.hWords', { n: i.num(2) }),
+      hGrammar: i.t('lesson.hGrammar', { n: i.num(3) }), hExamples: i.t('lesson.hExamples', { n: i.num(4) }), hPractice: i.t('lesson.hPractice', { n: i.num(5) }),
+      grammarIntro: i.t('lesson.grammarIntro', { count: T['points' + META.points] || '' }),
+      lines, words, wordsPreview: words.slice(0, 4), savedCount, grammar, quiz, score,
+      wordsCount: i.t('lesson.wordsCount', { n: i.num(words.length) }),
+      wordsNote: i.t('lesson.wordsNote', { n: i.num(savedCount) }),
+      showAllWords: i.t('lesson.showAllWords', { n: i.num(words.length) }),
+      wordsTitle: i.t('lesson.wordsTitle', { n: i.num(META.n) }),
+      hasPrev: META.n > 1,
+      prevLabel: META.n > 1 ? i.t('lesson.prev', { n: i.num(META.n - 1), title: titleOf(META.n - 1) }) : '',
+      nextLabel: META.hasNext ? i.t('lesson.next', { n: i.num(META.n + 1), title: titleOf(META.n + 1) }) : (META.n === META.last ? T.finalTest : T.backToLevel),
+      showPy: st.showPy, showAr: st.showAr,
+      togglePy: () => this.setState({ showPy: !st.showPy }),
+      toggleAr: () => this.setState({ showAr: !st.showAr }),
+      pyPressed: st.showPy ? 'true' : 'false', arPressed: st.showAr ? 'true' : 'false',
+      pyStyle: pill(st.showPy), arStyle: pill(st.showAr),
+      lessonView: st.page !== 'words', wordsView: st.page === 'words',
+      openWords: () => { this.setState({ page: 'words' }); scrollTop(); },
+      closeWords: () => { this.setState({ page: 'lesson' }); scrollTop(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Learning components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Noto+Sans+SC:wght@500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#FBF3F6}
+button{font-family:inherit;color:#161B48}
+button:focus-visible,a:focus-visible{outline:3px solid #8C84E8;outline-offset:2px}
+.lk{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.lk:hover{transform:translateY(-1px)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pop{animation:pop .25s ease-out both}
+@keyframes skPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.sk{animation:skPulse 1.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite;transform-origin:50% 50%}
+.ring{transition:stroke-dasharray .5s ease}
+@media (prefers-reduced-motion: reduce){.lk,.ring{transition:none}.pop,.sk,.spin{animation:none}.lk:hover{transform:none}}
+</style>
+</helmet>
+<div dir="{{ dir }}" lang="{{ lang }}" onKeyDown="{{ onKey }}" style="background: #FBF3F6; color: #161B48; font-family: 'Baloo Bhaijaan 2', sans-serif; min-height: 100vh">
+  <dc-import name="SiteHeader" lang="{{ lang }}" active="lessons" on-toggle-lang="{{ toggleLang }}" hint-size="100%,88px"></dc-import>
+  <main style="max-width: 1120px; margin: 0 auto; padding: 8px 48px 72px; display: flex; flex-direction: column; gap: 22px">
+    <section style="padding: 26px 30px; background: #FBE3EA; border-radius: 26px">
+      <h1 style="margin: 0; font-size: 40px; font-weight: 800">{{ s.kit.title }}</h1>
+      <p style="margin: 8px 0 0; max-width: 780px; font-size: 17px; line-height: 1.8; color: #2B2F6E">{{ s.kit.intro }}</p>
+      <p style="margin: 6px 0 0; font-size: 15px; font-weight: 700; color: #9C4A6E">{{ s.kit.tryIt }}</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.kit.vocabTitle }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+        <sc-for list="{{ vocab }}" as="v" hint-placeholder-count="3">
+          <article aria-label="{{ v.zh }}" style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #FFFFFF; border: 1.5px solid #F2D6E0; border-radius: 20px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+              <span lang="zh" dir="ltr" style="font-family: 'Noto Sans SC', sans-serif; font-size: 38px; font-weight: 700; unicode-bidi: isolate">{{ v.zh }}</span>
+              <dc-import name="PronounceButton" zh="{{ v.zh }}" py="{{ v.py }}" variant="icon" available="{{ v.audio }}" lang="{{ lang }}" hint-size="44px,44px"></dc-import>
+            </div>
+            <span lang="zh-Latn" dir="ltr" style="align-self: flex-start; font-size: 17px; color: #5B5F8E; unicode-bidi: isolate">{{ v.py }}</span>
+            <span style="font-size: 18px; font-weight: 700">{{ v.meaning }}</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px">
+              <span style="padding: 2px 10px; background: #F4F2FD; border-radius: 999px; font-size: 13px; font-weight: 700">{{ v.type }}</span>
+              <button type="button" class="lk" onClick="{{ v.toggle }}" aria-pressed="{{ v.pressed }}" aria-label="{{ v.saveLabel }}" style="{{ v.saveStyle }}"><span aria-hidden="true">{{ v.star }}</span></button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #2B2F6E">{{ s.kit.vocabNote }}</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.kit.togglesTitle }}</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 18px">
+        <sc-for list="{{ toggles }}" as="tg" hint-placeholder-count="2">
+          <div role="group" aria-label="{{ tg.label }}" style="display: flex; align-items: center; gap: 10px">
+            <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ tg.label }}</span>
+            <span style="display: inline-flex; padding: 3px; gap: 2px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 999px">
+              <button type="button" class="lk" onClick="{{ tg.setOn }}" aria-pressed="{{ tg.onPressed }}" style="{{ tg.onStyle }}">{{ s.kit.on }}</button>
+              <button type="button" class="lk" onClick="{{ tg.setOff }}" aria-pressed="{{ tg.offPressed }}" style="{{ tg.offStyle }}">{{ s.kit.off }}</button>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+        <p lang="zh" dir="ltr" style="margin: 0; font-family: 'Noto Sans SC', sans-serif; font-size: 28px; font-weight: 500; line-height: {{ sampleLine }}; text-align: left">
+          <sc-for list="{{ sample }}" as="w" hint-placeholder-count="5"><ruby>{{ w.zh }}<rt style="{{ rtStyle }}">{{ w.py }}</rt></ruby></sc-for>
+        </p>
+        <sc-if value="{{ showTr }}" hint-placeholder-val="{{ true }}"><p class="pop" style="margin: 0; padding: 10px 14px; background: #FFFFFF; border-radius: 12px; font-size: 17px">{{ sampleTr }}</p></sc-if>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #2B2F6E">{{ s.kit.togglesNote }}</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.kit.popoverTitle }}</h2>
+      <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.tapWord }}</span>
+      <div lang="zh" dir="ltr" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 18px; background: #FBF3F6; border-radius: 16px; min-height: 190px; align-content: flex-start">
+        <sc-for list="{{ popWords }}" as="pw" hint-placeholder-count="4">
+          <span style="position: relative">
+            <button type="button" class="lk" onClick="{{ pw.pick }}" aria-expanded="{{ pw.expanded }}" aria-haspopup="dialog" style="{{ pw.style }}">{{ pw.zh }}</button>
+            <sc-if value="{{ pw.open }}" hint-placeholder-val="{{ false }}">
+              <span class="pop" role="dialog" aria-label="{{ pw.zh }}" lang="{{ lang }}" dir="{{ dir }}" style="position: absolute; top: calc(100% + 8px); left: 0; z-index: 3; display: flex; flex-direction: column; gap: 8px; width: 280px; padding: 14px; background: #161B48; color: #FBF3F6; border-radius: 16px; box-shadow: 0 16px 36px rgba(22,27,72,.25)">
+                <span style="display: flex; align-items: baseline; gap: 10px"><span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 28px; font-weight: 700">{{ pw.zh }}</span><span lang="zh-Latn" dir="ltr" style="font-size: 15px; color: #D9D3F5">{{ pw.py }}</span></span>
+                <span style="font-size: 16px">{{ pw.meaning }}</span>
+                <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                  <dc-import name="PronounceButton" zh="{{ pw.zh }}" py="{{ pw.py }}" variant="icon" on-dark="{{ true }}" lang="{{ lang }}" hint-size="44px,44px"></dc-import>
+                  <button type="button" class="lk" onClick="{{ pw.save }}" aria-pressed="{{ pw.savedPressed }}" style="min-height: 40px; padding: 0 14px; background: #F6C6D6; border: 0; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer">{{ pw.saveLabel }}</button>
+                </span>
+              </span>
+            </sc-if>
+          </span>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #2B2F6E">{{ s.kit.popoverNote }}</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.kit.saveTitle }}</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{ saves }}" as="sv" hint-placeholder-count="3">
+          <button type="button" class="lk" onClick="{{ sv.toggle }}" aria-pressed="{{ sv.pressed }}" style="{{ sv.style }}">
+            <sc-if value="{{ sv.isBm }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{ sv.fill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"></path></svg></sc-if>
+            <sc-if value="{{ sv.isFav }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{ sv.fill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"></path></svg></sc-if>
+            <sc-if value="{{ sv.isWord }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-size: 18px">{{ sv.star }}</span></sc-if>
+            <span>{{ sv.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #2B2F6E">{{ s.kit.saveNote }}</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.kit.progressTitle }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+          <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.pBar }}</span>
+          <span role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-label="{{ barText }}" style="display: block; height: 8px; background: #F0DCE5; border-radius: 999px; overflow: hidden"><span style="display: block; width: 40%; height: 100%; background: #161B48; border-radius: 999px"></span></span>
+          <span style="font-size: 14px; font-weight: 700">{{ barText }}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px; flex-direction: row; align-items: center">
+          <svg role="img" aria-label="{{ ringText }}" width="72" height="72" viewBox="0 0 40 40" style="flex: 0 0 auto; transform: rotate(-90deg)"><circle cx="20" cy="20" r="16" fill="none" stroke="#F0DCE5" stroke-width="4"></circle><circle class="ring" cx="20" cy="20" r="16" fill="none" stroke="#161B48" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{ ringDash }}"></circle></svg>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.pRing }}</span><span style="font-size: 16px; font-weight: 800">{{ ringText }}</span></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+          <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.pSteps }}</span>
+          <ol aria-label="{{ stepsText }}" style="display: flex; gap: 8px; margin: 0; padding: 0; list-style: none">
+            <sc-for list="{{ steps }}" as="sp" hint-placeholder-count="5"><li aria-current="{{ sp.current }}" style="{{ sp.style }}"></li></sc-for>
+          </ol>
+          <span style="font-size: 14px; font-weight: 700">{{ stepsText }}</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #2B2F6E">{{ s.kit.progressNote }}</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.kit.feedbackTitle }}</h2>
+      <div role="group" aria-label="{{ s.kit.question }}" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+          <p style="margin: 0; font-size: 20px; font-weight: 800">{{ s.kit.question }}</p>
+          <button type="button" class="lk" onClick="{{ toggleHint }}" aria-expanded="{{ hintExpanded }}" style="min-height: 36px; padding: 0 14px; background: #FFF6D9; border: 1px solid #E2C35C; border-radius: 999px; font-size: 14px; font-weight: 700; color: #5E4A0B; cursor: pointer">💡 {{ s.kit.hint }}</button>
+        </div>
+        <sc-if value="{{ hintOpen }}" hint-placeholder-val="{{ false }}"><p class="pop" style="margin: 0; padding: 8px 12px; background: #FFF6D9; border-radius: 12px; font-size: 15px; color: #5E4A0B">{{ s.kit.hintText }}</p></sc-if>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ options }}" as="o" hint-placeholder-count="3">
+            <button type="button" class="lk" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}"><span aria-hidden="true">{{ o.icon }}</span> {{ o.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+          <div class="pop" role="status" style="{{ fbStyle }}">
+            <span aria-hidden="true" style="font-size: 18px">{{ fbIcon }}</span>
+            <span style="flex: 1">{{ fbText }}</span>
+            <sc-if value="{{ isWrong }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk" onClick="{{ resetQ }}" style="min-height: 36px; padding: 0 14px; background: #FFFFFF; border: 1px solid currentColor; border-radius: 999px; font-size: 14px; font-weight: 700; color: inherit; cursor: pointer">{{ s.kit.tryAgain }}</button></sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #2B2F6E">{{ s.kit.feedbackNote }}</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 22px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 800">{{ s.kit.statesTitle }}</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+          <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.stLoading }}</span>
+          <div class="sk" role="status" aria-label="{{ s.kit.stLoading }}" style="display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #FFFFFF; border-radius: 14px">
+            <span style="width: 60%; height: 14px; background: #F4ECF1; border-radius: 6px"></span><span style="width: 90%; height: 10px; background: #F4ECF1; border-radius: 6px"></span><span style="width: 75%; height: 10px; background: #F4ECF1; border-radius: 6px"></span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+          <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.stEmpty }}</span>
+          <div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px; background: #FFFFFF; border: 1px dashed #E3C6D3; border-radius: 14px; text-align: center">
+            <span lang="zh" aria-hidden="true" style="font-family: 'Noto Sans SC', sans-serif; font-size: 30px; font-weight: 900; color: #C2BBEE">空</span>
+            <span style="font-size: 14px">{{ s.kit.emptyText }}</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+          <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.stError }}</span>
+          <div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px; background: #FFFFFF; border-radius: 14px; text-align: center">
+            <span lang="zh" aria-hidden="true" style="font-family: 'Noto Sans SC', sans-serif; font-size: 30px; font-weight: 900; color: #EE9DB8">断</span>
+            <span style="font-size: 14px">{{ s.kit.errorText }}</span>
+            <button type="button" class="lk" style="min-height: 36px; padding: 0 14px; background: #161B48; color: #FBF3F6; border: 0; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer">{{ s.kit.retry }}</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #FBF3F6; border-radius: 16px">
+          <span style="font-size: 14px; font-weight: 700; color: #5B5F8E">{{ s.kit.stDone }}</span>
+          <div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px; background: #161B48; color: #FBF3F6; border-radius: 14px; text-align: center">
+            <span lang="zh" aria-hidden="true" style="font-family: 'Noto Sans SC', sans-serif; font-size: 30px; font-weight: 900; color: #F6C6D6">好</span>
+            <span style="font-size: 14px; font-weight: 700">{{ s.kit.doneText }}</span>
+            <button type="button" class="lk" style="min-height: 36px; padding: 0 14px; background: #F6C6D6; border: 0; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer">{{ s.kit.next }}</button>
+          </div>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #2B2F6E">{{ s.kit.statesNote }}</p>
+    </section>
+
+    <section style="padding: 20px 24px; background: #161B48; color: #FBF3F6; border-radius: 20px">
+      <h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 800">{{ s.kit.a11yTitle }}</h2>
+      <ul style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.8; color: #D9D3F5">
+        <li>{{ s.kit.a11y1 }}</li><li>{{ s.kit.a11y2 }}</li><li>{{ s.kit.a11y3 }}</li><li>{{ s.kit.a11y4 }}</li><li>{{ s.kit.a11y5 }}</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+/* i18n:start — generated from project/i18n/i18n-core.js; edit there, then run the build. */
+const HSK_I18N = (function () {
+  var LANG_KEY = 'hsk.lang';
+  var CACHE_KEY = 'hsk.i18n.v1.';
+  var DEFAULT_LANG = 'ar';
+  var LANGS = {
+    ar: { dir: 'rtl', files: ['./i18n/ar.json', '/_blob/cbcc7aa22a8c83bdc53823d201db9d5e'], start: 'right', end: 'left' },
+    en: { dir: 'ltr', files: ['./i18n/en.json', '/_blob/d67beaee43142837ae0afc96b465e9ba'], start: 'left', end: 'right' }
+  };
+  var SKELETON = {"audioKit":{"title":"","intro":"","variants":"","vIcon":"","vPill":"","vCard":"","kinds":"","kWord":"","kSentence":"","kSentenceIcon":"","kSentenceNote":"","sPaused":"","sentenceSample":"","states":"","sIdle":"","sLoading":"","sPlaying":"","sMissing":"","sMissingNote":"","speedNote":"","onDark":"","mapping":"","colWord":"","colPinyin":"","colFile":"","colFallback":"","colStatus":"","stWord":"","stSyll":"","stNone":"","mappingNote":"","tryIt":"","credits":""},"clips":{"open":"","openShort":"","openAria":"","title":"","subtitle":"","close":"","sample":"","sampleNote":"","player":"","playClip":"","counter":"","prev":"","next":"","replay":"","slow":"","caption":"","channel":"","loading":"","noneTitle":"","noneText":"","errorTitle":"","errorText":"","retry":"","searching":"","back":"","save":"","saved":"","saveAria":"","unsaveAria":"","blockedTitle":"","blockedText":"","openYouglish":"","tryParts":"","found":"","saveNeedsClip":"","watchYoutube":"","credit":"","ytTerms":"","gPrivacy":""},"common":{"siteName":"","login":"","otherLangShort":"","switchLangAria":"","breadcrumbLabel":"","levels":"","more":"","back":"","save":"","saved":"","saveAsCard":"","grammarWhy":"","minutes":"","hsk":""},"nav":{"label":"","home":"","levels":"","lessons":"","videos":"","stories":"","flash":"","saved":""},"audio":{"listen":"","playing":"","playingSlow":"","speed":"","normal":"","slow":"","listenAria":"","listenSlowAria":"","missingShort":"","missingAria":"","missingTip":"","listenSentence":"","paused":"","pauseAria":"","resumeAria":"","sentenceAria":"","sentenceSlowAria":"","missingSentenceTip":"","progress":"","sentenceCredit":"","credit":"","creditShort":""},"course":{"hsk1":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk2":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk3":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":"","l16":"","l17":"","l18":""}},"flash":{"deckClipCount":"","deckClips":"","deckClipsSub":"","clipTag":"","clipFront":"","clipPlay":"","clipHidden":"","clipAgain":"","clipFrom":"","clipsSample":"","pageTitle":"","title":"","intro":"","dueToday":"","totalWords":"","decks":"","reviewMode":"","directionLabel":"","modeZh":"","modeMeaning":"","session":"","progress":"","tapToFlip":"","frontAria":"","rateLabel":"","again":"","againHint":"","hard":"","hardHint":"","good":"","goodHint":"","flip":"","doneTitle":"","doneText":"","sumGood":"","sumHard":"","sumAgain":"","reviewWeak":"","restart":"","deckSaved":"","deckSavedSub":"","deckL1":"","deckL1Sub":"","deckVideo":"","deckVideoSub":"","deckAll":"","deckAllSub":"","deckCount":"","tagL1":"","tagVideo":""},"home":{"pageTitle":"","sceneAlt":"","heroTitle":"","heroTagline":"","heroText":"","ctaStart":"","ctaLevel":"","videosTitle":"","views":"","v1Title":"","v2Title":"","v3Title":"","levelsTitle":"","levelsText":"","beginner":"","intermediate":"","advanced":"","wordsCount":"","levelAria":"","f1Title":"","f1Text":"","f2Title":"","f2Text":"","f3Title":"","f3Text":"","f4Title":"","f4Text":""},"dialect":{"std":"","tw":"","yue":""},"hub":{"pageTitle":"","title":"","intro":"","searchLabel":"","placeholder":"","searchBtn":"","try":"","results":"","clipsCount":"","clipPos":"","prev":"","next":"","openFull":"","noResult":"","library":"","shown":"","fLevel":"","fDialect":"","fType":"","all":"","lvB":"","lvM":"","lvH":"","tVlog":"","tEdu":"","tCartoon":"","tInterview":"","tCooking":"","tNews":"","cover":"","noHsk":"","hskNA":"","channel":"","empty":"","sampleNote":"","twMandarin":"","v1":"","v2":"","v3":"","v4":"","v5":"","v6":"","v7":"","v8":""},"kit":{"pageTitle":"","title":"","intro":"","tryIt":"","vocabTitle":"","vocabNote":"","vocabMeaning1":"","vocabMeaning2":"","vocabMeaning3":"","typeNoun":"","typePhrase":"","noAudioNote":"","togglesTitle":"","togglesNote":"","pinyin":"","translation":"","on":"","off":"","popoverTitle":"","popoverNote":"","tapWord":"","saveTitle":"","saveNote":"","bookmark":"","favorite":"","saveWord":"","savedWord":"","progressTitle":"","progressNote":"","pBar":"","pRing":"","pSteps":"","pctRead":"","stepsOf":"","lessonsDone":"","feedbackTitle":"","feedbackNote":"","question":"","optA":"","optB":"","optC":"","right":"","wrong":"","hint":"","hintText":"","tryAgain":"","statesTitle":"","statesNote":"","stLoading":"","stEmpty":"","stError":"","stDone":"","emptyText":"","errorText":"","retry":"","doneText":"","next":"","a11yTitle":"","a11y1":"","a11y2":"","a11y3":"","a11y4":"","a11y5":""},"footer":{"about":"","terms":"","privacy":"","credits":"","label":""},"legal":{"pageTitle":"","title":"","intro":"","draft":"","draftNote":"","updated":"","tabsLabel":"","external":"","tH":"","t1H":"","t1":"","t2H":"","t2":"","t3H":"","t3":"","t3Link":"","t4H":"","t4":"","t5H":"","t5":"","pH":"","p1H":"","p1":"","p2H":"","p2":"","p3H":"","p3":"","p3Link":"","p3bH":"","p3b":"","p4H":"","p4":"","p5H":"","p5":"","cH":"","cIntro":"","colSource":"","colUse":"","colLicence":"","c1Use":"","c1Lic":"","c2Use":"","c2Lic":"","c3Use":"","c3Lic":"","c4Use":"","c4Lic":"","cNote":"","contactH":"","contact":""},"lesson":{"pageTitle":"","lessonN":"","hskLesson":"","companion":"","bookRef":"","sectionsLabel":"","secDialogue":"","secWords":"","secGrammar":"","secExamples":"","secPractice":"","hDialogue":"","hWords":"","hGrammar":"","hExamples":"","hPractice":"","pinyin":"","translation":"","dialogueNote":"","wordsCount":"","wordsNote":"","showAllWords":"","saveAria":"","unsaveAria":"","outOfSyllabus":"","grammarIntro":"","points1":"","points2":"","points3":"","points4":"","points5":"","wrong":"","right":"","note":"","score":"","scorePerfect":"","scoreRetry":"","tryAgain":"","closeWord":"","chooseAnswer":"","backToLevel":"","prev":"","next":"","finalTest":"","wordsCrumb":"","wordsTitle":"","backToLesson":"","reviewSaved":""},"speakers":{"wang":"","sara":"","ali":"","li":"","seller":"","waiter":"","students":""},"level":{"pageTitle":"","levelPick":"","stage2":"","intro2":"","newWords":"","soon":"","sampleNote2":"","stage3":"","intro3":"","sampleNote3":"","progressNone":"","startLesson":"","home":"","stage":"","intro":"","words":"","lessons":"","levelTest":"","progress":"","progressDone":"","continueLesson":"","sampleNote":"","tabsLabel":"","tabLessons":"","tabVideos":"","tabStories":"","tagDialogue":"","tagWords":"","tagGrammar":"","done":"","continue":"","start":"","showAll":"","showLess":"","testTitle":"","testText":"","testStart":"","levelWords":"","wordsOf":"","reviewFlash":"","streak":"","streakAria":"","v1":"","v2":"","v3":"","s1":"","s2":"","s3":""},"savedPage":{"pageTitle":"","title":"","intro":"","tabsLabel":"","tabWords":"","tabClips":"","tabStories":"","search":"","searchPh":"","from":"","fromAll":"","fromLesson":"","fromStory":"","fromVideo":"","count":"","reviewWords":"","reviewClips":"","remove":"","removeShort":"","undo":"","removed":"","goSource":"","goStory":"","bookmarked":"","favorite":"","sample":"","sampleNote":"","emptyWordsTitle":"","emptyWordsText":"","emptyClipsTitle":"","emptyClipsText":"","emptyStoriesTitle":"","emptyStoriesText":"","noMatch":"","openLibrary":"","openLesson":"","browserNote":""},"stories":{"pageTitle":"","title":"","intro":"","listLabel":"","levelLabel":"","all":"","soon":"","read":"","nextVersion":"","customTitle":"","customText":"","storyAria":"","back":"","storyMeta":"","chapterOf":"","settings":"","pinyin":"","pyAbove":"","pyHidden":"","translation":"","trUnder":"","trHidden":"","fontSize":"","smaller":"","bigger":"","smallerShort":"","biggerShort":"","listenChapter":"","playChapter":"","stopAudio":"","quizTitle":"","score":"","storyWords":"","savedN":"","chapters":"","s1":"","s2":"","s3":"","s4":"","s5":"","m1":"","m2":"","m3":"","m4":"","m5":""},"library":{"sampleBanner":"","tabsLabel":"","tabAll":"","tabProgress":"","tabBookmarks":"","tabFavorites":"","filters":"","fLevel":"","fCategory":"","fDifficulty":"","fTime":"","any":"","cDaily":"","cCulture":"","cTravel":"","cNature":"","cWork":"","cSociety":"","cScience":"","dEasy":"","dMedium":"","dHard":"","tShort":"","tMid":"","tLong":"","results":"","reset":"","min":"","minLong":"","progressN":"","notStarted":"","completed":"","start":"","continue":"","again":"","bookmark":"","unbookmark":"","favorite":"","unfavorite":"","bookmarkShort":"","favoriteShort":"","emptyTitle":"","emptyText":"","emptyTabTitle":"","emptyTabText":"","loading":"","errorTitle":"","errorText":"","retry":"","readProgress":"","sentence":"","trOff":"","trAr":"","trEn":"","closeWord":"","fbRight":"","fbWrong":"","doneTitle":"","doneText":"","nextStory":"","reviewWords":"","sourceTitle":"","sourceSample":"","sourceFuture":"","sampleTag":""},"video":{"pageTitle":"","title":"","embedPlaceholder":"","wordDialog":"","close":"","hearElsewhere":"","segmentsLabel":"","segment":"","prevLine":"","nextLine":"","play":"","pause":"","loop":"","speed":"","pinyin":"","translation":"","grammarPanel":"","backToVideo":"","fullLesson":"","source":"","openYoutube":"","levelFit":"","savedWords":"","dialectTitle":"","dialectText":"","transcript":"","sameLevel":"","r1":"","r2":"","r3":""}}; // every section/key with '' values, written by the build so a first render never breaks
+  var mem = {};
+  var merged = {};
+  function read(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function saved() { var l = read(LANG_KEY); return LANGS[l] ? l : DEFAULT_LANG; }
+  function other(l) { return l === 'ar' ? 'en' : 'ar'; }
+  function dict(l) {
+    if (!mem[l]) { var c = read(CACHE_KEY + l); if (c) { try { mem[l] = JSON.parse(c); } catch (e) {} } }
+    return mem[l] || {};
+  }
+  // project file first, then the uploaded copy of the same file
+  function load(l) {
+    var urls = LANGS[l].files.filter(function (u) { return u && u.indexOf('__') !== 0; });
+    var tryAt = function (k) {
+      return fetch(urls[k], { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { if (k + 1 < urls.length) return tryAt(k + 1); throw e; });
+    };
+    return tryAt(0).then(function (d) { mem[l] = d; merged = {}; write(CACHE_KEY + l, JSON.stringify(d)); return d; });
+  }
+  function deepMerge(a, b) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) out[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') ? deepMerge(a[k], b[k]) : b[k];
+    return out;
+  }
+  // The language's strings, with the other language filling any missing key.
+  function strings(l) { if (!merged[l]) merged[l] = deepMerge(deepMerge(SKELETON, dict(other(l))), dict(l)); return merged[l]; }
+  function lookup(l, key) {
+    var v = key.split('.').reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : undefined; }, strings(l));
+    return typeof v === 'string' ? v : '';
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function digits(l, n) { return l === 'ar' ? String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) : String(n); }
+  return {
+    // call in constructor: adds `lang` to state (from props.lang for child components, else the saved choice)
+    init: function (c, propLang) { c.state = Object.assign({ lang: LANGS[propLang] ? propLang : saved(), i18nRev: 0 }, c.state || {}); },
+    // call in componentDidMount: loads both dictionaries, follows language changes made in other pages/tabs
+    mount: function (c) {
+      var l = c.state.lang;
+      Promise.all([load(l), load(other(l))]).then(function () { c.setState({ i18nRev: c.state.i18nRev + 1 }); }).catch(function () {});
+      c.__i18nStorage = function (e) { if (e.key === LANG_KEY && LANGS[e.newValue] && e.newValue !== c.state.lang) c.setState({ lang: e.newValue }); };
+      try { window.addEventListener('storage', c.__i18nStorage); } catch (e) {}
+    },
+    unmount: function (c) { try { window.removeEventListener('storage', c.__i18nStorage); } catch (e) {} },
+    setLang: function (c, l) { if (!LANGS[l]) return; write(LANG_KEY, l); c.setState({ lang: l }); try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {} },
+    // everything a template needs: s (strings), dir, lang
+    ctx: function (c, langOverride) {
+      var l = langOverride && LANGS[langOverride] ? langOverride : c.state.lang;
+      var self = this;
+      try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {}
+      return {
+        lang: l, dir: LANGS[l].dir, isAr: l === 'ar', start: LANGS[l].start, end: LANGS[l].end,
+        s: strings(l),
+        t: function (key, vars) { return fmt(lookup(l, key), vars); },
+        num: function (n) { return digits(l, n); },
+        pick: function (pair) { return pair ? (pair[l] !== undefined ? pair[l] : pair[other(l)]) : ''; },
+        toggleLang: function () { self.setLang(c, other(l)); }
+      };
+    }
+  };
+})();
+// ── Shared saves: words, story marks, video clips. One place, every page; per-browser until accounts exist. ──
+var HSK_SAVED = (function () {
+  var KEYS = { words: 'hsk.words.saved', marks: 'hsk.stories.marks', clips: 'hsk.clips.saved' };
+  function get(k, d) { try { var v = JSON.parse(window.localStorage.getItem(KEYS[k]) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { window.localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} }
+  return {
+    // words: { 你好: { py, ar, en, from: 'l1' | 'story' | ..., at } }
+    words: function () { return get('words', {}); },
+    hasWord: function (zh) { return !!get('words', {})[zh]; },
+    toggleWord: function (zh, info) { var w = get('words', {}); if (w[zh]) delete w[zh]; else w[zh] = Object.assign({ at: Date.now() }, info || {}); put('words', w); return !!w[zh]; },
+    // story marks: { bm: { id: true }, fav: { id: true } }
+    marks: function (dflt) { return get('marks', dflt || { bm: {}, fav: {} }); },
+    toggleMark: function (kind, id, dflt) { var m = get('marks', dflt || { bm: {}, fav: {} }); m[kind] = m[kind] || {}; if (m[kind][id]) delete m[kind][id]; else m[kind][id] = true; put('marks', m); return m; },
+    // clips: [{ id, q, py, tr, audio, channel, t, pre, post, bg }]
+    clips: function () { return get('clips', []); },
+    setClips: function (list) { put('clips', list); },
+    // re-render a component when saves change in another page or tab
+    watch: function (c) { c.__savedWatch = function (e) { for (var k in KEYS) if (e.key === KEYS[k]) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); return; } }; try { window.addEventListener('storage', c.__savedWatch); } catch (e) {} },
+    unwatch: function (c) { try { window.removeEventListener('storage', c.__savedWatch); } catch (e) {} },
+    bump: function (c) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); }
+  };
+})();
+/* i18n:end */
+const RING = 2 * Math.PI * 16;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    HSK_I18N.init(this);
+    this.state = Object.assign(this.state, { saved: { '你好': true }, py: true, tr: true, pop: null, bm: true, fav: false, word: false, ans: null, hint: false });
+  }
+  componentDidMount() { HSK_I18N.mount(this); }
+  componentWillUnmount() { HSK_I18N.unmount(this); }
+  renderVals() {
+    const st = this.state;
+    const I = HSK_I18N.ctx(this); const K = I.s.kit || {};
+    try { document.title = K.pageTitle || document.title; } catch (e) {}
+    const flipSaved = (zh) => this.setState({ saved: Object.assign({}, st.saved, { [zh]: !st.saved[zh] }) });
+    const V = [['你好', 'nǐ hǎo', K.vocabMeaning1, K.typePhrase, false], ['老师', 'lǎoshī', K.vocabMeaning2, K.typeNoun, true], ['机场', 'jīchǎng', K.vocabMeaning3, K.typeNoun, true]];
+    const vocab = V.map(([zh, py, meaning, type, audio]) => { const on = !!st.saved[zh]; return { zh, py, meaning, type, audio, star: on ? '★' : '☆', pressed: on ? 'true' : 'false',
+      saveLabel: on ? K.savedWord : K.saveWord, toggle: () => flipSaved(zh),
+      saveStyle: 'width: 40px; height: 40px; border-radius: 12px; font-size: 20px; cursor: pointer; ' + (on ? 'background: #FBE3EA; border: 1.5px solid #F6C6D6; color: #C2457A' : 'background: #FFFFFF; border: 1.5px solid #F2D6E0; color: #5B5F8E') }; });
+    const seg = (on) => 'min-height: 34px; padding: 2px 14px; border: 0; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #161B48; color: #FBF3F6' : 'background: transparent; color: #161B48');
+    const tg = (label, key) => ({ label, onPressed: st[key] ? 'true' : 'false', offPressed: st[key] ? 'false' : 'true', onStyle: seg(st[key]), offStyle: seg(!st[key]), setOn: () => this.setState({ [key]: true }), setOff: () => this.setState({ [key]: false }) });
+    const sample = [['我', 'wǒ'], ['是', 'shì'], ['老师', 'lǎoshī'], ['。', '']].map(([zh, py]) => ({ zh, py }));
+    const P = [['你好', 'nǐ hǎo', K.vocabMeaning1], ['老师', 'lǎoshī', K.vocabMeaning2], ['机场', 'jīchǎng', K.vocabMeaning3]];
+    const popWords = P.map(([zh, py, meaning]) => { const open = st.pop === zh; const on = !!st.saved[zh]; return { zh, py, meaning, open, expanded: open ? 'true' : 'false',
+      pick: () => this.setState({ pop: open ? null : zh }), save: () => flipSaved(zh), savedPressed: on ? 'true' : 'false', saveLabel: (on ? '★ ' : '☆ ') + (on ? K.savedWord : K.saveWord),
+      style: "padding: 4px 12px; border-radius: 10px; font-family: 'Noto Sans SC', sans-serif; font-size: 28px; font-weight: 700; cursor: pointer; " + (open ? 'background: #F6C6D6; border: 1.5px solid #E58AAB' : 'background: #FFFFFF; border: 1.5px solid #F2D6E0') }; });
+    const pill = (on) => 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #FBE3EA; border: 1.5px solid #F6C6D6; color: #C2457A' : 'background: #FFFFFF; border: 1.5px solid #F2D6E0; color: #161B48');
+    const saves = [
+      { isBm: true, isFav: false, isWord: false, on: st.bm, label: K.bookmark, toggle: () => this.setState({ bm: !st.bm }) },
+      { isBm: false, isFav: true, isWord: false, on: st.fav, label: K.favorite, toggle: () => this.setState({ fav: !st.fav }) },
+      { isBm: false, isFav: false, isWord: true, on: st.word, label: st.word ? K.savedWord : K.saveWord, toggle: () => this.setState({ word: !st.word }) }
+    ].map((x) => Object.assign(x, { pressed: x.on ? 'true' : 'false', fill: x.on ? 'currentColor' : 'none', star: x.on ? '★' : '☆', style: pill(x.on) }));
+    const steps = [0, 1, 2, 3, 4].map((k) => ({ current: k === 1 ? 'step' : 'false',
+      style: 'height: 10px; border-radius: 999px; ' + (k === 1 ? 'width: 34px; background: #161B48' : (k < 1 ? 'width: 10px; background: #3FA36B' : 'width: 10px; background: #F0DCE5')) }));
+    const OPTS = [K.optA, K.optB, K.optC]; const ok = 0; const a = st.ans; const answered = a !== null; const good = a === ok;
+    const options = OPTS.map((label, k) => {
+      let bg = '#FFFFFF', bd = '#F2D6E0', icon = '';
+      if (answered && k === ok) { bg = '#E3F4EA'; bd = '#3FA36B'; icon = '✓'; } else if (answered && k === a) { bg = '#FBE3EA'; bd = '#E58AAB'; icon = '✗'; }
+      return { label, icon, pressed: a === k ? 'true' : 'false', pick: () => this.setState({ ans: k }),
+        style: 'min-height: 48px; padding: 6px 10px; background: ' + bg + '; border: 1.5px solid ' + bd + '; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer' };
+    });
+    return {
+      s: I.s, dir: I.dir, lang: I.lang, toggleLang: I.toggleLang,
+      onKey: (e) => { if (e && e.key === 'Escape' && st.pop) this.setState({ pop: null }); },
+      vocab, toggles: [tg(K.pinyin, 'py'), tg(K.translation, 'tr')], sample, showTr: st.tr, sampleTr: I.isAr ? 'أنا معلّم.' : 'I am a teacher.',
+      rtStyle: st.py ? 'font-family: "Baloo Bhaijaan 2", sans-serif; font-size: 0.45em; color: #7E82AE' : 'display: none', sampleLine: st.py ? '2.4' : '1.8',
+      popWords, saves, steps,
+      barText: I.t('kit.pctRead', { n: I.num(40) }),
+      ringText: I.t('kit.lessonsDone', { n: I.num(3), t: I.num(15) }), ringDash: (RING * 3 / 15).toFixed(1) + ' ' + RING.toFixed(1),
+      stepsText: I.t('kit.stepsOf', { n: I.num(2), t: I.num(5) }),
+      options, answered, isWrong: answered && !good, fbIcon: good ? '✓' : '✗', fbText: good ? K.right : K.wrong,
+      fbStyle: 'display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; ' + (good ? 'background: #E3F4EA; color: #1E6B43' : 'background: #FBE3EA; color: #9C2F55'),
+      resetQ: () => this.setState({ ans: null }), hintOpen: st.hint, hintExpanded: st.hint ? 'true' : 'false', toggleHint: () => this.setState({ hint: !st.hint })
+    };
+  }
+}
+</script>
+</body>
+</html>

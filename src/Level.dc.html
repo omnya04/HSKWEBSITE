@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>HSK 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&amp;family=Noto+Sans+SC:wght@500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#FBF3F6}
+a{color:#161B48;text-decoration:none}a:hover{color:#3B3F86}
+button{font-family:inherit}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.in1{animation:fadeUp .8s ease-out both}.in2{animation:fadeUp .8s .12s ease-out both}.in3{animation:fadeUp .8s .24s ease-out both}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.branch{transform-box:fill-box;transform-origin:0% 0%;animation:sway 7s ease-in-out infinite alternate}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(-60px,200px) rotate(260deg);opacity:0}}
+.petal{transform-box:fill-box;transform-origin:center;animation:fall 10s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(30px)}}
+.cloud{animation:drift 20s ease-in-out infinite alternate}
+@keyframes grow{from{stroke-dashoffset:264}}
+.ring{animation:grow 1.6s .3s ease-out both}
+@keyframes bar{from{transform:scaleX(0)}}
+.bar{transform-origin:100% 50%;animation:bar 1.2s .3s ease-out both}
+.lesson{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.lesson:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,27,72,.1);border-color:#F6C6D6 !important}
+.lesson .seal{transition:transform .5s ease}
+.lesson:hover .seal{transform:rotate(-8deg) scale(1.06)}
+.side{transition:transform .35s ease,box-shadow .35s ease}
+.side:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,27,72,.1)}
+.tab{transition:background-color .3s ease,color .3s ease}
+.btn{transition:transform .3s ease,background-color .3s ease}
+.btn:hover{transform:translateY(-2px)}
+@supports (animation-timeline: view()){.reveal{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@media (prefers-reduced-motion: reduce){.in1,.in2,.in3,.branch,.petal,.cloud,.ring,.bar,.reveal{animation:none !important}.lesson,.side,.tab,.btn,.lesson .seal{transition:none}}
+</style>
+</helmet>
+<div dir="{{ dir }}" lang="{{ lang }}" style="background: #FBF3F6; color: #161B48; font-family: 'Baloo Bhaijaan 2', sans-serif; min-height: 100vh">
+
+  <dc-import name="SiteHeader" active="levels" lang="{{ lang }}" on-toggle-lang="{{ toggleLang }}" hint-size="100%,88px"></dc-import>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 0 48px 80px">
+    <nav aria-label="{{ s.common.breadcrumbLabel }}" class="in1" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; font-size: 15px; color: #5B5F8E">
+      <a href="Home-lanterns.dc.html" style="color: #5B5F8E">{{ s.level.home }}</a><span aria-hidden="true">{{ crumbSep }}</span>
+      <a href="#" style="color: #5B5F8E">{{ s.common.levels }}</a><span aria-hidden="true">{{ crumbSep }}</span>
+      <span aria-current="page" style="font-weight: 700; color: #161B48">{{ lvName }}</span>
+    </nav>
+
+    <div role="group" aria-label="{{ s.level.levelPick }}" class="in1" style="display: inline-flex; gap: 4px; margin: 0 0 16px; padding: 4px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 999px">
+      <sc-for list="{{ levels }}" as="lv" hint-placeholder-count="2">
+        <button type="button" class="tab" onClick="{{ lv.pick }}" aria-pressed="{{ lv.pressed }}" style="{{ lv.style }}"><span dir="ltr" style="unicode-bidi: isolate">{{ lv.label }}</span></button>
+      </sc-for>
+    </div>
+
+    <section class="in2" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 32px 36px; background: #E6E3FA; border-radius: 26px; overflow: hidden">
+      <svg aria-hidden="true" viewBox="0 0 1200 260" preserveAspectRatio="xMinYMax slice" style="{{ bannerArtStyle }}">
+        <defs>
+          <linearGradient id="lvMt1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2CDF4"/><stop offset="1" stop-color="#E6E3FA" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lvMt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9B6EE"/><stop offset="1" stop-color="#E6E3FA"/></linearGradient>
+          <radialGradient id="lvSun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F6C6D6"/><stop offset="0.7" stop-color="#F6C6D6" stop-opacity="0.7"/><stop offset="1" stop-color="#F6C6D6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="100" r="70" fill="url(#lvSun)"/>
+        <g class="cloud" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.8"><path d="M290 70 h80 q 14 0 14 -10 q 0 -12 -16 -10"/><path d="M310 84 h70"/></g>
+        <path d="M0 260 V160 L70 110 L130 140 L200 90 L270 150 L340 118 L420 170 L500 140 L620 200 L760 170 L900 210 L1200 190 V260 Z" fill="url(#lvMt1)"/>
+        <path d="M0 260 V200 C 100 170, 190 180, 290 196 C 390 212, 500 186, 620 208 C 760 230, 900 206, 1200 226 V260 Z" fill="url(#lvMt2)"/>
+        <g fill="#9C4A6E" opacity="0.75"><path d="M360 196 Q 390 186 420 196 L 426 190 Q 390 174 354 190 Z"/><rect x="366" y="196" width="4" height="20"/><rect x="406" y="196" width="4" height="20"/><path d="M370 178 Q 390 170 410 178 L 414 174 Q 390 162 366 174 Z"/></g>
+        <g class="branch">
+          <path d="M0 20 C 40 30, 70 44, 100 60 C 120 72, 140 74, 170 80" fill="none" stroke="#3A2F5E" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#EE9DB8"><circle cx="30" cy="26" r="9"/><circle cx="80" cy="50" r="10"/><circle cx="124" cy="72" r="8"/><circle cx="166" cy="80" r="7"/></g>
+          <g fill="#D9577A"><circle cx="30" cy="26" r="3"/><circle cx="80" cy="50" r="3.5"/></g>
+        </g>
+        <ellipse class="petal" cx="190" cy="40" rx="5" ry="3.5" fill="#EE9DB8"/>
+        <ellipse class="petal" cx="120" cy="20" rx="4" ry="3" fill="#EE9DB8" style="animation-delay: -5s"/>
+      </svg>
+
+      <div style="position: relative; flex: 1 1 420px; min-width: 0">
+        <p style="display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #3442C4">
+          {{ stageText }} <span lang="zh" style="font-family: 'Noto Sans SC', sans-serif">{{ stageZh }}</span>
+        </p>
+        <h1 style="margin: 0 0 10px; font-size: clamp(40px, 5vw, 64px); line-height: 1.1; font-weight: 800"><span dir="ltr" style="unicode-bidi: isolate">{{ lvName }}</span></h1>
+        <p style="margin: 0 0 20px; max-width: 460px; font-size: 18px; line-height: 1.7; color: #2B2F6E">{{ introText }}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <span style="padding: 8px 14px; background: rgba(255,255,255,.75); border-radius: 999px; font-size: 15px; font-weight: 700">{{ chipWords }}</span>
+          <span style="padding: 8px 14px; background: rgba(255,255,255,.75); border-radius: 999px; font-size: 15px; font-weight: 700">{{ chipLessons }}</span>
+          <span style="padding: 8px 14px; background: rgba(255,255,255,.75); border-radius: 999px; font-size: 15px; font-weight: 700">{{ s.level.levelTest }}</span>
+        </div>
+      </div>
+
+      <div style="position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: #FFFFFF; border-radius: 20px">
+        <svg viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="{{ progressText }}">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#F1ECF7" stroke-width="9"/>
+          <circle class="ring" cx="50" cy="50" r="42" fill="none" stroke="#7C86D8" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="{{ ringOffset }}" transform="rotate(-90 50 50)"/>
+          <text x="50" y="57" text-anchor="middle" font-family="Baloo Bhaijaan 2, sans-serif" font-size="22" font-weight="800" fill="#161B48">{{ pct }}</text>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 17px; font-weight: 800">{{ s.level.progress }}</span>
+          <span style="font-size: 15px; color: #5B5F8E">{{ progressText }}</span>
+          <a class="btn" href="{{ continueHref }}" style="align-self: flex-start; margin-top: 4px; padding: 9px 18px; background: #161B48; color: #FBF3F6; border-radius: 999px; font-size: 15px; font-weight: 700">{{ continueText }}</a>
+        </div>
+      </div>
+    </section>
+    <p class="in3" style="margin: 10px 4px 0; font-size: 13px; color: #7E82AE">{{ sampleNote }}</p>
+
+    <div class="in3" role="tablist" aria-label="{{ s.level.tabsLabel }}" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 20px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button type="button" role="tab" class="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <div style="flex: 999 1 560px; min-width: 0">
+
+        <sc-if value="{{ showLessons }}" hint-placeholder-val="{{ true }}">
+          <ol style="display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none">
+            <sc-for list="{{ lessons }}" as="l" hint-placeholder-count="6">
+              <li class="lesson" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 16px 18px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 18px">
+                <span class="seal" lang="zh" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; background: {{ l.sealBg }}; color: {{ l.sealInk }}; border-radius: 12px; font-family: 'Noto Sans SC', sans-serif; font-size: 22px; font-weight: 900">{{ l.n }}</span>
+                <span style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span lang="zh" dir="ltr" style="align-self: flex-start; font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700">{{ l.zh }} <span style="font-size: 14px; font-weight: 500; color: #5B5F8E">{{ l.py }}</span></span>
+                  <span style="font-size: 16px; color: #2B2F6E">{{ l.title }}</span>
+                </span>
+                <span style="display: flex; gap: 6px; font-size: 13px">
+                  <span style="padding: 4px 10px; background: #F4E9EC; border-radius: 999px">{{ s.level.tagDialogue }}</span>
+                  <span style="padding: 4px 10px; background: #EEEBFC; border-radius: 999px">{{ s.level.tagWords }}</span>
+                  <span style="padding: 4px 10px; background: #ECE9FB; border-radius: 999px">{{ s.level.tagGrammar }}</span>
+                </span>
+                <sc-if value="{{ l.done }}" hint-placeholder-val="{{ false }}">
+                  <span style="display: flex; align-items: center; gap: 6px; min-width: 96px; justify-content: center; padding: 10px 14px; color: #3442C4; font-size: 15px; font-weight: 700">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3442C4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>{{ s.level.done }}
+                  </span>
+                </sc-if>
+                <sc-if value="{{ l.current }}" hint-placeholder-val="{{ false }}">
+                  <a class="btn" href="{{ l.href }}" style="min-width: 96px; text-align: center; padding: 10px 18px; background: #161B48; color: #FBF3F6; border-radius: 999px; font-size: 15px; font-weight: 700">{{ s.level.continue }}</a>
+                </sc-if>
+                <sc-if value="{{ l.soon }}" hint-placeholder-val="{{ false }}">
+                  <span style="min-width: 96px; text-align: center; padding: 9px 18px; background: #F4F2FD; color: #5B5F8E; border-radius: 999px; font-size: 14px; font-weight: 700">{{ s.level.soon }}</span>
+                </sc-if>
+                <sc-if value="{{ l.fresh }}" hint-placeholder-val="{{ true }}">
+                  <a class="btn" href="{{ l.href }}" style="min-width: 96px; text-align: center; padding: 9px 18px; border: 1.5px solid #161B48; border-radius: 999px; font-size: 15px; font-weight: 700">{{ s.level.start }}</a>
+                </sc-if>
+              </li>
+            </sc-for>
+          </ol>
+          <button type="button" class="btn" style="display: block; margin: 18px auto 0; padding: 10px 24px; background: transparent; border: 1.5px dashed #C79AB9; color: #161B48; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer" onClick="{{ toggleAll }}" aria-expanded="{{ allExpanded }}">{{ allLabel }}</button>
+        </sc-if>
+
+        <sc-if value="{{ showVideos }}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+            <sc-for list="{{ videos }}" as="v" hint-placeholder-count="3">
+              <a href="#" class="side" style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 18px; overflow: hidden">
+                <span lang="zh" style="display: flex; align-items: center; justify-content: center; height: 120px; background: {{ v.bg }}; font-family: 'Noto Sans SC', sans-serif; font-size: 36px; font-weight: 700">{{ v.zh }}</span>
+                <span style="padding: 12px 16px 16px; font-size: 17px; font-weight: 700">{{ v.title }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showStories }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <sc-for list="{{ stories }}" as="st" hint-placeholder-count="3">
+              <a href="#" class="side" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 18px">
+                <span style="display: flex; flex-direction: column; gap: 2px"><span lang="zh" style="font-family: 'Noto Sans SC', sans-serif; font-size: 19px; font-weight: 700">{{ st.zh }}</span><span style="font-size: 16px; color: #2B2F6E">{{ st.title }}</span></span>
+                <span style="font-size: 14px; color: #5B5F8E">{{ st.len }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div class="side reveal" style="position: relative; padding: 22px; background: #161B48; color: #FBF3F6; border-radius: 20px; overflow: hidden">
+          <span lang="zh" aria-hidden="true" style="position: absolute; {{ endSide }}: 14px; bottom: -10px; font-family: 'Noto Sans SC', sans-serif; font-size: 96px; font-weight: 900; color: #FBF3F6; opacity: 0.08">考</span>
+          <span style="display: block; font-size: 19px; font-weight: 800; margin-bottom: 6px">{{ testTitle }}</span>
+          <span style="display: block; font-size: 15px; line-height: 1.6; color: #D9D3F5; margin-bottom: 16px">{{ s.level.testText }}</span>
+          <a class="btn" href="#" style="display: inline-block; padding: 10px 20px; background: #F6C6D6; color: #161B48; border-radius: 999px; font-size: 15px; font-weight: 700">{{ s.level.testStart }}</a>
+        </div>
+        <div class="side reveal" style="padding: 22px; background: #FFFFFF; border: 1px solid #F2D6E0; border-radius: 20px">
+          <span style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px"><span style="font-size: 18px; font-weight: 800">{{ s.level.levelWords }}</span><span style="font-size: 14px; color: #5B5F8E">{{ wordsOf }}</span></span>
+          <span style="display: block; height: 8px; background: #F1ECF7; border-radius: 999px; overflow: hidden; margin-bottom: 14px"><span class="bar" style="display: block; width: 8%; height: 8px; background: #7C86D8; border-radius: 999px"></span></span>
+          <a href="Flash.dc.html" style="font-size: 15px; font-weight: 700">{{ s.level.reviewFlash }}</a>
+        </div>
+        <div class="side reveal" style="padding: 22px; background: #E6E2F7; border-radius: 20px">
+          <span style="display: block; font-size: 18px; font-weight: 800; margin-bottom: 6px">{{ s.level.streak }}</span>
+          <span role="img" aria-label="{{ streakAria }}" style="display: flex; gap: 6px; margin-top: 10px">
+            <span style="flex: 1; height: 28px; background: #161B48; border-radius: 8px"></span><span style="flex: 1; height: 28px; background: #161B48; border-radius: 8px"></span><span style="flex: 1; height: 28px; background: #161B48; border-radius: 8px"></span>
+            <span style="flex: 1; height: 28px; background: #FFFFFF; border-radius: 8px"></span><span style="flex: 1; height: 28px; background: #FFFFFF; border-radius: 8px"></span><span style="flex: 1; height: 28px; background: #FFFFFF; border-radius: 8px"></span><span style="flex: 1; height: 28px; background: #FFFFFF; border-radius: 8px"></span>
+          </span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <svg aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none" style="display: block; width: 100%; height: 100px">
+    <path d="M0 100 V 60 C 120 26, 220 34, 320 60 C 420 86, 520 44, 640 52 C 760 60, 860 26, 980 44 C 1100 62, 1200 26, 1320 44 C 1380 52, 1420 60, 1440 64 V100 Z" fill="#DCD8F7"/>
+    <path d="M0 100 V 80 C 160 58, 300 70, 460 80 C 620 90, 760 66, 920 74 C 1080 82, 1240 66, 1440 78 V100 Z" fill="#B9B6EE"/>
+  </svg>
+  <dc-import name="SiteFooter" lang="{{ lang }}" hint-size="100%,110px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+/* i18n:start — generated from project/i18n/i18n-core.js; edit there, then run the build. */
+const HSK_I18N = (function () {
+  var LANG_KEY = 'hsk.lang';
+  var CACHE_KEY = 'hsk.i18n.v1.';
+  var DEFAULT_LANG = 'ar';
+  var LANGS = {
+    ar: { dir: 'rtl', files: ['./i18n/ar.json', '/_blob/cbcc7aa22a8c83bdc53823d201db9d5e'], start: 'right', end: 'left' },
+    en: { dir: 'ltr', files: ['./i18n/en.json', '/_blob/d67beaee43142837ae0afc96b465e9ba'], start: 'left', end: 'right' }
+  };
+  var SKELETON = {"audioKit":{"title":"","intro":"","variants":"","vIcon":"","vPill":"","vCard":"","kinds":"","kWord":"","kSentence":"","kSentenceIcon":"","kSentenceNote":"","sPaused":"","sentenceSample":"","states":"","sIdle":"","sLoading":"","sPlaying":"","sMissing":"","sMissingNote":"","speedNote":"","onDark":"","mapping":"","colWord":"","colPinyin":"","colFile":"","colFallback":"","colStatus":"","stWord":"","stSyll":"","stNone":"","mappingNote":"","tryIt":"","credits":""},"clips":{"open":"","openShort":"","openAria":"","title":"","subtitle":"","close":"","sample":"","sampleNote":"","player":"","playClip":"","counter":"","prev":"","next":"","replay":"","slow":"","caption":"","channel":"","loading":"","noneTitle":"","noneText":"","errorTitle":"","errorText":"","retry":"","searching":"","back":"","save":"","saved":"","saveAria":"","unsaveAria":"","blockedTitle":"","blockedText":"","openYouglish":"","tryParts":"","found":"","saveNeedsClip":"","watchYoutube":"","credit":"","ytTerms":"","gPrivacy":""},"common":{"siteName":"","login":"","otherLangShort":"","switchLangAria":"","breadcrumbLabel":"","levels":"","more":"","back":"","save":"","saved":"","saveAsCard":"","grammarWhy":"","minutes":"","hsk":""},"nav":{"label":"","home":"","levels":"","lessons":"","videos":"","stories":"","flash":"","saved":""},"audio":{"listen":"","playing":"","playingSlow":"","speed":"","normal":"","slow":"","listenAria":"","listenSlowAria":"","missingShort":"","missingAria":"","missingTip":"","listenSentence":"","paused":"","pauseAria":"","resumeAria":"","sentenceAria":"","sentenceSlowAria":"","missingSentenceTip":"","progress":"","sentenceCredit":"","credit":"","creditShort":""},"course":{"hsk1":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk2":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":""},"hsk3":{"l1":"","l2":"","l3":"","l4":"","l5":"","l6":"","l7":"","l8":"","l9":"","l10":"","l11":"","l12":"","l13":"","l14":"","l15":"","l16":"","l17":"","l18":""}},"flash":{"deckClipCount":"","deckClips":"","deckClipsSub":"","clipTag":"","clipFront":"","clipPlay":"","clipHidden":"","clipAgain":"","clipFrom":"","clipsSample":"","pageTitle":"","title":"","intro":"","dueToday":"","totalWords":"","decks":"","reviewMode":"","directionLabel":"","modeZh":"","modeMeaning":"","session":"","progress":"","tapToFlip":"","frontAria":"","rateLabel":"","again":"","againHint":"","hard":"","hardHint":"","good":"","goodHint":"","flip":"","doneTitle":"","doneText":"","sumGood":"","sumHard":"","sumAgain":"","reviewWeak":"","restart":"","deckSaved":"","deckSavedSub":"","deckL1":"","deckL1Sub":"","deckVideo":"","deckVideoSub":"","deckAll":"","deckAllSub":"","deckCount":"","tagL1":"","tagVideo":""},"home":{"pageTitle":"","sceneAlt":"","heroTitle":"","heroTagline":"","heroText":"","ctaStart":"","ctaLevel":"","videosTitle":"","views":"","v1Title":"","v2Title":"","v3Title":"","levelsTitle":"","levelsText":"","beginner":"","intermediate":"","advanced":"","wordsCount":"","levelAria":"","f1Title":"","f1Text":"","f2Title":"","f2Text":"","f3Title":"","f3Text":"","f4Title":"","f4Text":""},"dialect":{"std":"","tw":"","yue":""},"hub":{"pageTitle":"","title":"","intro":"","searchLabel":"","placeholder":"","searchBtn":"","try":"","results":"","clipsCount":"","clipPos":"","prev":"","next":"","openFull":"","noResult":"","library":"","shown":"","fLevel":"","fDialect":"","fType":"","all":"","lvB":"","lvM":"","lvH":"","tVlog":"","tEdu":"","tCartoon":"","tInterview":"","tCooking":"","tNews":"","cover":"","noHsk":"","hskNA":"","channel":"","empty":"","sampleNote":"","twMandarin":"","v1":"","v2":"","v3":"","v4":"","v5":"","v6":"","v7":"","v8":""},"kit":{"pageTitle":"","title":"","intro":"","tryIt":"","vocabTitle":"","vocabNote":"","vocabMeaning1":"","vocabMeaning2":"","vocabMeaning3":"","typeNoun":"","typePhrase":"","noAudioNote":"","togglesTitle":"","togglesNote":"","pinyin":"","translation":"","on":"","off":"","popoverTitle":"","popoverNote":"","tapWord":"","saveTitle":"","saveNote":"","bookmark":"","favorite":"","saveWord":"","savedWord":"","progressTitle":"","progressNote":"","pBar":"","pRing":"","pSteps":"","pctRead":"","stepsOf":"","lessonsDone":"","feedbackTitle":"","feedbackNote":"","question":"","optA":"","optB":"","optC":"","right":"","wrong":"","hint":"","hintText":"","tryAgain":"","statesTitle":"","statesNote":"","stLoading":"","stEmpty":"","stError":"","stDone":"","emptyText":"","errorText":"","retry":"","doneText":"","next":"","a11yTitle":"","a11y1":"","a11y2":"","a11y3":"","a11y4":"","a11y5":""},"footer":{"about":"","terms":"","privacy":"","credits":"","label":""},"legal":{"pageTitle":"","title":"","intro":"","draft":"","draftNote":"","updated":"","tabsLabel":"","external":"","tH":"","t1H":"","t1":"","t2H":"","t2":"","t3H":"","t3":"","t3Link":"","t4H":"","t4":"","t5H":"","t5":"","pH":"","p1H":"","p1":"","p2H":"","p2":"","p3H":"","p3":"","p3Link":"","p3bH":"","p3b":"","p4H":"","p4":"","p5H":"","p5":"","cH":"","cIntro":"","colSource":"","colUse":"","colLicence":"","c1Use":"","c1Lic":"","c2Use":"","c2Lic":"","c3Use":"","c3Lic":"","c4Use":"","c4Lic":"","cNote":"","contactH":"","contact":""},"lesson":{"pageTitle":"","lessonN":"","hskLesson":"","companion":"","bookRef":"","sectionsLabel":"","secDialogue":"","secWords":"","secGrammar":"","secExamples":"","secPractice":"","hDialogue":"","hWords":"","hGrammar":"","hExamples":"","hPractice":"","pinyin":"","translation":"","dialogueNote":"","wordsCount":"","wordsNote":"","showAllWords":"","saveAria":"","unsaveAria":"","outOfSyllabus":"","grammarIntro":"","points1":"","points2":"","points3":"","points4":"","points5":"","wrong":"","right":"","note":"","score":"","scorePerfect":"","scoreRetry":"","tryAgain":"","closeWord":"","chooseAnswer":"","backToLevel":"","prev":"","next":"","finalTest":"","wordsCrumb":"","wordsTitle":"","backToLesson":"","reviewSaved":""},"speakers":{"wang":"","sara":"","ali":"","li":"","seller":"","waiter":"","students":""},"level":{"pageTitle":"","levelPick":"","stage2":"","intro2":"","newWords":"","soon":"","sampleNote2":"","stage3":"","intro3":"","sampleNote3":"","progressNone":"","startLesson":"","home":"","stage":"","intro":"","words":"","lessons":"","levelTest":"","progress":"","progressDone":"","continueLesson":"","sampleNote":"","tabsLabel":"","tabLessons":"","tabVideos":"","tabStories":"","tagDialogue":"","tagWords":"","tagGrammar":"","done":"","continue":"","start":"","showAll":"","showLess":"","testTitle":"","testText":"","testStart":"","levelWords":"","wordsOf":"","reviewFlash":"","streak":"","streakAria":"","v1":"","v2":"","v3":"","s1":"","s2":"","s3":""},"savedPage":{"pageTitle":"","title":"","intro":"","tabsLabel":"","tabWords":"","tabClips":"","tabStories":"","search":"","searchPh":"","from":"","fromAll":"","fromLesson":"","fromStory":"","fromVideo":"","count":"","reviewWords":"","reviewClips":"","remove":"","removeShort":"","undo":"","removed":"","goSource":"","goStory":"","bookmarked":"","favorite":"","sample":"","sampleNote":"","emptyWordsTitle":"","emptyWordsText":"","emptyClipsTitle":"","emptyClipsText":"","emptyStoriesTitle":"","emptyStoriesText":"","noMatch":"","openLibrary":"","openLesson":"","browserNote":""},"stories":{"pageTitle":"","title":"","intro":"","listLabel":"","levelLabel":"","all":"","soon":"","read":"","nextVersion":"","customTitle":"","customText":"","storyAria":"","back":"","storyMeta":"","chapterOf":"","settings":"","pinyin":"","pyAbove":"","pyHidden":"","translation":"","trUnder":"","trHidden":"","fontSize":"","smaller":"","bigger":"","smallerShort":"","biggerShort":"","listenChapter":"","playChapter":"","stopAudio":"","quizTitle":"","score":"","storyWords":"","savedN":"","chapters":"","s1":"","s2":"","s3":"","s4":"","s5":"","m1":"","m2":"","m3":"","m4":"","m5":""},"library":{"sampleBanner":"","tabsLabel":"","tabAll":"","tabProgress":"","tabBookmarks":"","tabFavorites":"","filters":"","fLevel":"","fCategory":"","fDifficulty":"","fTime":"","any":"","cDaily":"","cCulture":"","cTravel":"","cNature":"","cWork":"","cSociety":"","cScience":"","dEasy":"","dMedium":"","dHard":"","tShort":"","tMid":"","tLong":"","results":"","reset":"","min":"","minLong":"","progressN":"","notStarted":"","completed":"","start":"","continue":"","again":"","bookmark":"","unbookmark":"","favorite":"","unfavorite":"","bookmarkShort":"","favoriteShort":"","emptyTitle":"","emptyText":"","emptyTabTitle":"","emptyTabText":"","loading":"","errorTitle":"","errorText":"","retry":"","readProgress":"","sentence":"","trOff":"","trAr":"","trEn":"","closeWord":"","fbRight":"","fbWrong":"","doneTitle":"","doneText":"","nextStory":"","reviewWords":"","sourceTitle":"","sourceSample":"","sourceFuture":"","sampleTag":""},"video":{"pageTitle":"","title":"","embedPlaceholder":"","wordDialog":"","close":"","hearElsewhere":"","segmentsLabel":"","segment":"","prevLine":"","nextLine":"","play":"","pause":"","loop":"","speed":"","pinyin":"","translation":"","grammarPanel":"","backToVideo":"","fullLesson":"","source":"","openYoutube":"","levelFit":"","savedWords":"","dialectTitle":"","dialectText":"","transcript":"","sameLevel":"","r1":"","r2":"","r3":""}}; // every section/key with '' values, written by the build so a first render never breaks
+  var mem = {};
+  var merged = {};
+  function read(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function write(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function saved() { var l = read(LANG_KEY); return LANGS[l] ? l : DEFAULT_LANG; }
+  function other(l) { return l === 'ar' ? 'en' : 'ar'; }
+  function dict(l) {
+    if (!mem[l]) { var c = read(CACHE_KEY + l); if (c) { try { mem[l] = JSON.parse(c); } catch (e) {} } }
+    return mem[l] || {};
+  }
+  // project file first, then the uploaded copy of the same file
+  function load(l) {
+    var urls = LANGS[l].files.filter(function (u) { return u && u.indexOf('__') !== 0; });
+    var tryAt = function (k) {
+      return fetch(urls[k], { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .catch(function (e) { if (k + 1 < urls.length) return tryAt(k + 1); throw e; });
+    };
+    return tryAt(0).then(function (d) { mem[l] = d; merged = {}; write(CACHE_KEY + l, JSON.stringify(d)); return d; });
+  }
+  function deepMerge(a, b) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) out[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') ? deepMerge(a[k], b[k]) : b[k];
+    return out;
+  }
+  // The language's strings, with the other language filling any missing key.
+  function strings(l) { if (!merged[l]) merged[l] = deepMerge(deepMerge(SKELETON, dict(other(l))), dict(l)); return merged[l]; }
+  function lookup(l, key) {
+    var v = key.split('.').reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : undefined; }, strings(l));
+    return typeof v === 'string' ? v : '';
+  }
+  function fmt(str, vars) {
+    return String(str).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? vars[k] : m; });
+  }
+  function digits(l, n) { return l === 'ar' ? String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) : String(n); }
+  return {
+    // call in constructor: adds `lang` to state (from props.lang for child components, else the saved choice)
+    init: function (c, propLang) { c.state = Object.assign({ lang: LANGS[propLang] ? propLang : saved(), i18nRev: 0 }, c.state || {}); },
+    // call in componentDidMount: loads both dictionaries, follows language changes made in other pages/tabs
+    mount: function (c) {
+      var l = c.state.lang;
+      Promise.all([load(l), load(other(l))]).then(function () { c.setState({ i18nRev: c.state.i18nRev + 1 }); }).catch(function () {});
+      c.__i18nStorage = function (e) { if (e.key === LANG_KEY && LANGS[e.newValue] && e.newValue !== c.state.lang) c.setState({ lang: e.newValue }); };
+      try { window.addEventListener('storage', c.__i18nStorage); } catch (e) {}
+    },
+    unmount: function (c) { try { window.removeEventListener('storage', c.__i18nStorage); } catch (e) {} },
+    setLang: function (c, l) { if (!LANGS[l]) return; write(LANG_KEY, l); c.setState({ lang: l }); try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {} },
+    // everything a template needs: s (strings), dir, lang
+    ctx: function (c, langOverride) {
+      var l = langOverride && LANGS[langOverride] ? langOverride : c.state.lang;
+      var self = this;
+      try { document.documentElement.lang = l; document.documentElement.dir = LANGS[l].dir; } catch (e) {}
+      return {
+        lang: l, dir: LANGS[l].dir, isAr: l === 'ar', start: LANGS[l].start, end: LANGS[l].end,
+        s: strings(l),
+        t: function (key, vars) { return fmt(lookup(l, key), vars); },
+        num: function (n) { return digits(l, n); },
+        pick: function (pair) { return pair ? (pair[l] !== undefined ? pair[l] : pair[other(l)]) : ''; },
+        toggleLang: function () { self.setLang(c, other(l)); }
+      };
+    }
+  };
+})();
+// ── Shared saves: words, story marks, video clips. One place, every page; per-browser until accounts exist. ──
+var HSK_SAVED = (function () {
+  var KEYS = { words: 'hsk.words.saved', marks: 'hsk.stories.marks', clips: 'hsk.clips.saved' };
+  function get(k, d) { try { var v = JSON.parse(window.localStorage.getItem(KEYS[k]) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { window.localStorage.setItem(KEYS[k], JSON.stringify(v)); } catch (e) {} }
+  return {
+    // words: { 你好: { py, ar, en, from: 'l1' | 'story' | ..., at } }
+    words: function () { return get('words', {}); },
+    hasWord: function (zh) { return !!get('words', {})[zh]; },
+    toggleWord: function (zh, info) { var w = get('words', {}); if (w[zh]) delete w[zh]; else w[zh] = Object.assign({ at: Date.now() }, info || {}); put('words', w); return !!w[zh]; },
+    // story marks: { bm: { id: true }, fav: { id: true } }
+    marks: function (dflt) { return get('marks', dflt || { bm: {}, fav: {} }); },
+    toggleMark: function (kind, id, dflt) { var m = get('marks', dflt || { bm: {}, fav: {} }); m[kind] = m[kind] || {}; if (m[kind][id]) delete m[kind][id]; else m[kind][id] = true; put('marks', m); return m; },
+    // clips: [{ id, q, py, tr, audio, channel, t, pre, post, bg }]
+    clips: function () { return get('clips', []); },
+    setClips: function (list) { put('clips', list); },
+    // re-render a component when saves change in another page or tab
+    watch: function (c) { c.__savedWatch = function (e) { for (var k in KEYS) if (e.key === KEYS[k]) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); return; } }; try { window.addEventListener('storage', c.__savedWatch); } catch (e) {} },
+    unwatch: function (c) { try { window.removeEventListener('storage', c.__savedWatch); } catch (e) {} },
+    bump: function (c) { c.setState({ savedRev: (c.state.savedRev || 0) + 1 }); }
+  };
+})();
+/* i18n:end */
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let lv = 1;
+    try { const h = (window.location.hash.match(/^#hsk([123])$/) || [])[1]; const saved = window.localStorage.getItem('hsk.level'); lv = +(h || (/^[123]$/.test(saved || '') ? saved : 1)); } catch (e) {}
+    this.state = { tab: 'lessons', all: false, lv };
+    HSK_I18N.init(this);
+  }
+  componentDidMount() { HSK_I18N.mount(this); }
+  componentWillUnmount() { HSK_I18N.unmount(this); }
+  renderVals() {
+    const i = HSK_I18N.ctx(this);
+    const L = i.s.level || {};
+    const lv = this.state.lv;
+    const C = (i.s.course && i.s.course['hsk' + lv]) || {};
+    const pickLv = (n) => () => { try { window.localStorage.setItem('hsk.level', String(n)); window.history.replaceState(null, '', '#hsk' + n); } catch (e) {} this.setState({ lv: n, all: false }); };
+    const levels = [1, 2, 3].map((n) => ({ label: 'HSK ' + n, pressed: lv === n ? 'true' : 'false', pick: pickLv(n),
+      style: 'min-height: 40px; padding: 4px 20px; border: 0; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; ' + (lv === n ? 'background: #161B48; color: #FBF3F6' : 'background: transparent; color: #161B48') }));
+    const tab = this.state.tab;
+    const defs = [['lessons', L.tabLessons], ['videos', L.tabVideos], ['stories', L.tabStories]];
+    const tabs = defs.map(([id, label]) => ({
+      label,
+      selected: tab === id ? 'true' : 'false',
+      pick: () => this.setState({ tab: id }),
+      style: 'min-height: 44px; padding: 10px 22px; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; ' +
+        (tab === id ? 'background: #161B48; color: #FBF3F6; border: 1.5px solid #161B48' : 'background: #FFFFFF; color: #161B48; border: 1.5px solid #F2D6E0')
+    }));
+    const raw = [
+      {"n": "一", "num": 1, "zh": "你好！", "py": "Nǐ hǎo!", "s": "done"},
+      {"n": "二", "num": 2, "zh": "我叫莎拉", "py": "Wǒ jiào Shālā", "s": "done"},
+      {"n": "三", "num": 3, "zh": "我是沙特人", "py": "Wǒ shì Shātèrén", "s": "current"},
+      {"n": "四", "num": 4, "zh": "我有两个哥哥", "py": "Wǒ yǒu liǎng gè gēge", "s": "new"},
+      {"n": "五", "num": 5, "zh": "今天几月几号？", "py": "Jīntiān jǐ yuè jǐ hào?", "s": "new"},
+      {"n": "六", "num": 6, "zh": "你的手机号是多少？", "py": "Nǐ de shǒujī hào shì duōshao?", "s": "new"},
+      {"n": "七", "num": 7, "zh": "我七点半上课", "py": "Wǒ qī diǎn bàn shàngkè", "s": "new"},
+      {"n": "八", "num": 8, "zh": "我妈妈在医院工作", "py": "Wǒ māma zài yīyuàn gōngzuò", "s": "new"},
+      {"n": "九", "num": 9, "zh": "学校里有一个书店", "py": "Xuéxiào li yǒu yí gè shūdiàn", "s": "new"},
+      {"n": "十", "num": 10, "zh": "苹果多少钱？", "py": "Píngguǒ duōshao qián?", "s": "new"},
+      {"n": "十一", "num": 11, "zh": "你在做什么呢？", "py": "Nǐ zài zuò shénme ne?", "s": "new"},
+      {"n": "十二", "num": 12, "zh": "今天太热了！", "py": "Jīntiān tài rè le!", "s": "new"},
+      {"n": "十三", "num": 13, "zh": "我可以问你一个问题吗？", "py": "Wǒ kěyǐ wèn nǐ yí gè wèntí ma?", "s": "new"},
+      {"n": "十四", "num": 14, "zh": "昨天你做了什么？", "py": "Zuótiān nǐ zuò le shénme?", "s": "new"},
+      {"n": "十五", "num": 15, "zh": "机场见！", "py": "Jīchǎng jiàn!", "s": "new"}
+    ];
+    // level 2: titles from 新HSK教程2; all 15 lessons are built
+    const raw2 = [
+      ['一', '她请我们吃了北京烤鸭', 'Tā qǐng wǒmen chī le Běijīng Kǎoyā'], ['二', '还是打车去北大吧', 'Háishi dǎchē qù Běi-Dà ba'],
+      ['三', '我想去西安旅游', 'Wǒ xiǎng qù Xī’ān lǚyóu'], ['四', '你穿红色的很好看', 'Nǐ chuān hóngsè de hěn hǎokàn'],
+      ['五', '第一次去中国朋友家', 'Dì yī cì qù Zhōngguó péngyou jiā'], ['六', '小雪，生日快乐！', 'Xiǎoxuě, shēngrì kuàilè!'],
+      ['七', '他篮球打得很好', 'Tā lánqiú dǎ de hěn hǎo'], ['八', '虽然你忘了，但是我记得', 'Suīrán nǐ wàng le, dànshì wǒ jìde'],
+      ['九', '我去买杯奶茶', 'Wǒ qù mǎi bēi nǎichá'], ['十', '就要考试了', 'Jiù yào kǎoshì le'],
+      ['十一', '我最喜欢吃中国菜', 'Wǒ zuì xǐhuan chī Zhōngguó cài'], ['十二', '这里比北京冷多了', 'Zhèlǐ bǐ Běijīng lěng duō le'],
+      ['十三', '我们爱上中文课', 'Wǒmen ài shàng Zhōngwén kè'], ['十四', '一个人过年多没意思啊', 'Yí ge rén guònián duō méi yìsi a'],
+      ['十五', '我想再去一次中国', 'Wǒ xiǎng zài qù yí cì Zhōngguó']
+    ].map(([n, zh, py], k) => ({ n, num: k + 1, zh, py, s: 'new' }));
+    // level 3: titles from 新HSK教程3; lessons 1–6 are built, the rest are coming
+    const raw3 = [
+      ['一', '我们去机场接你们', 'Wǒmen qù jīchǎng jiē nǐmen'], ['二', '你们想吃什么就点什么', 'Nǐmen xiǎng chī shénme jiù diǎn shénme'],
+      ['三', '这个小区挺好的', 'Zhège xiǎoqū tǐng hǎo de'], ['四', '这家宾馆跟别的都不一样', 'Zhè jiā bīnguǎn gēn biéde dōu bù yíyàng'],
+      ['五', '这样的照片才好看', 'Zhèyàng de zhàopiàn cái hǎokàn'], ['六', '高铁上还可以点外卖', 'Gāotiě shang hái kěyǐ diǎn wàimài'],
+      ['七', '那条裙子比短裤更好看', 'Nà tiáo qúnzi bǐ duǎnkù gèng hǎokàn'], ['八', '今天我出院了', 'Jīntiān wǒ chūyuàn le'],
+      ['九', '打不好没关系', 'Dǎ bu hǎo méi guānxi'], ['十', '你明天再把书还给我', 'Nǐ míngtiān zài bǎ shū huán gěi wǒ'],
+      ['十一', '看来我没办法解决这个问题', 'Kànlái wǒ méi bànfǎ jiějué zhège wèntí'], ['十二', '这个季节天气变化很快', 'Zhège jìjié tiānqì biànhuà hěn kuài'],
+      ['十三', '我的新邻居来自英国', 'Wǒ de xīn línjū láizì Yīngguó'], ['十四', '这本书被别人借走了', 'Zhè běn shū bèi biérén jiè zǒu le'],
+      ['十五', '我是半个南京人', 'Wǒ shì bàn ge Nánjīngrén'], ['十六', '我听说有的熊猫出国了', 'Wǒ tīngshuō yǒude xióngmāo chūguó le'],
+      ['十七', '我要多向认真的人学习', 'Wǒ yào duō xiàng rènzhēn de rén xuéxí'], ['十八', '我学会了包饺子', 'Wǒ xuéhuì le bāo jiǎozi']
+    ].map(([n, zh, py], k) => ({ n, num: k + 1, zh, py, s: 'new' }));
+    const rows = lv === 3 ? raw3 : (lv === 2 ? raw2 : raw);
+    const NL = rows.length;
+    const fileOf = (k) => (lv > 1 ? 'Lesson' + lv + '-' + String(k).padStart(2, '0') + '.dc.html' : (k === 1 ? 'Lesson.dc.html' : 'Lesson-' + String(k).padStart(2, '0') + '.dc.html'));
+    const lessons = (this.state.all ? rows : rows.slice(0, 6)).map((l) => ({
+      ...l,
+      title: C['l' + l.num] || '',
+      href: fileOf(l.num),
+      done: l.s === 'done', current: l.s === 'current', fresh: l.s === 'new', soon: l.s === 'soon',
+      sealBg: l.s === 'done' ? '#E6E3FA' : (l.s === 'current' ? '#F6C6D6' : '#F3EEF1'),
+      sealInk: '#161B48'
+    }));
+    const videos = [
+      { zh: '你好', title: L.v1, bg: '#F9E4EC' },
+      { zh: '喝茶', title: L.v2, bg: '#E6E3FA' },
+      { zh: '数字', title: L.v3, bg: '#E6E2F7' }
+    ];
+    const stories = [
+      { zh: '小猫', title: L.s1, len: i.t('common.minutes', { n: i.num(5) }) },
+      { zh: '我的家', title: L.s2, len: i.t('common.minutes', { n: i.num(4) }) },
+      { zh: '去商店', title: L.s3, len: i.t('common.minutes', { n: i.num(6) }) }
+    ];
+    try { document.title = i.t('level.pageTitle', { lv }) || document.title; } catch (e) {}
+    return {
+      s: i.s, dir: i.dir, lang: i.lang, toggleLang: i.toggleLang,
+      crumbSep: i.isAr ? '‹' : '›', endSide: i.end,
+      bannerArtStyle: "position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 30%, rgba(0,0,0,0.35) 60%, transparent 85%); mask-image: linear-gradient(to right, #000 0%, #000 30%, rgba(0,0,0,0.35) 60%, transparent 85%)" + (i.isAr ? '' : '; transform: scaleX(-1)'),
+      levels, lvName: 'HSK ' + lv,
+      stageText: L['stage' + (lv > 1 ? lv : '')], stageZh: lv === 3 ? '中级' : '初级', introText: L['intro' + (lv > 1 ? lv : '')], sampleNote: L['sampleNote' + (lv > 1 ? lv : '')],
+      chipWords: lv > 1 ? i.t('level.newWords', { n: i.num(lv === 3 ? 487 : 200) }) : i.t('level.words', { n: i.num(300) }), chipLessons: i.t('level.lessons', { n: i.num(NL) }), testTitle: i.t('level.testTitle', { lv }),
+      progressText: lv > 1 ? L.progressNone : i.t('level.progressDone', { done: i.num(2), total: i.num(15) }),
+      continueText: lv > 1 ? i.t('level.startLesson', { n: i.num(1) }) : i.t('level.continueLesson', { n: i.num(3) }), pct: lv > 1 ? '0%' : '13%',
+      continueHref: lv > 1 ? 'Lesson' + lv + '-01.dc.html' : 'Lesson-03.dc.html', ringOffset: lv > 1 ? '264' : '229',
+      wordsOf: i.t('level.wordsOf', { n: i.num(lv > 1 ? 0 : 24), total: i.num(lv === 3 ? 487 : (lv === 2 ? 200 : 300)) }),
+      streakAria: i.t('level.streakAria', { n: i.num(3) }),
+      tabs, lessons, videos, stories,
+      toggleAll: () => this.setState({ all: !this.state.all }), allExpanded: this.state.all ? 'true' : 'false',
+      allLabel: this.state.all ? L.showLess : i.t('level.showAll', { n: i.num(NL) }),
+      showLessons: tab === 'lessons', showVideos: tab === 'videos', showStories: tab === 'stories'
+    };
+  }
+}
+</script>
+</body>
+</html>

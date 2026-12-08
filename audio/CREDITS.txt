@@ -1,0 +1,3 @@
+Word and syllable recordings: Audio-CMN (https://github.com/hugolpz/audio-cmn)
+Words: Yue Tan. Syllables: Chen Wang. Licence: CC BY-SA.
+Files are the original 64k MP3s, unmodified, packed as base64 in JSON bundles (audio/b/NN.json) for delivery.
