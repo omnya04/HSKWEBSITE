@@ -7,7 +7,7 @@ PROJECT = '/home/claude/canvas/project'
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/hskwebsite'
 HERE = os.path.dirname(os.path.abspath(__file__))
 # design explorations on the canvas, not part of the site
-SKIP = re.compile(r'^(Bento|Dusk.*|Ladder|Main|Paper|Home-blue)\.dc\.html$')
+SKIP = re.compile(r'^(Bento|Dusk.*|Ladder|Main|Paper|Home-blue|Video)\.dc\.html$')
 
 def clean(path):
     for name in os.listdir(path):
